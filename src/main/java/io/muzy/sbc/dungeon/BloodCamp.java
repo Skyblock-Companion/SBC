@@ -125,9 +125,9 @@ public final class BloodCamp {
             Vec3 t = en.getValue().target;
             Entity st = w.mc.level.getEntity(en.getKey());
             if (t == null || st == null) continue;
-            w.box(st.getBoundingBox().move(0, 2, 0), 0xFFFFFF00, false, true);
-            w.line(st.position().add(0, 2, 0), t.add(0, 2, 0), 0xFFFFFF00, 2f, true);
-            w.box(new AABB(t.x - 0.5, t.y + 2, t.z - 0.5, t.x + 0.5, t.y + 4, t.z + 0.5), 0xFFFF0000, false, true);
+            w.box(st.getBoundingBox().move(0, 2, 0), 0xFFFFFF00, false, false);
+            w.line(st.position().add(0, 2, 0), t.add(0, 2, 0), 0xFFFFFF00, 2f, false);
+            w.box(new AABB(t.x - 0.5, t.y + 2, t.z - 0.5, t.x + 0.5, t.y + 4, t.z + 0.5), 0xFFFF0000, false, false);
         }
     }
 

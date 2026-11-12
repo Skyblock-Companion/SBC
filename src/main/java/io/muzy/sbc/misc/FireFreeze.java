@@ -207,7 +207,7 @@ public final class FireFreeze {
             }
             double percent = 1 - Math.min(1, Math.max(0, (left / 1000d - 5) / 5));
             int color = blend(percent);
-            if (mobTimer) w.dynamicText(mob.position(), "§b❄ " + seconds(left), 1.0, 0);
+            if (mobTimer && w.seen(mob.position().add(0, mob.getBbHeight() * 0.5, 0))) w.dynamicText(mob.position(), "§b❄ " + seconds(left), 1.0, 0);
             if (highlight) w.filledBox(mob.getBoundingBox().inflate(0.1), color & 0xFFFFFF, 0.5f, false);
         }
     }

@@ -586,7 +586,8 @@ public final class DamageIndicator {
         boolean see = mc.player.tickCount % 2 == 0;
         for (Boss b : new ArrayList<>(DATA.values())) {
             update(b);
-            if (see) b.visible = b.ignoreBlocks || Combat.seen(b.entity(), 70, visionOffset(b));
+            // only where you can see the boss itself, never through a wall (ignoreBlocks no longer counts here)
+            if (see) b.visible = Combat.seen(b.entity(), 70, visionOffset(b));
         }
         long now = System.currentTimeMillis();
         Iterator<Boss> it = DATA.values().iterator();

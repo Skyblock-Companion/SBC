@@ -290,7 +290,8 @@ public final class Trevor {
         boolean mobFound = false;
         if (opt("trevor_solver.solver")) {
             if (found && foundAt != null) {
-                w.waypoint(foundAt.add(0, -2, 0), 0xFF55FF55, foundName.isEmpty() ? "Mob Location" : foundName, true, true);
+                // where you last saw the animal, behind a wall it is hidden like the animal
+                w.waypoint(foundAt.add(0, -2, 0), 0xFF55FF55, foundName.isEmpty() ? "Mob Location" : foundName, true, false, false);
                 mobFound = true;
             } else if (area != null) {
                 w.waypoint(new Vec3(area.x(), averageHeight != 0 ? averageHeight : area.y(), area.z()), 0xFFFFAA00, area.location(), true, true);

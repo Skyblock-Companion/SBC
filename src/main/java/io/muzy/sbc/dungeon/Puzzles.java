@@ -490,9 +490,10 @@ public final class Puzzles {
                 titleShown = true;
                 mc.gui.hud.setTitle(net.minecraft.network.chat.Component.literal("§" + color + DungeonMarks.text("dungeon_livid", "title_text", "The livid is [color]").replace("[color]", colorWord(color))));
             }
-            w.label("§" + color + "Livid", p.position().add(0, p.getBbHeight() + 0.6, 0), true);
-            if (DungeonMarks.opt("dungeon_livid", "box")) w.box(p.getBoundingBox(), argb, true, true);
-            w.line(w.eye.add(mc.player.getLookAngle().scale(2)), p.position().add(0.5, 0, 0.5), argb, 3f, true);
+            w.label("§" + color + "Livid", p.position().add(0, p.getBbHeight() + 0.6, 0), false);
+            if (DungeonMarks.opt("dungeon_livid", "box")) w.box(p.getBoundingBox(), argb, true, false);
+            // the line only to a Livid you can see
+            if (w.seen(p.position().add(0, p.getBbHeight() * 0.5, 0))) w.line(w.eye.add(mc.player.getLookAngle().scale(2)), p.position().add(0.5, 0, 0.5), argb, 3f, true);
             return;
         }
     }

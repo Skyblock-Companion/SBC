@@ -135,9 +135,9 @@ public final class EndermanSlayer {
         int color = Combat.color(BEACONS, "color", 0xFFFF0058), lineColor = Combat.color(BEACONS, "line_color", 0xFFFF0058);
         float width = Combat.integer(BEACONS, "line_width", 3);
         //? if >=26.3 {
-        if (highlight) for (Enderman e : carrying) w.filledBox(new AABB(BlockPos.containing(e.position().add(-0.5, 0.2, -0.5))), color & 0xFFFFFF, 0.5f, true);
+        if (highlight) for (Enderman e : carrying) w.filledBox(new AABB(BlockPos.containing(e.position().add(-0.5, 0.2, -0.5))), color & 0xFFFFFF, 0.5f, false);
         //?} else {
-        /*if (highlight) for (EnderMan e : carrying) w.filledBox(new AABB(BlockPos.containing(e.position().add(-0.5, 0.2, -0.5))), color & 0xFFFFFF, 0.5f, true);
+        /*if (highlight) for (EnderMan e : carrying) w.filledBox(new AABB(BlockPos.containing(e.position().add(-0.5, 0.2, -0.5))), color & 0xFFFFFF, 0.5f, false);
         *///?}
         long now = System.currentTimeMillis();
         for (var e : sitting.entrySet()) {
@@ -154,11 +154,12 @@ public final class EndermanSlayer {
             ArmorStand a = e.getKey();
             if (!a.isAlive()) continue;
             if (highlight) {
-                w.label("§4Beacon", a.position().add(0, 1, 0), true);
+                w.label("§4Beacon", a.position().add(0, 1, 0), false);
                 List<Vec3> path = e.getValue();
-                for (int i = 1; i < path.size(); i++) w.line(path.get(i - 1), path.get(i), 0xFFFF0000, 3, true);
+                for (int i = 1; i < path.size(); i++) w.line(path.get(i - 1), path.get(i), 0xFFFF0000, 3, false);
             }
-            if (line) w.line(Combat.fromCrosshair(w), a.position().add(0.5, 1, 0.5), lineColor, width, true);
+            // the flying beacon only where you can see it
+            if (line && Combat.seen(a, 20, 1)) w.line(Combat.fromCrosshair(w), a.position().add(0.5, 1, 0.5), lineColor, width, true);
         }
     }
 

@@ -138,7 +138,7 @@ public final class Ashfang {
                 Vec3 at = st.position();
                 w.waypointBox(at.add(-0.5, 1.25, -0.5), color, false, false, -0.15);
                 double d = at.distanceTo(w.eye);
-                if (d < MAX_LABEL_DISTANCE) w.dynamicText(at.add(0, 2.5, 0), near(d) + "Blazing Soul", 1, 0);
+                if (d < MAX_LABEL_DISTANCE && w.seen(at.add(0, 1.5, 0))) w.dynamicText(at.add(0, 2.5, 0), near(d) + "Blazing Soul", 1, 0);
             }
         }
         if (on("crimson_ashfang.orbs")) {
@@ -147,7 +147,7 @@ public final class Ashfang {
                 Vec3 at = st.position();
                 RiftScan.cylinder(w, at.add(-0.5, -2, -0.5), 3.5, 4.5, color);
                 double d = at.distanceTo(w.eye);
-                if (d < MAX_LABEL_DISTANCE) w.dynamicText(at.add(0, 2.5, 0), near(d) + "Gravity Orb", 1, 0);
+                if (d < MAX_LABEL_DISTANCE && w.seen(at.add(0, 1.5, 0))) w.dynamicText(at.add(0, 2.5, 0), near(d) + "Gravity Orb", 1, 0);
             }
         }
     }
