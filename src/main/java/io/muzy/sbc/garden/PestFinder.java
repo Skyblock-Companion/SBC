@@ -30,7 +30,7 @@ public final class PestFinder {
         return m.base != null && m.base.isAlive() && PEST_NAMES.contains(m.name);
     }
 
-    // bright red box on every pest in sight, no text
+    // bright red box on every pest in sight, no text. drawn with depth like the pest itself, so a wall in between hides it
     public static void boxes(WorldDraw w) {
         if (!garden() || !Features.on("garden_pest_box")) return;
         float partial = w.mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
@@ -41,7 +41,7 @@ public final class PestFinder {
             // at least a block big, a mite is tiny
             double half = Math.max(0.5, Math.max(bb.getXsize(), bb.getZsize()) / 2 + 0.15), h = Math.max(1.0, bb.getYsize() + 0.3);
             net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(at.x - half, at.y - 0.15, at.z - half, at.x + half, at.y - 0.15 + h, at.z + half);
-            w.filledBox(box, 0xFF2020, 0.55f, true);
+            w.filledBox(box, 0xFF2020, 0.55f, false);
             w.box(box, 0xFFFF3030, false, false);
         }
     }
