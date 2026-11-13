@@ -44,7 +44,8 @@ public final class DungeonPack {
         startSecrets.clear();
         for (DungeonRun.Member m : DungeonRun.team()) {
             String name = m.name();
-            Profile.fetch(name, d -> startSecrets.put(name, d.secrets), e -> {});
+            // a run with the same people starts where the last one ended, so a profile read in the last 10 minutes does
+            Profile.fetchInBackground(name, 10 * 60_000L, d -> startSecrets.put(name, d.secrets), e -> {});
         }
     }
 
@@ -54,7 +55,9 @@ public final class DungeonPack {
             int before = e.getValue();
             DungeonRun.Member m = DungeonRun.member(name);
             String cls = m == null || m.dungeonClass().isEmpty() ? "" : " (" + m.dungeonClass() + ")";
-            Profile.fetch(name, d -> say("§f" + name + cls + " §7found §f" + Math.max(0, d.secrets - before) + " §7secrets"), err -> say("§7Could not read the secrets of " + name));
+            Profile.fetchInBackground(name, 0, d -> say("§f" + name + cls + " §7found §f" + Math.max(0, d.secrets - before) + " §7secrets"), err -> {
+                if (err != null) say("§7Could not read the secrets of " + name);
+            });
         }
     }
 

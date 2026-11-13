@@ -37,11 +37,16 @@ public final class Net {
 
     // GET with an optional auth header
     public static CompletableFuture<JsonElement> getJson(String url, String header, String value) {
+        return getJsonWith(url, value == null || value.isBlank() ? java.util.Map.of() : java.util.Map.of(header, value.trim()));
+    }
+
+    // GET with these headers on top of the user agent
+    public static CompletableFuture<JsonElement> getJsonWith(String url, java.util.Map<String, String> headers) {
         HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(url))
                 .timeout(Duration.ofSeconds(30))
                 .header("User-Agent", "SkyBlockCompanion/1.0 (Fabric mod)")
                 .GET();
-        if (value != null && !value.isBlank()) b.header(header, value.trim());
+        headers.forEach(b::header);
         return CLIENT.sendAsync(b.build(), HttpResponse.BodyHandlers.ofByteArray())
                 .thenApply(r -> {
                     if (r.statusCode() / 100 != 2) throw new IllegalStateException("HTTP " + r.statusCode() + " for " + strip(url));

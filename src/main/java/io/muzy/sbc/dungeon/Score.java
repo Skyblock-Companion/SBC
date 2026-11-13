@@ -97,7 +97,8 @@ public final class Score {
         if (!who.lookingAt()) return;
         var me = Minecraft.getInstance().player;
         String name = who.group(1).equals("You") && me != null ? me.getGameProfile().name() : who.group(1);
-        io.muzy.sbc.core.Profile.fetch(name, data -> {
+        // pets do not change in a run: a profile read in the last 30 minutes is enough
+        io.muzy.sbc.core.Profile.fetchInBackground(name, 30 * 60_000L, data -> {
             for (var pet : data.pets) if (pet.type().equals("SPIRIT") && pet.tier().equals("LEGENDARY")) firstDeathSpirit = true;
         }, error -> {});
     }

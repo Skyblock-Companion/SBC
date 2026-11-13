@@ -251,39 +251,88 @@ public final class Profile {
                 });
     }
 
+    // players read lately, by name: party checks, dungeon secrets and the spirit pet check share them
+    private record Seen(Data data, long at) {}
+
+    private static final Map<String, Seen> SEEN = java.util.Collections.synchronizedMap(new LinkedHashMap<>(16, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, Seen> eldest) {
+            return size() > 64;
+        }
+    });
+    // name -> {uuid, name as written}: Mojang is asked once a game for each name
+    private static final Map<String, String[]> UUIDS = java.util.Collections.synchronizedMap(new LinkedHashMap<>(16, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, String[]> eldest) {
+            return size() > 512;
+        }
+    });
+
     // someones profile for a chat command, doesnt touch what the profile page shows or who you are
     public static void fetch(String name, java.util.function.Consumer<Data> ok, java.util.function.Consumer<String> fail) {
         if (!serverUp()) {
             fail.accept("Looking up other players is not available.");
             return;
         }
+        fetch(name, false, ok, fail);
+    }
+
+    // the same for something nobody waits on: a profile read in the last maxAgeMs does, the museum is left out, and
+    // the call gives way when the server is short. fail gets null when it was only skipped, say nothing then
+    public static void fetchInBackground(String name, long maxAgeMs, java.util.function.Consumer<Data> ok, java.util.function.Consumer<String> fail) {
+        Seen s = SEEN.get(name.trim().toLowerCase(Locale.ROOT));
+        if (s != null && maxAgeMs > 0 && System.currentTimeMillis() - s.at() < maxAgeMs) {
+            ok.accept(s.data());
+            return;
+        }
+        if (!ProfileServer.upForBackground()) {
+            fail.accept(null);
+            return;
+        }
+        fetch(name, true, ok, fail);
+    }
+
+    private static void fetch(String name, boolean background, java.util.function.Consumer<Data> ok, java.util.function.Consumer<String> fail) {
         String n = name.trim();
-        Net.getJson("https://api.mojang.com/users/profiles/minecraft/" + n, null)
-                .exceptionallyCompose(err -> Net.getJson("https://api.minecraftservices.com/minecraft/profile/lookup/name/" + n, null))
-                .whenComplete((j, e) -> {
-                    if (e != null || j == null || !j.isJsonObject() || !j.getAsJsonObject().has("id")) {
-                        fail.accept("Player not found: " + n);
-                        return;
-                    }
-                    String uuid = j.getAsJsonObject().get("id").getAsString(), real = j.getAsJsonObject().get("name").getAsString();
-                    ProfileServer.get(ProfileServer.profiles(uuid)).whenComplete((json, e2) -> {
-                        if (e2 != null) {
-                            String msg = String.valueOf(e2.getMessage());
-                            fail.accept(msg.contains("403") ? "Looking up other players is not available." : msg.contains("429") ? "Hypixel rate limit, wait a minute." : "Could not load " + real + " right now.");
-                            return;
-                        }
-                        try {
-                            Data d = parse(json.getAsJsonObject(), uuid, real);
-                            // museum counts for networth but a slow museum doesnt hold the answer back long
-                            d.extras.orTimeout(6, java.util.concurrent.TimeUnit.SECONDS).whenComplete((v, late) -> ok.accept(d));
-                        } catch (NoProfile ex) {
-                            fail.accept(real + " has no SkyBlock profile.");
-                        } catch (Exception ex) {
-                            io.muzy.sbc.SbcMod.LOG.warn("Could not read profile of {}", real, ex);
-                            fail.accept("Could not read " + real + "'s profile.");
-                        }
-                    });
-                });
+        String[] known = UUIDS.get(n.toLowerCase(Locale.ROOT));
+        java.util.concurrent.CompletableFuture<String[]> who = known != null ? java.util.concurrent.CompletableFuture.completedFuture(known)
+                : Net.getJson("https://api.mojang.com/users/profiles/minecraft/" + n, null)
+                        .exceptionallyCompose(err -> Net.getJson("https://api.minecraftservices.com/minecraft/profile/lookup/name/" + n, null))
+                        .thenApply(j -> {
+                            if (j == null || !j.isJsonObject() || !j.getAsJsonObject().has("id")) return null;
+                            String[] found = {j.getAsJsonObject().get("id").getAsString(), j.getAsJsonObject().get("name").getAsString()};
+                            UUIDS.put(n.toLowerCase(Locale.ROOT), found);
+                            return found;
+                        });
+        who.whenComplete((id, e) -> {
+            if (e != null || id == null) {
+                fail.accept("Player not found: " + n);
+                return;
+            }
+            String uuid = id[0], real = id[1];
+            String url = ProfileServer.profiles(uuid);
+            (background ? ProfileServer.getInBackground(url) : ProfileServer.get(url)).whenComplete((json, e2) -> {
+                if (e2 != null) {
+                    String msg = String.valueOf(e2.getMessage());
+                    // the server down waits 5 minutes before anyone asks again, only busy waits a minute for background calls
+                    ProfileServer.failedWith(e2);
+                    if (background && msg.contains("429")) fail.accept(null);
+                    else fail.accept(msg.contains("403") ? "Looking up other players is not available." : msg.contains("429") ? "Hypixel rate limit, wait a minute." : "Could not load " + real + " right now.");
+                    return;
+                }
+                try {
+                    Data d = parse(json.getAsJsonObject(), uuid, real, null, !background);
+                    SEEN.put(n.toLowerCase(Locale.ROOT), new Seen(d, System.currentTimeMillis()));
+                    // museum counts for networth but a slow museum doesnt hold the answer back long
+                    d.extras.orTimeout(6, java.util.concurrent.TimeUnit.SECONDS).whenComplete((v, late) -> ok.accept(d));
+                } catch (NoProfile ex) {
+                    fail.accept(real + " has no SkyBlock profile.");
+                } catch (Exception ex) {
+                    io.muzy.sbc.SbcMod.LOG.warn("Could not read profile of {}", real, ex);
+                    fail.accept("Could not read " + real + "'s profile.");
+                }
+            });
+        });
     }
 
     // shows another profile of whoever is on the page, from whats already loaded
@@ -304,8 +353,11 @@ public final class Profile {
         });
     }
 
-    // your own profile again when it is older than this, so networth and the stats from it keep up
-    static final long REFRESH_MS = 5 * 60_000L;
+    // your own profile again when it is older than this, so networth and the stats from it keep up. most of it the
+    // game shows anyway (skills, purse, inventory), so half an hour is enough and leaves Hypixel's calls for lookups
+    static final long REFRESH_MS = 30 * 60_000L;
+    // the profile page asks again when what it shows is older than this, the server keeps a profile as long anyway
+    static final long PAGE_REFRESH_MS = 5 * 60_000L;
     private static long refreshTried;
 
     private static int liveTicks;
@@ -328,9 +380,9 @@ public final class Profile {
         if (p != null) load(p.getUUID().toString().replace("-", ""), p.getGameProfile().name(), true);
     }
 
-    // the profile page asks: yours again when what is loaded is over a minute old
+    // the profile page asks: yours again when what is loaded is older than PAGE_REFRESH_MS
     public static void loadSelfIfOld() {
-        if (current == null || !current.fromGame && System.currentTimeMillis() - current.loadedAt > 60_000) loadSelf();
+        if (current == null || !current.fromGame && System.currentTimeMillis() - current.loadedAt > PAGE_REFRESH_MS) loadSelf();
     }
 
     public static void load(String uuid, String playerName) {
@@ -352,14 +404,17 @@ public final class Profile {
         ProfileServer.get(ProfileServer.profiles(uuid)).whenComplete((json, e) -> {
             loading = false;
             if (e != null) {
+                ProfileServer.failedWith(e);
                 if (background) return;
-                ProfileServer.failed();
-                status = "The server did not answer, so your profile comes from the game for now.";
+                var me = Minecraft.getInstance().player;
+                boolean mine = me == null || me.getUUID().toString().replace("-", "").equalsIgnoreCase(uuid);
+                status = mine ? "The server did not answer, so your profile comes from the game for now." : "Could not load " + playerName + " right now.";
                 io.muzy.sbc.core.game.GameProfile.requestRebuild();
                 return;
             }
             try {
-                Data read = parse(json.getAsJsonObject(), uuid, playerName);
+                // a refresh in the background keeps the museum it had, the page asks for a new one
+                Data read = parse(json.getAsJsonObject(), uuid, playerName, null, !background);
                 if (!background || viewed == null || viewed.uuid.equalsIgnoreCase(uuid)) viewed = read;
                 var me = Minecraft.getInstance().player;
                 if (me == null || me.getUUID().toString().replace("-", "").equalsIgnoreCase(uuid)) current = read;
@@ -380,6 +435,11 @@ public final class Profile {
     }
 
     private static Data parse(JsonObject root, String uuid, String playerName, String wanted) {
+        return parse(root, uuid, playerName, wanted, true);
+    }
+
+    // askMuseum false: only a museum read before is used, nothing is asked
+    private static Data parse(JsonObject root, String uuid, String playerName, String wanted, boolean askMuseum) {
         if (!root.has("profiles") || root.get("profiles").isJsonNull() || root.getAsJsonArray("profiles").isEmpty()) throw new NoProfile();
         JsonObject chosen = null;
         for (JsonElement el : root.getAsJsonArray("profiles")) {
@@ -568,7 +628,7 @@ public final class Profile {
         d.worth.entrySet().removeIf(e -> e.getValue() <= 0);
         ProfileDetails.read(d, chosen, m);
         d.cookieActive = obj(m, "profile").has("cookie_buff_active") ? (obj(m, "profile").get("cookie_buff_active").getAsBoolean() ? 1 : 0) : -1;
-        loadMuseum(d);
+        loadMuseum(d, askMuseum);
         return d;
     }
 
@@ -582,29 +642,56 @@ public final class Profile {
             if (!f.isEmpty() && Character.isDigit(f.charAt(0))) d.bests.put(prefix + f, new Best((long) num(s, f), (long) num(plus, f), (long) num(any, f), (int) num(score, f)));
     }
 
+    // a museum read lately, by profile and player: it hardly changes, so it is asked again after half an hour at most
+    private record Museum(java.util.Set<String> items, double value, long at) {}
+
+    private static final long MUSEUM_FRESH_MS = 30 * 60_000L;
+    private static final Map<String, Museum> MUSEUMS = java.util.Collections.synchronizedMap(new LinkedHashMap<>(16, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, Museum> eldest) {
+            return size() > 16;
+        }
+    });
+
+    private static void useMuseum(Data d, Museum m) {
+        d.museum.addAll(m.items());
+        if (m.value() > 0) d.worth.put("Museum", m.value());
+    }
+
     // museum items (not in any inventory). borrowed ones get skipped bc theyre in your inventory
-    private static void loadMuseum(Data d) {
+    private static void loadMuseum(Data d, boolean ask) {
         if (d.profileId.isEmpty()) {
+            d.extras.complete(null);
+            return;
+        }
+        String key = d.profileId + "/" + d.uuid;
+        Museum had = MUSEUMS.get(key);
+        if (had != null && (!ask || System.currentTimeMillis() - had.at() < MUSEUM_FRESH_MS) || !ask) {
+            if (had != null) useMuseum(d, had);
             d.extras.complete(null);
             return;
         }
         ProfileServer.get(ProfileServer.museum(d.profileId)).whenComplete((json, e) -> {
             if (e != null) {
+                if (had != null) useMuseum(d, had);
                 d.extras.complete(null);
                 return;
             }
             try {
                 JsonObject me = obj(obj(json.getAsJsonObject(), "members"), d.uuid);
+                java.util.Set<String> items = new java.util.HashSet<>();
                 double v = 0;
                 for (Map.Entry<String, JsonElement> it : obj(me, "items").entrySet()) {
-                    d.museum.add(it.getKey());
+                    items.add(it.getKey());
                     JsonObject o = it.getValue().getAsJsonObject();
                     if (o.has("borrowing") && o.get("borrowing").getAsBoolean()) continue;
                     v += valueOfData(obj(o, "items"));
                 }
                 if (me.has("special") && me.get("special").isJsonArray())
                     for (JsonElement sp : me.getAsJsonArray("special")) v += valueOfData(obj(sp.getAsJsonObject(), "items"));
-                if (v > 0) d.worth.put("Museum", v);
+                Museum m = new Museum(items, v, System.currentTimeMillis());
+                MUSEUMS.put(key, m);
+                useMuseum(d, m);
             } catch (Exception ignored) {
             }
             d.extras.complete(null);
