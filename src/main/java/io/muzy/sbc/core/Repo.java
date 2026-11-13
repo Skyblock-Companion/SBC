@@ -85,7 +85,22 @@ public final class Repo {
         return DataFiles.text(DataFiles.Source.SKYHANNI, file);
     }
 
+    // the Item List asks every frame it is open: the folder is listed again after a few seconds, not every time
+    private static volatile List<String> islands;
+    private static volatile long islandsAt;
+
     public static List<String> graphIslands() {
+        long now = System.currentTimeMillis();
+        List<String> had = islands;
+        if (had != null && now - islandsAt < 10_000) return had;
+        List<String> found = listGraphIslands();
+        // nothing found is asked again next time: the data may still be on its way
+        islands = found.isEmpty() ? null : found;
+        islandsAt = now;
+        return found;
+    }
+
+    private static List<String> listGraphIslands() {
         if (!available) return List.of();
         List<String> own = DataFiles.listFresh(DataFiles.Source.SKYHANNI, "island_graphs");
         if (!own.isEmpty()) return own.stream().filter(n -> n.endsWith(".json")).map(n -> n.substring(0, n.length() - 5)).toList();
