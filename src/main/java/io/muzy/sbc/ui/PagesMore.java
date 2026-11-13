@@ -523,7 +523,7 @@ final class PagesMore {
         ui.meter(x + 6, y + 12, w - 12, 2, l.toNext() <= 0 ? 1 : l.progress(), accent);
     }
 
-    // a maxed level: a warm gold card, a gold edge, and a soft light that runs across it every few seconds
+    // a maxed level or collection: a warm gold card, a gold edge, and a soft light that runs across it every few seconds
     static void maxedBackground(MenuUi ui, int x, int y, int w, int h) {
         ui.hoverRound(x, y, w, h, 6, 0x2EFFB833, 0x40FFB833);
         ui.rect(x + 2, y, w - 4, 1, 0x66FFD27A);
@@ -1059,6 +1059,8 @@ final class PagesMore {
             long next = i.next(shown), from = tier == 0 ? 0 : i.tiers()[tier - 1];
             // CollectionItemWidget: ":" in the id becomes "-"
             String item = io.muzy.sbc.core.ItemRepo.get(i.id()) != null ? i.id() : i.id().replace(':', '-');
+            // a maxed collection gets the same gold card as a maxed skill, a row high so the rows do not touch
+            if (max) maxedBackground(ui, cx - 3, cy - 2, col + 6, 13);
             ui.textRight(Prices.coins(shown), cx + col, cy, shown == 0 ? Ui.DIM : Ui.GOLD);
             ui.icon(io.muzy.sbc.core.ItemIcons.of(item), cx, cy, 0.5f);
             ui.text(ui.ellipsize(i.name() + " " + (tier == 0 ? "0" : roman(tier)), col - 54), cx + 10, cy, max ? Ui.GOLD : shown == 0 ? Ui.DIM : Ui.TEXT);
