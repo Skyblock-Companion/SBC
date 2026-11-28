@@ -693,7 +693,7 @@ public final class GameRead {
         return out;
     }
 
-    // from skyhanni AccessoryBagApi: "Accessory Bag (1/2)". each page replaces what it had so what you took out goes
+    // from skyhanni AccessoryBagApi: "(1/6) Accessory Bag". each page replaces what it had so what you took out goes
     private static void accessoryPage(Seen s, String title, List<MenuItem> items) {
         Matcher number = BAG_PAGE_NUMBER.matcher(title);
         int page = number.find() ? Integer.parseInt(number.group(1)) : 1;
