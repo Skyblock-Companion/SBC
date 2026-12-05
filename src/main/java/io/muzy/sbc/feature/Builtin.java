@@ -278,6 +278,7 @@ public final class Builtin {
         io.muzy.sbc.rift.Rift.register();
         io.muzy.sbc.crimson.Crimson.register();
         io.muzy.sbc.item.enchants.EnchantTooltip.register();
+        io.muzy.sbc.item.enchants.MissingEnchants.register();
         io.muzy.sbc.item.market.Market.register();
         io.muzy.sbc.item.guard.ConsumableProtection.register();
         io.muzy.sbc.item.calc.SignCalculator.register();
