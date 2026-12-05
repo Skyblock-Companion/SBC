@@ -124,7 +124,8 @@ public final class GardenPlotsPanel {
             paintTab(ui, left, top, cw, s.height, ItemList.standing(left, cw, s.width), ContainerValue.hudBoxes(s));
         } else {
             onLeft = at[2] == 1;
-            paint(ui, at[0], at[1], now, infested);
+            var me = Minecraft.getInstance().player;
+            paint(ui, at[0], at[1], now, infested, me == null ? -1 : io.muzy.sbc.garden.plot.GardenPlotInfo.cellAt(me.getX(), me.getZ()));
             if (mx > px + 4 && my > py + 4 && mx < px + pw - 16 && my < py + Modern.BAND) g.requestCursor(com.mojang.blaze3d.platform.cursor.CursorTypes.RESIZE_ALL);
         }
         placed = true;
@@ -186,6 +187,11 @@ public final class GardenPlotsPanel {
 
     // open panel here. now + infested drive the red flash
     public static void paint(Ui ui, int x, int y, long now, List<Integer> infested) {
+        paint(ui, x, y, now, infested, -1);
+    }
+
+    // here: the cell you stand in, it gets a bright edge. -1 = none
+    public static void paint(Ui ui, int x, int y, long now, List<Integer> infested, int here) {
         px = x;
         py = y;
         pw = W;
@@ -221,6 +227,8 @@ public final class GardenPlotsPanel {
                 if (hovered && !pane(item)) ui.icon(item, cx, cy, 1.125f);
                 else ui.icon(item, cx, cy, 1f);
             }
+            // where you stand: a steady bright edge, the pest flash goes over it
+            if (!choosing && i == here) border(ui, cx, cy, CELL - 1, CELL - 1, 0xFFFFFFFF);
             if (sick && flash) border(ui, cx, cy, CELL - 1, CELL - 1, 0xFFFF0000);
             if (choosing) {
                 if (hovered) ui.tooltip("§f" + iconName(i));
@@ -234,7 +242,7 @@ public final class GardenPlotsPanel {
                 if (hovered) ui.tooltip("§7Not learned yet", "§7Open the §fDesk §7and §fConfigure Plots §7once.");
                 continue;
             }
-            if (hovered) tip(ui, i, sick);
+            if (hovered) tip(ui, i, sick, i == here);
             ui.clickRight(cx, cy, CELL, CELL, () -> teleport(plot), () -> {
                 if (plot != GardenPlots.BARN) editing = plot;
             });
@@ -251,8 +259,8 @@ public final class GardenPlotsPanel {
         return id == null ? "None" : GameState.strip(io.muzy.sbc.core.ItemRepo.name(id));
     }
 
-    private static void tip(Ui ui, int plot, boolean sick) {
-        String name = plot == GardenPlots.BARN ? "§fThe Barn" : "§7Plot - §a§l" + PanelStore.data().plots[plot].name;
+    private static void tip(Ui ui, int plot, boolean sick, boolean here) {
+        String name = (plot == GardenPlots.BARN ? "§fThe Barn" : "§7Plot - §a§l" + PanelStore.data().plots[plot].name) + (here ? " §f(you are here)" : "");
         if (sick) ui.tooltip(name, "§c§lGROSS! This plot has pests!", "", "§e§lClick to TP to it!", "§7Right click: custom icon");
         else if (plot == GardenPlots.BARN) ui.tooltip(name, "", "§e§lClick to TP to it!");
         else ui.tooltip(name, "", "§e§lClick to TP to it!", "§7Right click: custom icon");
