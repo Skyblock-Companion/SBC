@@ -180,6 +180,7 @@ public class SbcMod implements ClientModInitializer {
 
         Safe.endTick("SbcMod.tick", this::tick);
         io.muzy.sbc.core.Warmup.register();
+        io.muzy.sbc.core.Whispers.register();
         Safe.startTick("KeyClashes.settle", mc -> io.muzy.sbc.mc.KeyClashes.settle(mc, lockKey));
         //? if >=26.3 {
         io.muzy.sbc.mc.TextInput.register();

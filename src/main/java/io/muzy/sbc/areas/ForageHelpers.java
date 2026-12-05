@@ -844,10 +844,15 @@ public final class ForageHelpers {
         boolean maxed = level >= max;
         int costAt = -1;
         for (int i = 0; i < tip.size(); i++) if (Patterns.get("SH.mining.hotm.perk.cost.new").matcher(GameState.strip(tip.get(i).getString()).trim()).matches()) costAt = i;
-        if (costAt >= 0 && !maxed && level > 0 && opt(HOTF, "current") && whispers >= 0) {
+        // a perk costs Forest or Desert Whispers, its cost line says which: what you have of that one
+        String kind = null;
+        for (int i = costAt + 1; costAt >= 0 && i < Math.min(tip.size(), costAt + 3) && kind == null; i++) kind = io.muzy.sbc.core.Whispers.kindIn(tip.get(i).getString());
+        long have = kind == null ? -1 : io.muzy.sbc.core.Whispers.of(kind);
+        if (have < 0 && io.muzy.sbc.core.Whispers.FOREST.equals(kind)) have = whispers;
+        if (costAt >= 0 && !maxed && level > 0 && opt(HOTF, "current") && have >= 0) {
             tip.add(costAt + 2, Component.literal(" "));
             tip.add(costAt + 3, Component.literal("§7You have"));
-            tip.add(costAt + 4, Component.literal("§3" + String.format(Locale.ROOT, "%,d", whispers) + " Forest Whispers"));
+            tip.add(costAt + 4, Component.literal((kind.equals(io.muzy.sbc.core.Whispers.DESERT) ? "§6" : "§3") + String.format(Locale.ROOT, "%,d", have) + " " + kind + " Whispers"));
         }
         if (costAt >= 0 && opt(HOTF, "ten") && mc.hasShiftDown()) {
             int to = Math.min(level + 10, max), levels = Math.min(max - level, 10);

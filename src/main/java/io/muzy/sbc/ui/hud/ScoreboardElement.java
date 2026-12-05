@@ -36,11 +36,11 @@ public final class ScoreboardElement extends HudElement {
 
     public static final List<String> ALL = List.of("TITLE", "LOBBY_CODE", "DATE", "TIME", "ISLAND", "LOCATION", "PLAYER_AMOUNT", "SKYBLOCK_XP",
             "PURSE", "BANK", "BITS", "MOTES", "COPPER", "GEMS", "SOULFLOW", "NORTH_STARS", "HEAT", "COLD", "SOWDUST", "VISITING", "QUIVER",
-            "POWER", "TUNING", "COOKIE", "GROWTH_STAGE", "POWDER", "OBJECTIVE", "SLAYER", "EVENTS", "PARTY", "MAYOR", "FOOTER", "EMPTY_LINE", "PROFILE", "CHUNKED_STATS");
+            "POWER", "TUNING", "COOKIE", "GROWTH_STAGE", "POWDER", "WHISPERS", "OBJECTIVE", "SLAYER", "EVENTS", "PARTY", "MAYOR", "FOOTER", "EMPTY_LINE", "PROFILE", "CHUNKED_STATS");
     public static final List<String> DEFAULT = List.of("TITLE", "LOBBY_CODE", "EMPTY_LINE", "DATE", "TIME", "ISLAND", "LOCATION", "PLAYER_AMOUNT",
             "EMPTY_LINE", "SKYBLOCK_XP", "EMPTY_LINE", "MOTES", "PURSE", "BANK", "SOULFLOW", "VISITING", "COPPER", "GEMS", "COLD", "NORTH_STARS",
             "HEAT", "SOWDUST", "EVENTS", "EMPTY_LINE", "BITS", "QUIVER", "TUNING", "POWER", "OBJECTIVE", "COOKIE", "GROWTH_STAGE", "EMPTY_LINE", "SLAYER",
-            "POWDER", "PARTY", "MAYOR");
+            "POWDER", "WHISPERS", "PARTY", "MAYOR");
     public static final Map<String, String> NAMES = new LinkedHashMap<>();
 
     static {
@@ -70,6 +70,7 @@ public final class ScoreboardElement extends HudElement {
         NAMES.put("COOKIE", "Booster cookie");
         NAMES.put("GROWTH_STAGE", "Next growth stage");
         NAMES.put("POWDER", "Powders");
+        NAMES.put("WHISPERS", "Whispers (Heart of the Forest)");
         NAMES.put("OBJECTIVE", "Objective");
         NAMES.put("SLAYER", "Slayer quest");
         NAMES.put("EVENTS", "Events");
@@ -385,6 +386,17 @@ public final class ScoreboardElement extends HudElement {
                     if (!p.isEmpty()) {
                         out.add("§9§lPowder");
                         out.addAll(p);
+                    }
+                }
+                case "WHISPERS" -> {
+                    // both kinds on the foraging islands, from what the tab last showed of each
+                    if ("GALATEA".equals(GameState.island) || "TORRHUS_CANYON".equals(GameState.island) || io.muzy.sbc.SbcMod.DEV) {
+                        long forest = io.muzy.sbc.core.Whispers.of(io.muzy.sbc.core.Whispers.FOREST), desert = io.muzy.sbc.core.Whispers.of(io.muzy.sbc.core.Whispers.DESERT);
+                        if (forest >= 0 || desert >= 0) {
+                            out.add("\u00a72\u00a7lWhispers");
+                            if (forest >= 0) out.add(" \u00a77- \u00a73Forest: \u00a7f" + num(forest));
+                            if (desert >= 0) out.add(" \u00a77- \u00a76Desert: \u00a7f" + num(desert));
+                        }
                     }
                 }
                 case "OBJECTIVE" -> {
