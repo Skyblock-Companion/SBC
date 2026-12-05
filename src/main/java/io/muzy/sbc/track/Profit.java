@@ -819,6 +819,14 @@ public final class Profit {
 
     private static long lastFishAt;
 
+    // one line for the Fishing card in the fishing view: what this session brought in and per hour. null when nothing yet
+    public static String fishingLine() {
+        double total = FISHING.total(Trackers.Scope.SESSION);
+        if (total <= 0) return null;
+        double perHour = FISHING.perHour();
+        return "§6" + brief(total) + (perHour > 0 ? " §7· §6" + brief(perHour) + "§7/h" : "");
+    }
+
     private static final Card FISHING_CARD = new Card("fishing_profit", "Fishing profit", "Fishing", 39, FISHING) {
         @Override
         boolean relevant() {

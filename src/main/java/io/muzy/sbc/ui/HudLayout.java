@@ -210,6 +210,7 @@ public final class HudLayout {
 
     private static boolean shows(HudElement e) {
         try {
+            if (!e.demo && io.muzy.sbc.areas.FishingView.hides(e.id)) return false;
             return e.shows();
         } catch (Throwable t) {
             return false;

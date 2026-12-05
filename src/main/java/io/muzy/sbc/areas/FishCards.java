@@ -288,6 +288,14 @@ public final class FishCards {
         FishHooks.say("§c" + line);
     }
 
+    // one line for the Fishing card in the fishing view: yours, around, time left. null when the cap card would not show
+    static String capLine() {
+        if (FishState.liveCount() == 0 || !capHere()) return null;
+        int own = FishState.ownCount(), all = FishState.liveCount();
+        long left = (long) Math.max(0, opt(CAP, "alert_seconds").number() * 1000 - Math.max(0, FishState.oldestAge()));
+        return (own >= PERSONAL_CAP ? "§c" : "§a") + own + "§7/" + PERSONAL_CAP + " §7· " + (all >= GLOBAL_CAP ? "§c" : "§f") + all + "§7/" + GLOBAL_CAP + " around §7· " + (left == 0 ? "§c" : "§b") + SbTime.dur(left);
+    }
+
     private static RichCard.Content capContent(int own, int all, long ageMs) {
         List<RichCard.Line> out = new ArrayList<>();
         double alert = opt(CAP, "alert_seconds").number() * 1000;
@@ -460,6 +468,17 @@ public final class FishCards {
             out.add(RichCard.Line.row("Chance", "§b" + Math.round(chance * 100) + "%").raw().meter(chance));
         }
         return new RichCard.Content("", out);
+    }
+
+    // one line for the Fishing card in the fishing view, null when the Golden Fish card would not show
+    static String goldenLine() {
+        if (!goldenActive()) return null;
+        long now = System.currentTimeMillis();
+        if (gEntity != null) return "§6§lUP §7· §b" + gInteractions + "§7/" + MAX_INTERACTIONS + " hits · §b" + SbTime.dur(Math.max(0, gDespawnAt - now));
+        if (gBase == 0) return "§7cast the rod";
+        long min = minSpawn();
+        if (gBase + min > now) return "§7in §b" + SbTime.dur(gBase + min - now);
+        return "§apossible §7· §b" + Math.round(Math.min(1, (now - gBase - min) / (double) (4 * 60_000L)) * 100) + "%";
     }
 
     private static final RichCard GOLDEN_CARD = new RichCard(GOLDEN, "Golden Fish", "Fishing", Zone.TOP_LEFT, 37, GOLDEN) {
@@ -827,6 +846,27 @@ public final class FishCards {
         return new RichCard.Content("", out);
     }
 
+    // the short Trophy fish card: the fish you just caught, and how many kinds you still miss at each tier
+    static RichCard.Content trophyShort(Map<String, Map<String, Integer>> all, long now) {
+        if (all == null || all.isEmpty()) return new RichCard.Content("", List.of(RichCard.Line.row("No data", "§eTalk to Odger").raw()));
+        List<RichCard.Line> out = new ArrayList<>();
+        if (!newFish.isEmpty() && now - newAt < 10 * 60_000L) {
+            int r = java.util.Arrays.asList(RANKS).indexOf(newRank);
+            out.add(RichCard.Line.row("Last", "§f" + name(newFish) + " " + (r < 0 ? "§7" : RANK_CODE[r]) + newRank).key("Last").raw());
+        }
+        StringBuilder missing = new StringBuilder();
+        int kinds = info().size();
+        for (int r = 0; r < 4; r++) {
+            int none = 0;
+            for (String k : info().keySet()) if (count(all.get(k), r) == 0) none++;
+            if (missing.length() > 0) missing.append(" §7· ");
+            missing.append(RANK_CODE[r]).append(RANKS[r].charAt(0)).append(' ').append(none);
+        }
+        out.add(RichCard.Line.row("Missing", missing.toString()).key("Missing").raw());
+        if (trophyKey != null && !trophyKey.isUnbound()) out.add(RichCard.Line.row("All " + kinds, "§7hold " + trophyKey.getTranslatedKeyMessage().getString()).key("All").raw());
+        return new RichCard.Content("", out);
+    }
+
     private static boolean trophyWhen() {
         return switch (opt(TROPHY, "when").choice()) {
             case "Always" -> true;
@@ -846,6 +886,8 @@ public final class FishCards {
         @Override
         protected Content live() {
             Seen s = GameProfile.current();
+            // in the fishing view only what you just caught and what is missing, the whole list with the trophy key
+            if (FishingView.active() && !FishHooks.held(trophyKey)) return trophyShort(s == null ? null : s.trophyFish, System.currentTimeMillis());
             return trophyContent(s == null ? null : s.trophyFish);
         }
 
@@ -981,6 +1023,7 @@ public final class FishCards {
     // --- register ---
 
     public static void register() {
+        FishingView.register();
         Features.add(new Feature("fishing_state", "Fishing", "Rods, bait and sea creatures", "What the fishing helpers read: your rod, the bobber, the bait and which sea creatures are alive.", "").alwaysOn().when(SKYBLOCK).tick(FishState::tick).left(FishState::reset));
         ChatBus.register(ChatBus.OBSERVE + 7, "fishing_state", null, FishState::chat);
         FishHooks.scan(FishState.SCAN);
