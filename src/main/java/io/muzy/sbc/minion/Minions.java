@@ -16,7 +16,7 @@ public final class Minions {
 
     public static final List<String> FUELS = List.of("Hyper Catalyst", "Catalyst", "Tasty Cheese", "Foul Flesh", "Hamster Wheel",
             "Plasma Bucket", "Magma Bucket", "Enchanted Lava Bucket", "Everburning Flame", "Inferno Minion Fuel", "Solar Panel",
-            "Enchanted Charcoal", "Enchanted Coal", "Block of Coal", "Enchanted Bread", "Coal");
+            "Enchanted Charcoal", "Enchanted Coal", "Block of Coal", "Enchanted Bread", "Coal", "Lava Bucket");
     public static final List<String> UPGRADES = List.of("Super Compactor 3000", "Compactor", "Diamond Spreading", "Minion Expander",
             "Flycatcher", "Auto Smelter", "Budget Hopper", "Enchanted Hopper", "Corrupt Soil", "Sleepy Hollow", "Lesser Soulflow Engine",
             "Soulflow Engine", "Krampus Helmet", "Enchanted Egg", "Potato Spreading", "Berberis Fuel Injector", "Mithril Infusion");
