@@ -324,22 +324,55 @@ public final class Trackers {
 
     // a compactor turns the items you picked up into their enchanted form. both would count as gained, so when the
     // made item comes in, the items it was made from that just left you come off again
-    static void netCompaction(String made, long amount, long now) {
+    // what a compactor makes this item from: one kind of item, so many of it for so many made. null if nothing
+    record Compacts(String base, long per, int makes) {}
+
+    static Compacts compacts(String made) {
         for (io.muzy.sbc.core.ItemInfo.Recipe r : io.muzy.sbc.core.ItemInfo.recipes(made)) {
             if (r.parts().isEmpty() || r.resultCount() <= 0) continue;
             String base = r.parts().get(0).id();
             if (base.equals(made) || !r.parts().stream().allMatch(p -> p.id().equals(base))) continue;
-            long per = r.parts().stream().mapToLong(io.muzy.sbc.core.ItemInfo.Part::count).sum();
-            long[] lost = RECENT_LOSS.get(base);
-            if (lost == null || lost[0] <= 0 || now - lost[1] > COMPACT_MS) continue;
-            long used = Math.min(lost[0], per * amount / r.resultCount());
-            if (used <= 0) continue;
-            lost[0] -= used;
-            get("loot", "Items gained").add(base, -used);
-            for (var l : LISTENERS) l.accept(base, (int) -Math.min(Integer.MAX_VALUE, used));
-            for (var l : FRESH) l.accept(base, (int) -Math.min(Integer.MAX_VALUE, used));
-            return;
+            return new Compacts(base, r.parts().stream().mapToLong(io.muzy.sbc.core.ItemInfo.Part::count).sum(), r.resultCount());
         }
+        return null;
+    }
+
+    // a compactor working on the sacks: one [Sacks] line has the compacted item coming in and what it was made from
+    // going out. those removals are the compactor, never a menu, so they always come off. base id -> how many, and
+    // the made items that found their base in the line. pure, for tests
+    record SackCompaction(Map<String, Long> used, java.util.Set<String> made) {}
+
+    static SackCompaction compactedInSacks(Map<String, Long> changes) {
+        Map<String, Long> used = new HashMap<>();
+        java.util.Set<String> made = new java.util.HashSet<>();
+        for (var e : changes.entrySet()) {
+            if (e.getValue() <= 0) continue;
+            Compacts c = compacts(e.getKey());
+            if (c == null) continue;
+            long removed = -changes.getOrDefault(c.base(), 0L) - used.getOrDefault(c.base(), 0L);
+            if (removed <= 0) continue;
+            used.merge(c.base(), Math.min(removed, c.per() * e.getValue() / c.makes()), Long::sum);
+            made.add(e.getKey());
+        }
+        return new SackCompaction(used, made);
+    }
+
+    static void netCompaction(String made, long amount, long now) {
+        Compacts c = compacts(made);
+        if (c == null) return;
+        long[] lost = RECENT_LOSS.get(c.base());
+        if (lost == null || lost[0] <= 0 || now - lost[1] > COMPACT_MS) return;
+        long used = Math.min(lost[0], c.per() * amount / c.makes());
+        if (used <= 0) return;
+        lost[0] -= used;
+        takeOff(c.base(), used, true);
+    }
+
+    // items that turned out not to be gained after all: off the loot list, and off the trackers when fresh
+    private static void takeOff(String id, long amount, boolean fresh) {
+        get("loot", "Items gained").add(id, -amount);
+        for (var l : LISTENERS) l.accept(id, (int) -Math.min(Integer.MAX_VALUE, amount));
+        if (fresh) for (var l : FRESH) l.accept(id, (int) -Math.min(Integer.MAX_VALUE, amount));
     }
 
     // the [Sacks] message (skyhanni data/SackApi.kt onChat): the "+5 items" / "-2 items" parts have hovers
@@ -352,23 +385,30 @@ public final class Trackers {
         if (text.isEmpty()) return ChatBus.PASS;
         long now = System.currentTimeMillis();
         boolean removals = countsRemovals(GameState.strip(line.plain()).trim(), now - lastMenuAt);
-        for (var e : parseSackChanges(text).entrySet()) {
+        boolean fresh = now - lastSackMenuAt > 10_000;
+        Map<String, Long> changes = parseSackChanges(text);
+        SackCompaction compaction = compactedInSacks(changes);
+        for (var e : changes.entrySet()) PickupLog.add(e.getKey(), e.getValue());
+        // what came in first, then what left, so a tracker has the items before they come off
+        for (var e : changes.entrySet()) {
             String id = e.getKey();
             long delta = e.getValue();
-            PickupLog.add(id, delta);
-            // what left the sacks with no menu open: a compactor turning 160 Mushroom into an Enchanted Mushroom, or
-            // /gfs taking items out. it comes off again, so a compacted item and the items it was made from count once
-            if (!id.startsWith("vanilla:") && delta < 0 && removals) {
-                get("loot", "Items gained").add(id, delta);
-                for (var l : LISTENERS) l.accept(id, (int) Math.max(Integer.MIN_VALUE, delta));
-                if (now - lastSackMenuAt > 10_000) for (var l : FRESH) l.accept(id, (int) Math.max(Integer.MIN_VALUE, delta));
-            }
-            if (!id.startsWith("vanilla:") && delta > 0) {
-                netCompaction(id, delta, System.currentTimeMillis());
-                get("loot", "Items gained").add(id, delta);
-                for (var l : LISTENERS) l.accept(id, (int) Math.min(Integer.MAX_VALUE, delta));
-                if (System.currentTimeMillis() - lastSackMenuAt > 10_000) for (var l : FRESH) l.accept(id, (int) Math.min(Integer.MAX_VALUE, delta));
-            }
+            if (id.startsWith("vanilla:") || delta <= 0) continue;
+            // made in the sacks from what left them in this same line: that comes off below, not from the inventory
+            if (!compaction.made().contains(id)) netCompaction(id, delta, now);
+            get("loot", "Items gained").add(id, delta);
+            for (var l : LISTENERS) l.accept(id, (int) Math.min(Integer.MAX_VALUE, delta));
+            if (fresh) for (var l : FRESH) l.accept(id, (int) Math.min(Integer.MAX_VALUE, delta));
+        }
+        for (var e : changes.entrySet()) {
+            String id = e.getKey();
+            long left = -e.getValue();
+            if (id.startsWith("vanilla:") || left <= 0) continue;
+            // what the compactor used always comes off. the rest only with no menu open: /gfs taking items out is
+            // gone again, selling or a visitor in a menu is not. a compacted item and its items count once
+            long compacted = Math.min(left, compaction.used().getOrDefault(id, 0L));
+            if (compacted > 0) takeOff(id, compacted, true);
+            if (removals && left > compacted) takeOff(id, left - compacted, fresh);
         }
         return ChatBus.PASS;
     }

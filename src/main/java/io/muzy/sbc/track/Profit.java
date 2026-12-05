@@ -498,7 +498,11 @@ public final class Profit {
     }
 
     private static boolean farming() {
-        return System.currentTimeMillis() - GardenCropSpeed.lastBrokenTime < 5000;
+        return farmedWithin(5000);
+    }
+
+    private static boolean farmedWithin(long ms) {
+        return System.currentTimeMillis() - GardenCropSpeed.lastBrokenTime < ms;
     }
 
     private static boolean foraging() {
@@ -968,12 +972,26 @@ public final class Profit {
         return q != null && q.phase() == Slayers.Phase.FIGHTING;
     }
 
+    // a compacted item came in and the items it was made from come off again. every tracker that counted them takes
+    // them back, whatever it is doing now: the [Sacks] line with the compacted item can come half a minute later,
+    // and a tracker that only counts "while farming" would keep both the Cactus and the Enchanted Cactus Green
+    static void takeBack(Session s, String id, long amount) {
+        double[] had = s.data.items(Trackers.Scope.SESSION).get(id);
+        if (had == null || had[0] <= 0 || amount <= 0) return;
+        s.item(id, -Math.min((long) had[0], amount));
+    }
+
     static void onGain(String id, int amount) {
         if (!GameState.inSkyBlock && !SbcMod.DEV) return;
         warn(id, amount);
         ProfitCards.onGain(id, amount);
         TOTAL.item(id, amount);
-        if (garden() && farming()) FARMING.item(id, amount);
+        if (amount < 0) {
+            for (Session s : List.of(FARMING, SLAYER, FISHING, MINING, WINTER, FORAGING)) takeBack(s, id, -(long) amount);
+            return;
+        }
+        // what the sacks took in while you farmed shows up to 30 seconds later
+        if (garden() && farmedWithin(35_000)) FARMING.item(id, amount);
         if (slayering()) {
             String boss = Slayers.quest().boss();
             if (ANY_KIND.contains(id) || slayerItems(boss).contains(id)) {
