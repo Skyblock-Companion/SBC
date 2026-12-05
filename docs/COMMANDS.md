@@ -72,6 +72,7 @@ Every `/sbc <word>` also works as one word: `/sbc nav` is `/sbcnav`, `/sbc wp ad
 - `/sbc skills goal [skill] [level]` - Lists your skill goals, sets one, or clears it with no level.
 - `/sbc skills levelwithxp <xp>` - The level that much XP gives.
 - `/sbc skills xpforlevel <level>` - The XP that level needs.
+- `/sbc collections goal [collection] [tier]` - Lists your collection goals, sets one (like `hard_stone 7`), or clears it with no tier.
 
 ## Garden
 

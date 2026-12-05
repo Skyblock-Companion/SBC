@@ -56,6 +56,7 @@ public final class Commands {
         describe("learn", "Teach the routine how a task's chat line reads: /sbc learn <task>");
         describe("dye", "Colour the armor you wear, only for you: /sbc dye <piece> <colour>");
         describe("skills", "Skill numbers and goals: levelwithxp, xpforlevel, goal");
+        describe("collections", "Collection goals: /sbc collections goal <collection> <tier>");
         describe("slayers", "Your best kill time of a slayer: /sbc slayers <slayer>");
         describe("museum", "Read your Museum again: /sbc museum resync");
         describe("coopmembers", "Former co-op members to hide: add, remove");
@@ -85,7 +86,7 @@ public final class Commands {
 
     static {
         group("Open", "config settings hudedit storage lastopened wiki wikithis pv profile pets museum waypoints rules shortcuts todos colors credits setup tutorial whatsnew discord help");
-        group("Set up", "rule downloadtodo remind speed dye custom nightvision mouselock sensreduce protectitem preventsell supercraftpreset importshards import coopmembers skills cropstartlocation sethoelevel bingotoggle disableall");
+        group("Set up", "rule downloadtodo remind speed dye custom nightvision mouselock sensreduce protectitem preventsell supercraftpreset importshards import coopmembers skills collections cropstartlocation sethoelevel bingotoggle disableall");
         group("Find your way", "nav stop route wp navall navclipboard ordered crystalwaypoints relics relicsfoundall relicsreset soulsfoundall soulsreset found rescueboard tpinfested enigma greenhouse lanedetection");
         group("Work out", "calc calccrop calccroptime cropsin croptime blockstrength ping tps gardenuptime hoppitystats slayers addusedgifts carry copyunderbid copy refreshprices bingoupdate bingoreload fixminions dungeonsound learn");
         group("Share", "sendcoords sharecorpse shareegg sharemineshaft sharerare sharevanquisher");

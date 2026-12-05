@@ -823,6 +823,7 @@ Shorter commands and your own. `/sbc` lists every command of the mod.
 + **All skills**: Every skill with its level and its XP out of what the next level needs. Hide a skill in the HUD editor.
 + **Skill goals**: A level you are working towards, set with /sbc skills goal: the bar and the cards count to it instead of to the next level.
 + **Levels past the cap**: A maxed skill keeps counting from what its XP would be worth, as the levels Hypixel stops showing.
++ **Collection goals**: A collection tier you are working towards, set with /sbc collections goal: a card counts your collection to it, and a line says when you get there.
 + **Experiment solvers**: Chronomatron and Ultrasequencer: the next click stands out and a wrong click is refused. Superpairs: every card you have seen stays visible, pairs stand out.
 + **Experiments dry streak**: Attempts and Enchanting XP since your last ultra-rare, beside the table's menus. /sbc resetdrystreak starts it over.
 

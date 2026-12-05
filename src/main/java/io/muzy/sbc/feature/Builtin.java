@@ -256,6 +256,7 @@ public final class Builtin {
         io.muzy.sbc.areas.AreaPack.register();
         io.muzy.sbc.minion.MinionFeatures.register();
         io.muzy.sbc.skills.SkillCards.register();
+        io.muzy.sbc.skills.CollectionGoals.register();
         io.muzy.sbc.pets.PetExtras.register();
         io.muzy.sbc.core.Bits.register();
         io.muzy.sbc.areas.CommunityUpgrades.register();
