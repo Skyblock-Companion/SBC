@@ -177,6 +177,7 @@ public final class FishCards {
     };
 
     private static String reelValue(String raw) {
+        if (raw == null) return "§7-";
         if (raw.isEmpty()) return "§7Line out";
         boolean alert = raw.equals("!!!");
         if (!alert) {
@@ -193,18 +194,20 @@ public final class FishCards {
     private static RichCard.Content reelContent(String raw, long ms) {
         List<RichCard.Line> out = new ArrayList<>();
         out.add(RichCard.Line.row("Reel", reelValue(raw)).raw());
+        // the bobber line stays when the line is in, so the card keeps its height between casts
         if (ms >= 0) {
             double s = ms / 1000.0;
             out.add(RichCard.Line.row("Bobber", (s >= 20 ? "§a" : "§f") + String.format(Locale.ROOT, "%.1fs", s)).raw().meter(Math.min(1, s / 20), s >= 20 ? Modern.GOOD : 0xFF4FC3F7));
-        }
+        } else out.add(RichCard.Line.row("Bobber", "§7-").raw().meter(0, 0xFF4FC3F7));
         return new RichCard.Content("", out);
     }
 
-    private static final RichCard REEL_CARD = new RichCard(REEL, "Reel timer", "Fishing", Zone.TOP_LEFT, 38, REEL) {
+    // above the hotbar, and there the whole time the rod is in your hand: casting and reeling no longer move the cards
+    private static final RichCard REEL_CARD = new RichCard(REEL, "Reel timer", "Fishing", Zone.BOTTOM_CENTER, 44, REEL) {
         @Override
         public boolean visible() {
             Minecraft mc = Minecraft.getInstance();
-            return (mc.player != null && mc.player.fishing != null && FishState.holdingRod) || io.muzy.sbc.SbcMod.DEV;
+            return (mc.player != null && FishState.holdingRod) || io.muzy.sbc.SbcMod.DEV;
         }
 
         @Override
@@ -214,6 +217,8 @@ public final class FishCards {
 
         @Override
         protected Content live() {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player == null || mc.player.fishing == null) return reelContent(null, -1);
             long from = opt(REEL, "from_liquid").bool() ? FishState.liquidAt : FishState.castAt;
             return reelContent(reelText, from == 0 ? -1 : System.currentTimeMillis() - from);
         }
