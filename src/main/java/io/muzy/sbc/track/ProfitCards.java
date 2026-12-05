@@ -815,19 +815,19 @@ public final class ProfitCards {
         }
     }
 
+    // one loot line's name and count, by skyhanni ItemUtils.readItemAmount like their getLoot: the count is only the
+    // §8x after the name, so "Pickonimbus 2000" is one pickaxe and not 2000 (SBC issue 4)
+    static io.muzy.sbc.garden.GardenItems.Amount nucleusAmount(String line) {
+        io.muzy.sbc.garden.GardenItems.Amount a = io.muzy.sbc.garden.GardenItems.readItemAmount(line.trim());
+        String name = GameState.strip(a == null ? line : a.name()).trim();
+        return new io.muzy.sbc.garden.GardenItems.Amount(name, a == null ? 1 : Math.max(1, a.amount()));
+    }
+
     // from skyhanni CrystalNucleusApi.getLoot. books it cant name wait in skyhanni for your inventory, here theyre left out
     private static void nucleusLoot(String line) {
-        String clean = GameState.strip(line).trim();
-        Matcher after = Pattern.compile("^(.+?) x?([\\d,]+)$").matcher(clean), before = Pattern.compile("^x?([\\d,]+)x? (.+)$").matcher(clean);
-        long n = 1;
-        String name = clean;
-        if (after.matches()) {
-            name = after.group(1).trim();
-            n = Profit.amount(after.group(2));
-        } else if (before.matches()) {
-            n = Profit.amount(before.group(1));
-            name = before.group(2).trim();
-        }
+        io.muzy.sbc.garden.GardenItems.Amount loot = nucleusAmount(line);
+        String name = loot.name();
+        long n = loot.amount();
         if (name.contains(" Powder")) return;
         if (name.startsWith("Enchanted")) {
             Matcher book = BOOK.matcher(name);
