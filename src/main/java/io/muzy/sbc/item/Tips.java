@@ -137,6 +137,11 @@ public final class Tips {
             return id;
         }
         if (!id.isEmpty() && Prices.get(id) != null) return id;
+        // a shard is ATTRIBUTE_SHARD in your inventory, the Bazaar sells each one as SHARD_<NAME>
+        if (id.equals("ATTRIBUTE_SHARD")) {
+            String shard = io.muzy.sbc.item.tooltip.TipExtras.shardProduct(io.muzy.sbc.core.GameState.strip(st.getHoverName().getString()).trim());
+            if (Prices.get(shard) != null) return shard;
+        }
         String byName = Prices.idFromName(st.getHoverName().getString());
         if (!byName.isEmpty() && Prices.get(byName) != null) return byName;
         return id;
