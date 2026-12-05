@@ -217,6 +217,7 @@ public final class Widgets {
                 io.muzy.sbc.chat.Peek::active, io.muzy.sbc.chat.Peek::width, io.muzy.sbc.chat.Peek::height,
                 io.muzy.sbc.chat.Peek::draw, 300, 80));
         HudLayout.add(io.muzy.sbc.ui.hud.BarsElement.I);
+        HudLayout.add(io.muzy.sbc.ui.hud.AirCard.I);
         io.muzy.sbc.ui.hud.BarsElement.registerParts();
         HudLayout.add(io.muzy.sbc.ui.hud.TextElement.I);
         io.muzy.sbc.ui.hud.InfoElements.register();
