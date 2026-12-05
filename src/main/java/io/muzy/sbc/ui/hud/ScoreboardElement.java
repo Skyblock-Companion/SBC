@@ -444,7 +444,11 @@ public final class ScoreboardElement extends HudElement {
                     }
                     for (int i = 0; i < L.used.length; i++) {
                         if (L.used[i] || L.plain.get(i).isBlank()) continue;
-                        if (isEvent(L.fmt.get(i))) out.add(L.take(i));
+                        if (!isEvent(L.fmt.get(i))) continue;
+                        out.add(L.take(i));
+                        // its own lines go with it, like a contest's bracket under "Miria's Contest": the indented
+                        // ones right after it, up to the next blank line
+                        for (int j = i + 1, k = 0; j < L.used.length && k < 3 && !L.used[j] && !L.plain.get(j).isBlank() && L.plain.get(j).startsWith(" "); j++, k++) out.add(L.take(j));
                     }
                 }
                 default -> {
