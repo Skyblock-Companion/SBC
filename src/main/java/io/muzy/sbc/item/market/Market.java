@@ -236,6 +236,10 @@ public final class Market {
         var conn = mc.getConnection();
         if (conn == null) return;
         String name = GameState.strip(ItemRepo.name(id)).trim();
+        if (GameState.cookieKnownOff()) {
+            io.muzy.sbc.ui.MarketSearchScreen.noCookie();
+            return;
+        }
         if (Prices.get(id) != null) {
             BazaarApi.onSearch(name);
             conn.sendCommand("bz " + name);

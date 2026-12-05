@@ -596,7 +596,18 @@ public final class MarketSearchScreen extends Screen {
         Minecraft mc = Minecraft.getInstance();
         var conn = mc.getConnection();
         mc.gui.setScreen(null);
-        if (conn != null && !name.isBlank()) conn.sendCommand(cmd + " " + name.trim());
+        if (conn == null || name.isBlank()) return;
+        // the search commands need a Booster Cookie: say how it works without one instead of Hypixel refusing
+        if (io.muzy.sbc.core.GameState.cookieKnownOff()) {
+            noCookie();
+            return;
+        }
+        conn.sendCommand(cmd + " " + name.trim());
+    }
+
+    public static void noCookie() {
+        var p = Minecraft.getInstance().player;
+        if (p != null) p.sendSystemMessage(net.minecraft.network.chat.Component.literal("§b[SBC] §cSearching the Bazaar or Auction House from anywhere needs a Booster Cookie. §7Without one, open them at the Hub and click Search: SBC's search works there."));
     }
 
     @Override

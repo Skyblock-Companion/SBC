@@ -47,6 +47,11 @@ public final class GameState {
         if (line.trim().startsWith("You consumed a Booster Cookie!")) CookieBuff.ate(System.currentTimeMillis());
     }
 
+    // the tab or the api said there is no Booster Cookie. unknown is not off
+    public static boolean cookieKnownOff() {
+        return cookieStatus().toLowerCase(Locale.ROOT).contains("not active");
+    }
+
     public static boolean hasCookie() {
         String c = cookieStatus().toLowerCase(Locale.ROOT);
         return !c.isEmpty() && !c.contains("not active");
