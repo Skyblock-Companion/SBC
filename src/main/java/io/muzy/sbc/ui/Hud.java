@@ -41,7 +41,9 @@ public final class Hud {
     }
 
     private static boolean hideForDebug(Minecraft mc) {
-        if (!mc.gui.hud.getDebugOverlay().showDebugScreen()) return false;
+        // only the F3 screen itself, its text covers the cards. showDebugScreen() is also true while any debug option
+        // stays on (hitboxes, anything set to Always), and that hid the whole HUD
+        if (!mc.debugEntries.isOverlayVisible()) return false;
         var f = io.muzy.sbc.feature.Features.get("appearance");
         var o = f == null ? null : f.option("appearance.hide_in_debug");
         return o != null && o.bool();
