@@ -313,7 +313,7 @@ public final class QuickNav {
         Minecraft mc = Minecraft.getInstance();
         if (b.doubleClick && now - b.lastClicked >= DOUBLE_CLICK_TIME) {
             b.lastClicked = now;
-            mc.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_CHIME, 1.0f));
+            mc.getSoundManager().play(io.muzy.sbc.mc.Compat.uiSound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_CHIME, 1.0f));
             return;
         }
         b.sentAt = now;

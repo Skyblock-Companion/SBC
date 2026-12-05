@@ -7,13 +7,13 @@ import com.mojang.blaze3d.platform.InputConstants;
 import io.muzy.sbc.core.Config;
 import io.muzy.sbc.core.GameState;
 import io.muzy.sbc.core.Store;
+import io.muzy.sbc.mc.DrawScreen;
 import io.muzy.sbc.nav.Navigator;
 import io.muzy.sbc.tasks.Guide;
 import io.muzy.sbc.tasks.Mission;
 import io.muzy.sbc.tasks.Routine;
 import io.muzy.sbc.tasks.TaskDef;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 //? if <26.3 {
@@ -24,7 +24,7 @@ import java.util.List;
 
 // alt+K: small card for the mission youre on. steps, needed items (checked in your inv), shortcuts: guided
 // routine, nav, warp, sacks, bazaar...
-public final class MissionScreen extends Screen {
+public final class MissionScreen extends DrawScreen {
     private final Ui ui = new Ui();
     private float scale = 1f;
     private final long opened = System.currentTimeMillis();
@@ -39,11 +39,11 @@ public final class MissionScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void drawBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         int w = 340;
         scale = Math.min(1f, Math.min(width / (w + 20f), height / 300f));
         int W = Math.round(width / scale), H = Math.round(height / scale);

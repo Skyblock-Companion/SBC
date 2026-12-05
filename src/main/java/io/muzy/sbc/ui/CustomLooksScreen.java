@@ -3,11 +3,11 @@
 package io.muzy.sbc.ui;
 
 import io.muzy.sbc.item.custom.CustomLooks;
+import io.muzy.sbc.mc.DrawScreen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
@@ -18,7 +18,7 @@ import java.util.function.Supplier;
 
 // how the held item looks, one screen. from skyblocker item/custom/screen (CustomizeScreen, ItemTab, ArmorTab
 // and the rest)
-public final class CustomLooksScreen extends Screen {
+public final class CustomLooksScreen extends DrawScreen {
     private static final int W = 240, ROW = 24;
 
     private final Screen parent;
@@ -136,12 +136,12 @@ public final class CustomLooksScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
-        super.extractRenderState(g, mouseX, mouseY, a);
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+        super.draw(g, mouseX, mouseY, a);
         g.centeredText(font, title, width / 2, 12, 0xFFFFFFFF);
         for (Label l : labels) g.text(font, l.text(), l.x(), l.y(), 0xFFFFFFFF, true);
         int x = (width - W) / 2 - 90;
-        if (minecraft.player != null) InventoryScreen.extractEntityInInventoryFollowsMouse(g, x, 40, x + 110, height - 40, 45, 0.0625f, mouseX, mouseY, minecraft.player);
+        if (minecraft.player != null) io.muzy.sbc.mc.Compat.entity(g, x, 40, x + 110, height - 40, 45, 0.0625f, mouseX, mouseY, minecraft.player);
     }
 
     @Override

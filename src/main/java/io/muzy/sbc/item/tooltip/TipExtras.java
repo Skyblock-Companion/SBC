@@ -66,7 +66,7 @@ public final class TipExtras {
 
     private static Slot focused() {
         var mc = Minecraft.getInstance();
-        return mc.gui.screen() instanceof AbstractContainerScreen<?> cs && cs instanceof ContainerAccess a ? a.sbc$hovered() : null;
+        return mc.gui.screen() instanceof AbstractContainerScreen<?> cs && cs instanceof ContainerAccess a ? io.muzy.sbc.mc.Compat.hovered(a) : null;
     }
 
     private static String screenTitle() {

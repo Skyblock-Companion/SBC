@@ -557,7 +557,7 @@ public final class MenuExtras {
         if (!scrollable && scrollCooldown > now) return false;
         Feature f = Features.get("page_scrolling");
         if (sh("inventory.pagescrolling.illegal.0").matcher(v.title).matches() || sh("inventory.pagescrolling.illegal.1").matcher(v.title).matches()) return false;
-        if (s instanceof AbstractContainerScreen<?> c && ((ContainerAccess) c).sbc$hovered() != null && ((ContainerAccess) c).sbc$hovered().hasItem()) {
+        if (s instanceof AbstractContainerScreen<?> c && io.muzy.sbc.mc.Compat.hovered((ContainerAccess) c) != null && io.muzy.sbc.mc.Compat.hovered((ContainerAccess) c).hasItem()) {
             if (!(f.option("page_scrolling.invert_bypass").bool() ^ Keys.modifier(f.option("page_scrolling.bypass_key").choice()))) return false;
         }
         boolean forward = (delta > 0) ^ f.option("page_scrolling.invert_scroll").bool();

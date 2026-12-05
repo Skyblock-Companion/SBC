@@ -17,15 +17,55 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 // from skyhanni MixinAbstractContainerScreen, the BetterContainers bits: filler panes not drawn or lit up,
 // labels take the style color. optional
+//? if >=26.4 {
+/*// 26.4 draws and lights up each slot through its widget, the labels stay on the screen
+@Mixin({AbstractContainerScreen.class, net.minecraft.client.gui.components.inventory.SlotWidget.class})
+public abstract class ImprovedMenusSlotMixin {
+    @Inject(method = "extractWidgetRenderState", at = @At("HEAD"), cancellable = true, require = 0)
+    private void sbc$slot(GuiGraphicsExtractor g, CallbackInfo ci) {
+        if (!sbc$drawsSlot(((net.minecraft.client.gui.components.inventory.SlotWidget) (Object) this).slot())) ci.cancel();
+    }
+
+    @WrapOperation(method = "extractSlotHighlight", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/Slot;isHighlightable()Z"), require = 0)
+    private boolean sbc$highlight(Slot slot, Operation<Boolean> original) {
+        return sbc$highlights(slot, original.call(slot), "ImprovedMenusSlotMixin.highlight");
+    }
+*///?} else {
 @Mixin(AbstractContainerScreen.class)
 public abstract class ImprovedMenusSlotMixin {
     @Inject(method = "extractSlot", at = @At("HEAD"), cancellable = true, require = 0)
     private void sbc$slot(GuiGraphicsExtractor g, Slot slot, int x, int y, CallbackInfo ci) {
-        if (Safe.resting("ImprovedMenusSlotMixin.slot")) return;
+        if (!sbc$drawsSlot(slot)) ci.cancel();
+    }
+
+    @WrapOperation(method = "extractSlotHighlightBack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/Slot;isHighlightable()Z"), require = 0)
+    private boolean sbc$back(Slot slot, Operation<Boolean> original) {
+        return sbc$highlights(slot, original.call(slot), "ImprovedMenusSlotMixin.back");
+    }
+
+    @WrapOperation(method = "extractSlotHighlightFront", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/Slot;isHighlightable()Z"), require = 0)
+    private boolean sbc$front(Slot slot, Operation<Boolean> original) {
+        return sbc$highlights(slot, original.call(slot), "ImprovedMenusSlotMixin.front");
+    }
+//?}
+
+    private static boolean sbc$drawsSlot(Slot slot) {
+        if (Safe.resting("ImprovedMenusSlotMixin.slot")) return true;
         try {
-            if (!ImprovedMenus.drawsSlot(slot)) ci.cancel();
+            return ImprovedMenus.drawsSlot(slot);
         } catch (Throwable t) {
             Safe.caught("ImprovedMenusSlotMixin.slot", t);
+            return true;
+        }
+    }
+
+    private static boolean sbc$highlights(Slot slot, boolean vanilla, String name) {
+        if (Safe.resting(name)) return vanilla;
+        try {
+            return ImprovedMenus.highlights(slot, vanilla);
+        } catch (Throwable t) {
+            Safe.caught(name, t);
+            return vanilla;
         }
     }
 
@@ -37,30 +77,6 @@ public abstract class ImprovedMenusSlotMixin {
         } catch (Throwable t) {
             Safe.caught("ImprovedMenusSlotMixin.label", t);
             return colour;
-        }
-    }
-
-    @WrapOperation(method = "extractSlotHighlightBack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/Slot;isHighlightable()Z"), require = 0)
-    private boolean sbc$back(Slot slot, Operation<Boolean> original) {
-        boolean vanilla = original.call(slot);
-        if (Safe.resting("ImprovedMenusSlotMixin.back")) return vanilla;
-        try {
-            return ImprovedMenus.highlights(slot, vanilla);
-        } catch (Throwable t) {
-            Safe.caught("ImprovedMenusSlotMixin.back", t);
-            return vanilla;
-        }
-    }
-
-    @WrapOperation(method = "extractSlotHighlightFront", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/Slot;isHighlightable()Z"), require = 0)
-    private boolean sbc$front(Slot slot, Operation<Boolean> original) {
-        boolean vanilla = original.call(slot);
-        if (Safe.resting("ImprovedMenusSlotMixin.front")) return vanilla;
-        try {
-            return ImprovedMenus.highlights(slot, vanilla);
-        } catch (Throwable t) {
-            Safe.caught("ImprovedMenusSlotMixin.front", t);
-            return vanilla;
         }
     }
 }

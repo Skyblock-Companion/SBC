@@ -15,7 +15,7 @@ rootProject.name = 'sbc'
 
 stonecutter {
     create(rootProject) {
-        versions '26.2', '26.3'
+        versions '26.2', '26.3', '26.4'
         // the version the code in git is written for; the other one's lines sit in comments
         vcsVersion = '26.3'
     }

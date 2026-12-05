@@ -7,6 +7,7 @@ import io.muzy.sbc.core.Config;
 import io.muzy.sbc.core.GameState;
 import io.muzy.sbc.core.Repo;
 import io.muzy.sbc.core.Store;
+import io.muzy.sbc.mc.ImageTexture;
 import io.muzy.sbc.nav.Graph;
 import io.muzy.sbc.nav.Navigator;
 import io.muzy.sbc.ui.Ui;
@@ -16,7 +17,6 @@ import io.muzy.sbc.ui.theme.Modern;
 import io.muzy.sbc.ui.theme.Theme;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 
@@ -32,7 +32,7 @@ public final class MapRender {
     public static final Identifier ISLAND = Identifier.fromNamespaceAndPath("sbcompanion", "island_map");
     public static final int ISLAND_N = 512;
 
-    private static DynamicTexture islandTex;
+    private static ImageTexture islandTex;
     private static String islandFor = "";
     // world bounds of the island map texture: minX, minZ, blocks per pixel
     public static double islMinX, islMinZ, islBpp = 1;
@@ -98,7 +98,7 @@ public final class MapRender {
     // horizontal strips, each clipped to the circle width at that height
     public static final Identifier ROUND = Identifier.fromNamespaceAndPath("sbcompanion", "minimap_round");
     private static final int RS = 160;
-    private static DynamicTexture roundTex;
+    private static ImageTexture roundTex;
     private static double bakedX = Double.NaN, bakedZ, bakedYaw;
     private static long bakedAt;
     private static Object bakedSource;
@@ -202,10 +202,10 @@ public final class MapRender {
         if (roundTex != null && source == bakedSource && !moved && !stale) return;
         if (roundTex != null && now - bakedAt < 60) return; // max ~16 bakes a sec
         if (roundTex == null) {
-            roundTex = new DynamicTexture(() -> "sbcompanion round minimap", RS, RS, true);
-            mc.getTextureManager().register(ROUND, roundTex);
+            roundTex = ImageTexture.blank("sbcompanion round minimap", RS, RS);
+            roundTex.register(ROUND);
         }
-        NativeImage out = roundTex.getPixels();
+        NativeImage out = roundTex.pixels();
         NativeImage src = sky.image;
         if (src == null || src.isClosed()) return;
         int sw = src.getWidth(), sh = src.getHeight();
@@ -281,8 +281,8 @@ public final class MapRender {
         if (g == null || g.isEmpty()) return false;
         Minecraft mc = Minecraft.getInstance();
         if (islandTex == null) {
-            islandTex = new DynamicTexture(() -> "sbcompanion island map", ISLAND_N, ISLAND_N, true);
-            mc.getTextureManager().register(ISLAND, islandTex);
+            islandTex = ImageTexture.blank("sbcompanion island map", ISLAND_N, ISLAND_N);
+            islandTex.register(ISLAND);
         }
         double minX = Double.MAX_VALUE, minZ = Double.MAX_VALUE, maxX = -Double.MAX_VALUE, maxZ = -Double.MAX_VALUE;
         for (Graph.Node n : g.nodes) {
@@ -295,7 +295,7 @@ public final class MapRender {
         islBpp = span / ISLAND_N;
         islMinX = (minX + maxX) / 2 - span / 2;
         islMinZ = (minZ + maxZ) / 2 - span / 2;
-        NativeImage img = islandTex.getPixels();
+        NativeImage img = islandTex.pixels();
         img.fillRect(0, 0, ISLAND_N, ISLAND_N, 0x00000000);
         for (Graph.Node n : g.nodes) {
             for (int nb : n.neighbours()) {

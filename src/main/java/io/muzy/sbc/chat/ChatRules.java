@@ -125,7 +125,8 @@ public final class ChatRules {
             case "Critical" -> SoundEvents.PLAYER_ATTACK_CRIT;
             case "Ding" -> SoundEvents.ARROW_HIT_PLAYER;
             case "Break" -> SoundEvents.ANVIL_LAND;
-            case "Amethyst" -> SoundEvents.AMETHYST_BLOCK_BREAK;
+            // by its id: 26.4 keeps the block sounds in a collection, not one field each
+            case "Amethyst" -> BuiltInRegistries.SOUND_EVENT.getValue(Identifier.withDefaultNamespace("block.amethyst_block.break"));
             default -> {
                 Identifier id = Identifier.tryParse(name);
                 yield id == null ? null : BuiltInRegistries.SOUND_EVENT.getValue(id);

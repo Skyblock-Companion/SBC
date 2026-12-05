@@ -79,7 +79,7 @@ public final class DungeonChests {
     // from skyhanni InstanceChestProfit.onGuiKeyPress: hovered item goes on/off the list. false = key did its job
     public static boolean favoriteKey(Screen s, net.minecraft.client.input.KeyEvent event) {
         if (favoriteKey == null || !favoriteKey.matches(event) || !Features.on(PROFIT) || !(s instanceof io.muzy.sbc.mc.mixin.ContainerAccess a)) return true;
-        var slot = a.sbc$hovered();
+        var slot = io.muzy.sbc.mc.Compat.hovered(a);
         if (slot == null || slot.getItem().isEmpty()) return true;
         String id = Gain.sbId(slot.getItem());
         if (id.isEmpty()) return true;

@@ -11,6 +11,7 @@ import io.muzy.sbc.core.ItemRepo;
 import io.muzy.sbc.core.LegacyItems;
 import io.muzy.sbc.core.Prices;
 import io.muzy.sbc.core.Safe;
+import io.muzy.sbc.mc.DrawScreen;
 import io.muzy.sbc.ui.theme.Modern;
 import io.muzy.sbc.ui.theme.Theme;
 import net.minecraft.client.Minecraft;
@@ -32,7 +33,7 @@ import java.util.Set;
 
 // ah / bz search while you type: "hyp" lists hyperion and everything else starting like it, with bz and lbin prices
 // picking one sends that markets own search
-public final class MarketSearchScreen extends Screen {
+public final class MarketSearchScreen extends DrawScreen {
     private record Cand(String id, String name, String lower, boolean bazaar, boolean ah, double value) {}
 
     private static List<Cand> index;
@@ -264,7 +265,7 @@ public final class MarketSearchScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void drawBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
     }
 
     private static String enchantName(String bzId) {
@@ -363,7 +364,7 @@ public final class MarketSearchScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         ui.begin(g, mouseX, mouseY);
         paint(ui);
         ui.flushTooltip();

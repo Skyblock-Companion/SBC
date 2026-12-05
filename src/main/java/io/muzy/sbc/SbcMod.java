@@ -258,7 +258,7 @@ public class SbcMod implements ClientModInitializer {
                     return false;
                 }
                 if (io.muzy.sbc.feature.Features.on("gfs_key") && sackKey.matches(event)) {
-                    var hovered = ((io.muzy.sbc.mc.mixin.ContainerAccess) cs).sbc$hovered();
+                    var hovered = io.muzy.sbc.mc.Compat.hovered((io.muzy.sbc.mc.mixin.ContainerAccess) cs);
                     if (hovered != null) {
                         //? if >=26.3 {
                         io.muzy.sbc.item.GetFromSack.press(hovered, (event.modifiers() & InputConstants.MOD_SHIFT) != 0);
@@ -273,14 +273,14 @@ public class SbcMod implements ClientModInitializer {
                     return false;
                 }
                 if (io.muzy.sbc.feature.Features.on("slotlocks") && lockKey.matches(event)) {
-                    var hovered = ((io.muzy.sbc.mc.mixin.ContainerAccess) cs).sbc$hovered();
+                    var hovered = io.muzy.sbc.mc.Compat.hovered((io.muzy.sbc.mc.mixin.ContainerAccess) cs);
                     if (hovered != null) {
                         io.muzy.sbc.item.SlotLocks.toggle(hovered, false);
                         return false;
                     }
                 }
                 if (io.muzy.sbc.feature.Features.on("slotlocks") && protectKey.matches(event)) {
-                    var hovered = ((io.muzy.sbc.mc.mixin.ContainerAccess) cs).sbc$hovered();
+                    var hovered = io.muzy.sbc.mc.Compat.hovered((io.muzy.sbc.mc.mixin.ContainerAccess) cs);
                     if (hovered != null) {
                         io.muzy.sbc.item.SlotLocks.toggle(hovered, true);
                         return false;

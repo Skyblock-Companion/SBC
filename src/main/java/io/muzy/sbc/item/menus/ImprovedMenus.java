@@ -11,10 +11,10 @@ import io.muzy.sbc.core.Patterns;
 import io.muzy.sbc.feature.Feature;
 import io.muzy.sbc.feature.Features;
 import io.muzy.sbc.feature.Option;
+import io.muzy.sbc.mc.ImageTexture;
 import io.muzy.sbc.mc.Interactions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
@@ -45,7 +45,7 @@ public final class ImprovedMenus {
 
     // the one thing the hooks check first
     private static volatile boolean drawing;
-    private static DynamicTexture texture;
+    private static ImageTexture texture;
     private static NativeImage pixels;
     private static BufferedImage base, slot, button;
     private static String loadedStyle = "";
@@ -132,8 +132,8 @@ public final class ImprovedMenus {
         Minecraft mc = Minecraft.getInstance();
         if (pixels == null) {
             pixels = new NativeImage(NativeImage.Format.RGBA, made.getWidth(), made.getHeight(), false);
-            texture = new DynamicTexture(() -> "sbcompanion improved menus", pixels);
-            mc.getTextureManager().register(TEXTURE, texture);
+            texture = ImageTexture.of("sbcompanion improved menus", pixels);
+            texture.register(TEXTURE);
         }
         for (int y = 0; y < made.getHeight(); y++) for (int x = 0; x < made.getWidth(); x++) pixels.setPixel(x, y, made.getRGB(x, y));
         texture.upload();

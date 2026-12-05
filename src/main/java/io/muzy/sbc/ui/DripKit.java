@@ -2,10 +2,9 @@
 package io.muzy.sbc.ui;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import io.muzy.sbc.mc.ImageTexture;
 import io.muzy.sbc.track.Watcher;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
@@ -53,8 +52,8 @@ public final class DripKit {
         Random r = new Random(seed);
         int[] cell = new int[(T / 8) * (T / 8)];
         for (int i = 0; i < cell.length; i++) cell[i] = r.nextInt(blotch * 2 + 1) - blotch;
-        DynamicTexture tex = new DynamicTexture(() -> "sbcompanion " + id.getPath(), T, T, true);
-        NativeImage img = tex.getPixels();
+        ImageTexture tex = ImageTexture.blank("sbcompanion " + id.getPath(), T, T);
+        NativeImage img = tex.pixels();
         for (int y = 0; y < T; y++)
             for (int x = 0; x < T; x++) {
                 int d = r.nextInt(grain * 2 + 1) - grain + cell[(y / 8) * (T / 8) + x / 8];
@@ -66,7 +65,7 @@ public final class DripKit {
                 if (id == STONE) stonePx[y * T + x] = px;
             }
         tex.upload();
-        Minecraft.getInstance().getTextureManager().register(id, tex);
+        tex.register(id);
     }
 
     public static Identifier stoneTexture() {

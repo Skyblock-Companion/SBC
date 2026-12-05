@@ -192,7 +192,7 @@ public final class ItemList {
 
     // first color in the name, the way hypixel sends it
     public static int colorOf(net.minecraft.network.chat.Component name) {
-        for (net.minecraft.network.chat.Component part : name.toFlatList(net.minecraft.network.chat.Style.EMPTY)) {
+        for (net.minecraft.network.chat.Component part : io.muzy.sbc.mc.Compat.flat(name)) {
             var c = part.getStyle().getColor();
             if (c != null) return readable(0xFF000000 | c.getValue());
         }
@@ -535,7 +535,7 @@ public final class ItemList {
         }
         String id = hoverId;
         if (id == null) {
-            var hovered = ((ContainerAccess) screen).sbc$hovered();
+            var hovered = io.muzy.sbc.mc.Compat.hovered((ContainerAccess) screen);
             //? if >=26.3 {
             if (hovered != null && !hovered.getItem().isEmpty() && (key == InputConstants.KEY_R || key == InputConstants.KEY_U)) {
             //?} else {

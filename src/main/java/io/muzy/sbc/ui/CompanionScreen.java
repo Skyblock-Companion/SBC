@@ -19,7 +19,6 @@ import io.muzy.sbc.ui.screens.SbcScreen;
 import io.muzy.sbc.ui.screens.SbcWidgets;
 import io.muzy.sbc.ui.screens.SettingsPanel;
 import io.muzy.sbc.ui.theme.Modern;
-import io.muzy.sbc.ui.theme.Theme;
 import io.muzy.sbc.ui.layout.BaseUIComponent;
 import io.muzy.sbc.ui.layout.LabelComponent;
 import io.muzy.sbc.ui.layout.UIComponents;
@@ -40,7 +39,6 @@ import io.muzy.sbc.ui.layout.UIErrorToast;
 import io.muzy.sbc.ui.layout.UISounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.input.CharacterEvent;
@@ -52,7 +50,6 @@ import net.minecraft.network.chat.Component;
 *///?}
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -446,7 +443,7 @@ public final class CompanionScreen extends SbcScreen {
         int x1 = offX + Math.round((modelBox.x() + modelBox.width()) * scale), y1 = offY + Math.round((modelBox.y() + modelBox.height()) * scale);
         int size = Math.max(12, (int) ((y1 - y0) * 0.42f));
         try {
-            InventoryScreen.extractEntityInInventoryFollowsMouse(g, x0, y0, x1, y1, size, 0.0625f, mouseX, mouseY, minecraft.player);
+            io.muzy.sbc.mc.Compat.entity(g, x0, y0, x1, y1, size, 0.0625f, mouseX, mouseY, minecraft.player);
         } catch (Exception ignored) {
         }
     }
@@ -629,7 +626,7 @@ public final class CompanionScreen extends SbcScreen {
     // --- drawing ---
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         // a new layer of the frame every 64 pieces, the page is hundreds of them
         AutoStrata.start(64);
         try {
@@ -667,7 +664,7 @@ public final class CompanionScreen extends SbcScreen {
         pose.pushMatrix();
         pose.translate(offX, offY + slide);
         pose.scale(scale, scale);
-        this.uiAdapter.extractRenderState(g, canvasX, canvasY, a);
+        this.uiAdapter.draw(g, canvasX, canvasY, a);
         pose.popMatrix();
 
         drawModel(g, mouseX, mouseY);
@@ -684,7 +681,9 @@ public final class CompanionScreen extends SbcScreen {
             screenUi.flushTooltip();
         } else if (tipped != null) {
             g.nextStratum();
-            //? if >=26.3 {
+            //? if >=26.4 {
+            /*g.tooltip(minecraft.font, tipped.tooltip(), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 1);
+            *///?} else if >=26.3 {
             g.tooltip(minecraft.font, tipped.tooltip(), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, true);
             //?} else {
             /*g.tooltip(minecraft.font, tipped.tooltip(), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);

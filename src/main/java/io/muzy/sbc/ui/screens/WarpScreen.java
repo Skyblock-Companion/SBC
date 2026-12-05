@@ -454,7 +454,9 @@ public final class WarpScreen extends SbcScreen {
         if (Util.getMillis() <= warpFailTooltipExpiryTime && warpFailMessage != null) {
             List<ClientTooltipComponent> tooltip = List.of(ClientTooltipComponent.create(Component.literal(warpFailMessage).withStyle(ChatFormatting.RED).getVisualOrderText()));
             g.nextStratum();
-            //? if >=26.3 {
+            //? if >=26.4 {
+            /*g.tooltip(font, tooltip, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 1);
+            *///?} else if >=26.3 {
             g.tooltip(font, tooltip, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, true);
             //?} else {
             /*g.tooltip(font, tooltip, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);
@@ -469,7 +471,7 @@ public final class WarpScreen extends SbcScreen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void drawBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         extractTransparentBackground(g);
     }
 

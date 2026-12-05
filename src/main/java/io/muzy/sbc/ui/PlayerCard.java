@@ -8,6 +8,7 @@ import io.muzy.sbc.core.Profile;
 import io.muzy.sbc.core.Vitals;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 
 import java.util.List;
 
@@ -106,7 +107,7 @@ public final class PlayerCard {
         if (sample) ui.rect(x + 4, y + 4, S_HEAD, S_HEAD, 0xFF8A6B3D);
         else try {
             var id = p.getSkin().body().texturePath();
-            var pl = net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
+            var pl = RenderPipelines.GUI_TEXTURED;
             g.blit(pl, id, x + 4, y + 4, 8f, 8f, S_HEAD, S_HEAD, 8, 8, 64, 64);
             g.blit(pl, id, x + 4, y + 4, 40f, 8f, S_HEAD, S_HEAD, 8, 8, 64, 64);
         } catch (Exception ignored) {
@@ -168,7 +169,7 @@ public final class PlayerCard {
     // one head layer as a cube: front, top (slanted rows) and left side (slanted columns)
     private static void cube(Ui ui, GuiGraphicsExtractor g, net.minecraft.resources.Identifier id, int x, int y, int s, int d,
                              int frontU, int topU, int sideU, int v0, int topV, boolean shade) {
-        var pl = net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
+        var pl = RenderPipelines.GUI_TEXTURED;
         g.blit(pl, id, x, y, (float) frontU, (float) v0, s, s, 8, 8, 64, 64);
         for (int r = 0; r < 8; r++) { // r = 7 touches the front edge
             int from = Math.round((7 - r) * d / 8f), to = Math.round((8 - r) * d / 8f);

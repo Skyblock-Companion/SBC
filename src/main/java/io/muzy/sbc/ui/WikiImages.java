@@ -3,8 +3,8 @@ package io.muzy.sbc.ui;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import io.muzy.sbc.core.Net;
+import io.muzy.sbc.mc.ImageTexture;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 
@@ -58,7 +58,7 @@ final class WikiImages {
                     if (done != null) {
                         if (ASKED.containsKey(url)) {
                             Identifier id = Identifier.fromNamespaceAndPath("sbcompanion", "wiki/" + IDS.incrementAndGet());
-                            Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(() -> "sbcompanion wiki picture", done));
+                            ImageTexture.of("sbcompanion wiki picture", done).register(id);
                             READY.put(url, id);
                         } else {
                             done.close();
@@ -81,8 +81,7 @@ final class WikiImages {
 
     // screen closed, free the memory
     static void clear() {
-        Minecraft mc = Minecraft.getInstance();
-        for (Identifier id : READY.values()) mc.getTextureManager().release(id);
+        for (Identifier id : READY.values()) ImageTexture.release(id);
         READY.clear();
         ASKED.clear();
         QUEUE.clear();

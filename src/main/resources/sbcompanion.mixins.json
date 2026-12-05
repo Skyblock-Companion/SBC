@@ -28,6 +28,7 @@
     "BossOverlayAccessor",
     "InventoryEffectsMixin",
     "SlotAccessor",
+    "MouseHandlerAccessor",
     "MenuScreensConstructorMixin",
     "SignEditMixin",
     "TooltipBackgroundMixin",

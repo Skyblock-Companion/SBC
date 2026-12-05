@@ -32,7 +32,7 @@ public final class LavaReplacement {
     public static FluidModel model(FluidState state, FluidModel original) {
         if (!active) return original;
         FluidModel water = opaqueWater;
-        return water != null && (state.getType() == Fluids.LAVA || state.getType() == Fluids.FLOWING_LAVA) ? water : original;
+        return water != null && state.is(net.minecraft.tags.FluidTags.LAVA) ? water : original;
     }
 
     private static boolean opt(String key) {

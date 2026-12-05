@@ -83,7 +83,7 @@ public final class MarkedPlayers {
         if (!any.matcher(line.getString()).find()) return null;
         var color = net.minecraft.ChatFormatting.getByCode(colorCode.charAt(colorCode.length() - 1));
         MutableComponent out = Component.empty();
-        line.<Object>visit((style, text) -> {
+        io.muzy.sbc.mc.Compat.<Object>visit(line, (style, text) -> {
             Matcher m = any.matcher(text);
             int at = 0;
             while (m.find()) {

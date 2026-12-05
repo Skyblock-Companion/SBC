@@ -10,7 +10,6 @@ import io.muzy.sbc.feature.Option;
 import io.muzy.sbc.garden.GardenPack;
 import io.muzy.sbc.render.WorldDraw;
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -220,7 +219,7 @@ public final class GreenhousePaste {
                     load(Minecraft.getInstance().keyboardHandler.getClipboard());
                     return 1;
                 }).then(argument("preset", StringArgumentType.greedyString())
-                        .suggests((c, b) -> SharedSuggestionProvider.suggest(LayoutCodes.presets(presetText()).keySet(), b))
+                        .suggests((c, b) -> io.muzy.sbc.mc.Compat.suggest(LayoutCodes.presets(presetText()).keySet(), b))
                         .executes(c -> {
                             load(LayoutCodes.presets(presetText()).getOrDefault(StringArgumentType.getString(c, "preset"), ""));
                             return 1;

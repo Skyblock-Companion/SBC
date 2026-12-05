@@ -261,7 +261,7 @@ public final class Market {
             boolean buy = st.is(Items.FILLED_MAP) && "Create Buy Order".equals(name), sell = st.is(Items.MAP) && "Create Sell Offer".equals(name);
             if ((buy || sell) && cs.getMenu().slots.size() > 13) BazaarOrders.addOrderMarker(lines, sell, Gain.sbId(cs.getMenu().slots.get(13).getItem()));
         }
-        Slot hovered = acc.sbc$hovered();
+        Slot hovered = io.muzy.sbc.mc.Compat.hovered(acc);
         if (b(BAZAAR, "market_bazaar.reorder", true) && hovered != null && hovered.getItem() == st && st.is(Items.DYED_TERRACOTTA.green()) && (hovered.index == 11 || hovered.index == 13)
                 && BazaarOrders.ORDER_OPTIONS.matcher(title).find()) {
             lines.add(Component.empty());
@@ -277,7 +277,7 @@ public final class Market {
     private static void auctionTooltip(ItemStack st, List<Component> lines) {
         var mc = Minecraft.getInstance();
         if (!b(AUCTIONS, "market_auctions.comparison", true) || !(mc.gui.screen() instanceof AbstractContainerScreen<?> cs) || !(cs instanceof ContainerAccess acc)) return;
-        Slot hovered = acc.sbc$hovered();
+        Slot hovered = io.muzy.sbc.mc.Compat.hovered(acc);
         if (hovered == null || hovered.getItem() != st || mc.player == null || hovered.container == mc.player.getInventory()) return;
         Auctions.comparisonTooltip(hovered.getContainerSlot(), lines);
     }
@@ -294,7 +294,7 @@ public final class Market {
         var mc = Minecraft.getInstance();
         var screen = mc.gui.screen();
         if (!(screen instanceof AbstractContainerScreen<?> cs) || !(cs instanceof ContainerAccess acc)) return;
-        Slot hovered = acc.sbc$hovered();
+        Slot hovered = io.muzy.sbc.mc.Compat.hovered(acc);
         if (hovered == null || !hovered.hasItem()) return;
         long price = Auctions.underbidPriceOf(GameState.strip(screen.getTitle().getString()), LegacyText.lore(hovered.getItem()));
         if (price >= 0) copyPrice(price + 1);

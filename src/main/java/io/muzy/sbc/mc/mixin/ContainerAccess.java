@@ -21,6 +21,12 @@ public interface ContainerAccess {
     @Accessor("imageHeight")
     int sbc$height();
 
+    // the slot under the mouse: io.muzy.sbc.mc.Compat.hovered. 26.4 keeps it as a widget
+    //? if >=26.4 {
+    /*@org.spongepowered.asm.mixin.gen.Invoker("getHoveredSlot")
+    net.minecraft.client.gui.components.inventory.SlotWidget sbc$hoveredWidget();
+    *///?} else {
     @Accessor("hoveredSlot")
-    Slot sbc$hovered();
+    Slot sbc$hoveredSlot();
+    //?}
 }

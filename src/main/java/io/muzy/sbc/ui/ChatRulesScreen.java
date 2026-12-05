@@ -6,6 +6,7 @@ import io.muzy.sbc.chat.ChatFilters;
 import io.muzy.sbc.chat.ChatRules;
 import io.muzy.sbc.core.Config;
 import io.muzy.sbc.core.GameState;
+import io.muzy.sbc.mc.DrawScreen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -19,7 +20,7 @@ import java.util.function.Supplier;
 
 // chat rules screen, from skyblocker ChatRulesConfigScreen + the widgets around it. list with
 // switch/edit/remove, and one rule's inputs and outputs
-public final class ChatRulesScreen extends Screen {
+public final class ChatRulesScreen extends DrawScreen {
     // islands a rule can be limited to (GameState keys)
     private static final String[] ISLANDS = {"HUB", "PRIVATE_ISLAND", "GARDEN", "THE_FARMING_ISLANDS", "THE_PARK", "GALATEA", "GOLD_MINES", "DEEP_CAVERNS", "DWARVEN_MINES", "CRYSTAL_HOLLOWS", "MINESHAFT", "SPIDER_DEN",
             "THE_END", "CRIMSON_ISLE", "KUUDRA", "DUNGEON_HUB", "CATACOMBS", "WINTER", "THE_RIFT", "BACKWATER_BAYOU", "DARK_AUCTION"};
@@ -216,8 +217,8 @@ public final class ChatRulesScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
-        super.extractRenderState(g, mouseX, mouseY, a);
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+        super.draw(g, mouseX, mouseY, a);
         g.centeredText(font, editing == null ? "Chat Rules" : locations ? "Chat Rule Locations" : "Chat Rule", width / 2, 8, 0xFFFFFFFF);
         for (Label l : labels) g.text(font, l.text(), l.x(), l.y(), 0xFFFFFFFF, true);
     }

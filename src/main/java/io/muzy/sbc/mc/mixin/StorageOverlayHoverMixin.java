@@ -13,6 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 // the pages slots under the search box dont take clicks. method is private so cant just override it
 @Mixin(AbstractContainerScreen.class)
 public abstract class StorageOverlayHoverMixin {
+    // 26.4: the storage overlay's own slot widgets do this (StorageOverlayScreen.PageSlotWidget)
+    //? if <26.4 {
     @Inject(method = "isHovering(Lnet/minecraft/world/inventory/Slot;DD)Z", at = @At("HEAD"), cancellable = true)
     private void sbc$reachable(Slot slot, double x, double y, CallbackInfoReturnable<Boolean> cir) {
         if (Safe.resting("StorageOverlayHoverMixin.reachable")) return;
@@ -22,4 +24,5 @@ public abstract class StorageOverlayHoverMixin {
             Safe.caught("StorageOverlayHoverMixin.reachable", t);
         }
     }
+    //?}
 }

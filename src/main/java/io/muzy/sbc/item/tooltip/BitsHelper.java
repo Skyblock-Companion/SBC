@@ -188,7 +188,7 @@ public final class BitsHelper {
     private static void tooltip(ItemStack st, List<Component> lines) {
         var mc = Minecraft.getInstance();
         if (!(mc.gui.screen() instanceof AbstractContainerScreen<?> cs) || !inShop(cs.getTitle().getString()) || !(cs instanceof io.muzy.sbc.mc.mixin.ContainerAccess acc)) return;
-        Slot focused = acc.sbc$hovered();
+        Slot focused = io.muzy.sbc.mc.Compat.hovered(acc);
         if (focused == null || focused.getItem() != st) return;
         StringBuilder lore = new StringBuilder();
         for (Component c : lines) lore.append(lore.isEmpty() ? "" : " ").append(GameState.strip(c.getString()));

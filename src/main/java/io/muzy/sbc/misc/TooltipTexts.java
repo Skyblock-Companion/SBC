@@ -124,7 +124,7 @@ public final class TooltipTexts {
     static Component numerals(Component line, boolean named, String titleNumeral) {
         net.minecraft.network.chat.MutableComponent out = Component.empty();
         boolean[] changed = {false};
-        line.visit((style, text) -> {
+        io.muzy.sbc.mc.Compat.visit(line, (style, text) -> {
             String replaced = numerals(text, named, titleNumeral);
             if (!replaced.equals(text)) changed[0] = true;
             out.append(Component.literal(replaced).withStyle(style));

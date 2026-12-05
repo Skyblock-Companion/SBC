@@ -4,7 +4,6 @@ package io.muzy.sbc.ui;
 import io.muzy.sbc.core.Config;
 import io.muzy.sbc.core.GameState;
 import io.muzy.sbc.ui.theme.Modern;
-import io.muzy.sbc.ui.theme.Theme;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
@@ -13,7 +12,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 // npc talk as a dialogue box instead of chat. "[NPC] Name: text" goes in the box
 // hypixels clickable answers become numbered options, mouse or 1-9, runs the same command the chat button would
@@ -431,7 +429,7 @@ public final class Dialogue {
                 // stands on the floor of the well, same look however tall the box is
                 int mh = Math.min(h, PORTRAIT), my = y + h - mh;
                 float size = Math.min(mh * 0.80f / Math.max(1.0f, who.getBbHeight()), w * 0.62f / Math.max(0.6f, who.getBbWidth()));
-                net.minecraft.client.gui.screens.inventory.InventoryScreen.extractEntityInInventoryFollowsMouse(ui.g, x, my, x + w, y + h,
+                io.muzy.sbc.mc.Compat.entity(ui.g, x, my, x + w, y + h,
                         Math.max(10, Math.round(size)), 0.0625f, x + w / 2f + 18, my + mh / 2f - 8, who);
                 return;
             } catch (Throwable ignored) {

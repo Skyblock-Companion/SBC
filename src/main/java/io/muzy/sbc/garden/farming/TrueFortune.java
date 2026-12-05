@@ -13,7 +13,6 @@ import io.muzy.sbc.feature.Features;
 import io.muzy.sbc.feature.Option;
 import io.muzy.sbc.garden.GardenPack;
 import io.muzy.sbc.garden.milestones.CropType;
-import io.muzy.sbc.garden.milestones.GardenCropSpeed;
 import io.muzy.sbc.garden.milestones.GardenMilestones;
 import io.muzy.sbc.rift.RichCard;
 import io.muzy.sbc.ui.HudLayout;
@@ -113,7 +112,7 @@ public final class TrueFortune {
             Component name = info.getTabListDisplayName();
             if (name == null || !pattern.matcher(GameState.strip(name.getString())).matches()) continue;
             boolean struck = false;
-            for (Component part : name.toFlatList()) if (part.getStyle().isStrikethrough()) struck = true;
+            for (Component part : io.muzy.sbc.mc.Compat.flat(name)) if (part.getStyle().isStrikethrough()) struck = true;
             chanceDisabled = struck;
             return;
         }

@@ -6,6 +6,7 @@ import io.muzy.sbc.core.ItemInfo;
 import io.muzy.sbc.core.ItemRepo;
 import io.muzy.sbc.core.Prices;
 import io.muzy.sbc.core.SbTime;
+import io.muzy.sbc.mc.DrawScreen;
 import io.muzy.sbc.nav.Navigator;
 import io.muzy.sbc.tasks.Mission;
 import io.muzy.sbc.web.WebPage;
@@ -18,7 +19,7 @@ import java.util.List;
 
 // item card: the real tooltip, live prices, buttons for bz / ah (or walk there without a cookie) and the
 // wiki, recipes as item slots
-public final class ItemScreen extends Screen {
+public final class ItemScreen extends DrawScreen {
     private final Ui ui = new Ui();
     private final Screen parent;
     private final String id;
@@ -49,11 +50,11 @@ public final class ItemScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void drawBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         int w = 460, h = 280;
         scale = Math.min(1f, Math.min(width / (w + 20f), height / (h + 20f)));
         g.pose().pushMatrix();

@@ -4,9 +4,7 @@ package io.muzy.sbc.ui;
 //? if >=26.3 {
 import com.mojang.blaze3d.platform.InputConstants;
 //?}
-import io.muzy.sbc.core.ItemIcons;
-import io.muzy.sbc.core.ItemRepo;
-import io.muzy.sbc.core.Profile;
+import io.muzy.sbc.mc.DrawScreen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
@@ -16,15 +14,9 @@ import net.minecraft.network.chat.Component;
 /*import org.lwjgl.glfw.GLFW;
 *///?}
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Locale;
-import java.util.Set;
 
 // missing pets, ones you can still improve, finished ones, in rarity colors. numbers from your last profile load
-public final class PetsScreen extends Screen {
+public final class PetsScreen extends DrawScreen {
     private static final String[] RARITY = {"COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY", "MYTHIC"};
     private static final int[] COLOR = {0xFFFFFFFF, 0xFF55FF55, 0xFF5555FF, 0xFFAA00AA, 0xFFFFAA00, 0xFFFF55FF};
     private static final String[] SORTS = {"Level", "Rarity", "Name", "Levels left"};
@@ -45,7 +37,7 @@ public final class PetsScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void drawBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
     }
 
     private final PetMenu.View view = new PetMenu.View();
@@ -70,7 +62,7 @@ public final class PetsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         classic(g, mouseX, mouseY);
         return;
     }

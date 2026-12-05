@@ -4,8 +4,7 @@ package io.muzy.sbc.ui.screens;
 import com.mojang.blaze3d.platform.NativeImage;
 import io.muzy.sbc.SbcMod;
 import io.muzy.sbc.core.data.DataImages;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import io.muzy.sbc.mc.ImageTexture;
 import net.minecraft.resources.Identifier;
 
 import java.io.InputStream;
@@ -69,10 +68,10 @@ public final class WarpImages {
     }
 
     private static void upload(Identifier id, String name, NativeImage image) {
-        DynamicTexture texture = new DynamicTexture(() -> "sbcompanion warp " + name, image);
+        ImageTexture texture = ImageTexture.of("sbcompanion warp " + name, image);
         // picture is on the gpu now, theyre big so drop the copy in memory
-        texture.setPixels(new NativeImage(1, 1, false));
-        Minecraft.getInstance().getTextureManager().register(id, texture);
+        texture.dropPixels();
+        texture.register(id);
         uploaded.add(name);
     }
 }

@@ -10,6 +10,7 @@
 package io.muzy.sbc.ui.layout;
 
 import io.muzy.sbc.core.Safe;
+import io.muzy.sbc.mc.DrawScreen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
@@ -20,7 +21,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 // minimal screen around a component tree, override createAdapter() and build()
-public abstract class BaseUIScreen<R extends ParentUIComponent> extends Screen {
+public abstract class BaseUIScreen<R extends ParentUIComponent> extends DrawScreen {
     private static final Logger LOGGER = LoggerFactory.getLogger("sbcompanion");
 
     // there after init()
@@ -72,12 +73,12 @@ public abstract class BaseUIScreen<R extends ParentUIComponent> extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {}
+    protected void drawBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {}
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void draw(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         if (!this.invalid) {
-            super.extractRenderState(graphics, mouseX, mouseY, a);
+            super.draw(graphics, mouseX, mouseY, a);
         } else {
             this.onClose();
         }

@@ -11,7 +11,6 @@ import io.muzy.sbc.mc.Interactions;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.font.TextFieldHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -86,14 +85,16 @@ public final class BazaarSign {
         };
     }
 
-    // skyblocker BazaarMax.expandMax, from the mixins charTyped when a space got typed
-    public static void expandMax(TextFieldHelper signField, String[] messages, int line) {
-        if (!SignCalculator.inSkyBlock() || !Features.on(Market.BAZAAR) || !b(Market.BAZAAR, "market_bazaar.max", true)) return;
-        if (!SignCalculator.isInputSign(messages) || !messages[3].equals(TO_ORDER) || lastSeenMax < 0) return;
+    // what a space typed into the quantity sign turns into: delete that many letters before the cursor, then type
+    // the text
+    public record Expand(int delete, String text) {}
+
+    // skyblocker BazaarMax.expandMax, from the mixins charTyped when a space got typed. null = the line stays
+    public static Expand expandMax(String[] messages, int line) {
+        if (!SignCalculator.inSkyBlock() || !Features.on(Market.BAZAAR) || !b(Market.BAZAAR, "market_bazaar.max", true)) return null;
+        if (!SignCalculator.isInputSign(messages) || !messages[3].equals(TO_ORDER) || lastSeenMax < 0) return null;
         int n = expandLength(messages[line]);
-        if (n == 0) return;
-        signField.removeCharsFromCursor(-n);
-        signField.insertText(Integer.toString(lastSeenMax));
+        return n == 0 ? null : new Expand(n, Integer.toString(lastSeenMax));
     }
 
     // from skyblocker SignUtils.isSupercraftAmountSetSign

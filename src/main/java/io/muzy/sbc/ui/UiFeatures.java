@@ -72,7 +72,7 @@ public final class UiFeatures {
 
     // key over a hovered slot. true = a lookup key took it
     public static boolean key(AbstractContainerScreen<?> cs, KeyEvent event) {
-        Slot hovered = ((ContainerAccess) cs).sbc$hovered();
+        Slot hovered = io.muzy.sbc.mc.Compat.hovered((ContainerAccess) cs);
         if (hovered == null || !hovered.hasItem()) return false;
         return keyOver(cs, hovered.getItem(), event);
     }

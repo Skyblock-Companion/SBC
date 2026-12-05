@@ -5,7 +5,6 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.util.UndashedUuid;
 import io.muzy.sbc.core.Profile;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.core.component.DataComponents;
@@ -44,10 +43,10 @@ final class PlayerModel {
             // drawn in real screen coords whatever the menu scale or scroll
             Vector2f a = ui.g.pose().transformPosition(x, y, new Vector2f()), b = ui.g.pose().transformPosition(x + w, y + h, new Vector2f());
             var window = mc.getWindow();
-            float mx = (float) (mc.mouseHandler.xpos() * window.getGuiScaledWidth() / Math.max(1, window.getScreenWidth()));
-            float my = (float) (mc.mouseHandler.ypos() * window.getGuiScaledHeight() / Math.max(1, window.getScreenHeight()));
+            float mx = (float) mc.mouseHandler.getScaledXPos(window);
+            float my = (float) mc.mouseHandler.getScaledYPos(window);
             int size = Math.max(10, Math.round((b.y - a.y) * 0.42f));
-            InventoryScreen.extractEntityInInventoryFollowsMouse(ui.g, Math.round(a.x), Math.round(a.y), Math.round(b.x), Math.round(b.y), size, 0.0625f, mx, my, who);
+            io.muzy.sbc.mc.Compat.entity(ui.g, Math.round(a.x), Math.round(a.y), Math.round(b.x), Math.round(b.y), size, 0.0625f, mx, my, who);
             return true;
         } catch (Throwable t) {
             broken = true;

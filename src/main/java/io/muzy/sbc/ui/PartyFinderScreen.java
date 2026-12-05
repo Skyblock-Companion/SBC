@@ -15,6 +15,7 @@ import io.muzy.sbc.dungeon.PartyListing.Party;
 import io.muzy.sbc.feature.Feature;
 import io.muzy.sbc.feature.Features;
 import io.muzy.sbc.feature.Option;
+import io.muzy.sbc.mc.DrawScreen;
 import io.muzy.sbc.ui.theme.Modern;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -48,7 +49,7 @@ import java.util.Set;
 
 // hypixels party finder in our design. like skyblocker every menu stays open on the server underneath and we
 // just show it and click its slots
-public final class PartyFinderScreen extends Screen {
+public final class PartyFinderScreen extends DrawScreen {
     enum Page { FINDER, SETTINGS, OPTIONS, RANGE, SIGN }
 
     // a settings row or an option in one of its sub menus
@@ -320,7 +321,7 @@ public final class PartyFinderScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void drawBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
     }
 
     @Override
@@ -338,7 +339,7 @@ public final class PartyFinderScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         scale = Math.min(1f, Math.min(width / 460f, height / 300f));
         int W = Math.round(width / scale), H = Math.round(height / scale);
         g.pose().pushMatrix();

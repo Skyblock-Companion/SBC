@@ -19,6 +19,8 @@ import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.InteractionResult;
 
@@ -253,8 +255,20 @@ public final class Safe {
     }
 
     //?}
-    public static void afterExtract(String name, Screen screen, ScreenEvents.AfterExtract l) {
+    // what a screen draws over itself, with the mouse and the frame's tick the way the game handed them before 26.4
+    @FunctionalInterface
+    public interface AfterExtract {
+        void afterExtract(Screen screen, GuiGraphicsExtractor g, int mouseX, int mouseY, float delta);
+    }
+
+    public static void afterExtract(String name, Screen screen, AfterExtract l) {
+        //? if >=26.4 {
+        /*ScreenEvents.afterExtract(screen).register((s, g) -> {
+            int mouseX = g.mouseX(), mouseY = g.mouseY();
+            float delta = g.partialTicks();
+        *///?} else {
         ScreenEvents.afterExtract(screen).register((s, g, mouseX, mouseY, delta) -> {
+        //?}
             if (resting(name)) return;
             try {
                 l.afterExtract(s, g, mouseX, mouseY, delta);
@@ -314,15 +328,25 @@ public final class Safe {
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> run(name, () -> l.getTooltip(stack, context, flag, lines)));
     }
 
+    // a hud layer: the graphics and the frame's time (mc/HudHooks makes it one of Fabric's)
+    @FunctionalInterface
+    public interface HudLayer {
+        void draw(GuiGraphicsExtractor g, DeltaTracker delta);
+    }
+
     // a hud layer drawn every frame, so no lambda per frame
-    public static HudElement hud(String name, HudElement l) {
+    public static HudLayer layer(String name, HudLayer l) {
         return (g, delta) -> {
             if (resting(name)) return;
             try {
-                l.extractRenderState(g, delta);
+                l.draw(g, delta);
             } catch (Throwable t) {
                 caught(name, t);
             }
         };
+    }
+
+    public static HudElement hud(String name, HudLayer l) {
+        return io.muzy.sbc.mc.HudHooks.of(layer(name, l));
     }
 }
