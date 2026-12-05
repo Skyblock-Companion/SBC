@@ -759,14 +759,17 @@ public final class DamageIndicator {
             if (tag == null) continue;
             String[] parts = LegacyText.of(tag.getName(), true, false).split(" ♨");
             String number = parts.length > 1 && !parts[1].isEmpty() ? parts[1].substring(0, 1) : "";
-            BlazeSlayer.setShield(b.mob, s);
+            String who = b.type.name().contains("QUAZII") ? "Quazii" : b.type.name().contains("TYPHOEUS") ? "Typhoeus" : "Boss";
+            BlazeSlayer.setShield(b.mob, s, number, who);
             if (Features.on(BlazeSlayer.COLORED)) b.nameAbove = s.formatted + " " + number;
             found = true;
             break;
         }
         if (!found) BlazeSlayer.setShield(b.mob, null);
-        if (!o("phases")) return "";
         int[] step = phases(b.type == BossType.SLAYER_BLAZE_1 || b.type == BossType.SLAYER_BLAZE_2 ? 2 : b.type == BossType.SLAYER_BLAZE_3 || b.type == BossType.SLAYER_BLAZE_4 ? 3 : 0, health, max);
+        // the Inferno card shows the demonlord's phase and health whatever this display shows
+        if (step != null) BlazeSlayer.boss(b.mob, step, health);
+        if (!o("phases")) return "";
         if (step == null) return "";
         b.namePrefix = phaseName(step[0], step[1]);
         return Combat.percentColor(step[2], step[3]) + Combat.shortNumber(step[2]);
