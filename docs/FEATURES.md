@@ -2,7 +2,7 @@
 
 Every feature, as the settings menu lists them. Press **K** in game and open Settings to switch any of them.
 
-[HUD](#hud) (23) · [Menus](#menus) (51) · [Items](#items) (54) · [Chat](#chat) (80) · [Navigation](#navigation) (9) · [World](#world) (9) · [Commands](#commands) (12) · [Garden](#garden) (78) · [Farming Islands](#farming-islands) (9) · [Mining](#mining) (52) · [Foraging](#foraging) (20) · [Fishing](#fishing) (33) · [Hunting](#hunting) (15) · [Combat](#combat) (34) · [Slayer](#slayer) (42) · [Dungeons](#dungeons) (64) · [Crimson Isle](#crimson-isle) (18) · [Rift](#rift) (32) · [Events](#events) (79) · [Pets](#pets) (8) · [Minions](#minions) (8) · [Skills](#skills) (8) · [Tracking](#tracking) (4) · [Bar parts](#bar-parts) (13) · [Misc](#misc) (26)
+[HUD](#hud) (23) · [Menus](#menus) (51) · [Items](#items) (55) · [Chat](#chat) (80) · [Navigation](#navigation) (9) · [World](#world) (9) · [Commands](#commands) (12) · [Garden](#garden) (78) · [Farming Islands](#farming-islands) (9) · [Mining](#mining) (52) · [Foraging](#foraging) (20) · [Fishing](#fishing) (34) · [Hunting](#hunting) (15) · [Combat](#combat) (34) · [Slayer](#slayer) (42) · [Dungeons](#dungeons) (64) · [Crimson Isle](#crimson-isle) (18) · [Rift](#rift) (32) · [Events](#events) (79) · [Pets](#pets) (8) · [Minions](#minions) (8) · [Skills](#skills) (9) · [Tracking](#tracking) (4) · [Bar parts](#bar-parts) (13) · [Misc](#misc) (26)
 
 
 ## HUD
@@ -27,6 +27,7 @@ Cards on your screen. You can edit everything in the HUD editor: press **H** in 
 + **Move the game's hotbar and text**: The hotbar, the XP bar, the action bar text and the held item's name can be moved and sized in the HUD editor.
 + **/tab widgets on the HUD**: Keeps the widgets you tick on the screen, each its own card to place. Hypixel only sends what you switched on in its /tab menu.
 + **Custom scoreboard**: Your own sidebar: pick the lines and their order in the settings (title, date, island, purse, bank, bits, powders, objective, slayer, party, mayor, events...). Lines the patterns do not know stay at the end.
+    + A Whispers line under the powders on Galatea and in Torrhus Canyon. - Beta 0.3 ([148528b](https://github.com/Skyblock-Companion/SBC/commit/148528b))
 + **Skill progress**: The skill you are levelling as a bar above the status bars: level, percent, XP into the level out of the XP needed, last gain and XP per hour. Replaces Hypixel's XP bar.
 + **Stats beside the hotbar**: Vitality and Speed left of the hotbar, Attack Speed and Ferocity right of it. Hypixel only sends the stats you pick for its Stats tab widget; the others show what the SkyBlock Menu said the last time you opened it.
 + **Equipped pet**: Your pet right of the hotbar: head, name in its rarity's colour, level and progress to the next level. Reads Hypixel's Pet tab widget.
@@ -44,6 +45,7 @@ Panels beside Hypixel's own menus. Hypixel's menus stay exactly as they are.
 + **Inventory search (Ctrl+F)**: Ctrl+F in any chest or inventory opens a search; items that do not match are dimmed, matches get a green edge.
 + **Wardrobe number keys**: In the Wardrobe and Loadouts menus, keys 1-9 press that slot's button.
 + **Market search**: In the Auction House and Bazaar the Search button (or Y) opens a search that lists matches as you type - write hyp and Hyperion shows up with its prices. Y also works anywhere in SkyBlock.
+    + Works without a Booster Cookie, through Hypixel's own sign. - Beta 0.3 ([858bcff](https://github.com/Skyblock-Companion/SBC/commit/858bcff))
 + **Storage overlay**: Hypixel's Storage, Ender Chest and Backpack menus become one screen: every page with search and your inventory below it. The open page works as usual, clicking another one opens it. The Storage key (B) is the same as /storage.
 + **Radial menus**: Press the Radial Menu key (U) in any Hypixel menu to see its entries as a wheel.
 + **Hide former co-op members**: Takes those who left your co-op out of the collection tooltips. Open Historic Members once, or use /sbc coopmembers.
@@ -101,6 +103,7 @@ Tooltips, prices and everything about the items you hold.
 + **Accessory status**: Tells you on an accessory whether it is new to your bag, an upgrade, or already outdone.
 + **Museum status**: Tells you on an item whether the museum takes it, in which category, and whether you already donated one.
 + **Slot overlays**: Rarity glow behind items, pet and book levels, minion tiers and stars on the slot.
+    + Gold behind a maxed collection in Hypixel's Collections menus. - Beta 0.3 ([4c9ae7b](https://github.com/Skyblock-Companion/SBC/commit/4c9ae7b))
 + **Slot locking and item protection**: L over a slot locks it, V protects the item in it: no dragging, shift-clicking, swapping or dropping by mistake.
 + **Chest value**: What the things in an open chest or container would sell for.
 + **Item list and recipes**: Panel beside every inventory with all SkyBlock items: search, filters, stars, recipe and used-in cards (R / U over an item).
@@ -129,6 +132,7 @@ Tooltips, prices and everything about the items you hold.
 + **Numbers for Roman numerals**: On tooltips: Level XII is Level 12.
 + **Ability cooldowns**: Time left on the abilities you use: on the item itself and on a card above the bars.
 + **Enchantment lists**: Re-colours and re-orders the enchantments on item tooltips (ultimates bold pink, max level gold, above the good level gold, good blue, below grey), optionally compressed to three per line or one per line, hides descriptions, and shows stacking enchant progress.
++ **Missing enchants**: Hold Shift on an item to see the enchants it can still take, leaving out those that cannot go with one it has. - Beta 0.3 ([b11b829](https://github.com/Skyblock-Companion/SBC/commit/b11b829))
 + **New Year cakes in the Auction House**: In an Auction House search: the cakes your bag already has in red, the ones it lacks in green. Open your bag once so it knows.
 + **Consumable protection**: Right clicking does nothing while you hold a Bottle of Jyrre, Dark Cacao Truffle, Discrite, Moby Duck or Rosewater Flask, so a slip cannot eat what took weeks to mature.
 + **Sign calculator**: In the signs that ask for a number, write 2k+5, 3s (64 each), 1.5m/3 or purse/2: the answer shows above the sign and is what it sends. Also works as /calc.
@@ -357,6 +361,7 @@ Shorter commands and your own. `/sbc` lists every command of the mod.
 + **Logbook stats**: Beside the Visitor's Logbook: how many visitors came, were accepted and were denied, over the pages you opened.
 + **Harvest Feast crops**: The crops in season at the Harvest Feast and when they change. Talk to Ted and open All Crops to set it, each feast.
 + **Garden Plots panel**: Beside your inventory in the Garden: all 25 plots with their icons. Click one to teleport to it, right click to pick a custom icon. Plots with pests flash red. Buttons for the Desk, the Garden spawn and setting the spawn. Drag it by its title; Shift + right click on the title puts it back.
+    + Shows the plot you stand in. - Beta 0.3 ([6d9a5e3](https://github.com/Skyblock-Companion/SBC/commit/6d9a5e3))
 + **Jacob's contest menu**: In Your Contests: rewards still to claim, the medal of each contest, and when it really took place.
 
 ## Farming Islands
@@ -457,6 +462,7 @@ Shorter commands and your own. `/sbc` lists every command of the mod.
 + **Bobber timer and bite mark**: Shows how long your line has been out and marks the bobber with a sound when a fish bites.
 + **Sea creature alerts**: Counts the sea creatures you catch and gives a toast and a chime for the rare ones.
 + **Fishing session**: Sea creatures by rarity and per hour, coin catches, double hooks, trophy fish by tier, when the Golden Fish surfaced; an alert on legendary and mythic catches.
++ **Fishing view**: While a fishing rod is in your hand: the Fishing card also has the sea creature cap, the Golden Fish and the profit, Trophy fish shows only what you just caught and what is missing, and the cards that have nothing to do with fishing (reputation, daily quests, minibosses, the next contest) step aside until you put the rod away. - Beta 0.3 ([3241971](https://github.com/Skyblock-Companion/SBC/commit/3241971))
 + **Rods, bait and sea creatures**: What the fishing helpers read: your rod, the bobber, the bait and which sea creatures are alive.
 + **Bait**: The bait your rod uses and how much is left, while you hold a rod.
 + **Reel timer**: Hypixel's countdown over your bobber, on your screen, and how long the line has been in the water.
@@ -569,7 +575,7 @@ Shorter commands and your own. `/sbc` lists every command of the mod.
 + **Remaining slayer kills**: How many of each mob around you until the boss spawns, with your Combat Wisdom, weapon, gear and the mayors counted.
 + **Slayer boss bar**: Your slayer boss's health as a bar.
 + **Hellion shield colours**: An Inferno Demonlord and its demons glow in the colour of their shield, and it is written over them.
-+ **Blaze daggers**: While you hold a blaze dagger: which attunements it and its twin are on, and which one the nearest shield wants.
++ **Blaze daggers**: Near an Inferno Demonlord or its demons: the shield to break and the hits it takes, what to do now (hit, right-click or the other dagger) and the boss's phase. With a dagger in hand and no shield near, what each dagger is on.
 + **Fire Pits warning**: A title and a sound when an Inferno Demonlord III or IV falls under a third of its health.
 + **Fire Pillar**: The seconds of a Fire Pillar near you, and a title for the last five when it is your slayer.
 + **Clear view near the Demonlord**: Hides all particles and fireballs within ten blocks of an Inferno Demonlord.
@@ -823,7 +829,7 @@ Shorter commands and your own. `/sbc` lists every command of the mod.
 + **All skills**: Every skill with its level and its XP out of what the next level needs. Hide a skill in the HUD editor.
 + **Skill goals**: A level you are working towards, set with /sbc skills goal: the bar and the cards count to it instead of to the next level.
 + **Levels past the cap**: A maxed skill keeps counting from what its XP would be worth, as the levels Hypixel stops showing.
-+ **Collection goals**: A collection tier you are working towards, set with /sbc collections goal: a card counts your collection to it, and a line says when you get there.
++ **Collection goals**: A collection tier you are working towards, set with /sbc collections goal: a card counts your collection to it, and a line says when you get there. - Beta 0.3 ([f67dd6b](https://github.com/Skyblock-Companion/SBC/commit/f67dd6b))
 + **Experiment solvers**: Chronomatron and Ultrasequencer: the next click stands out and a wrong click is refused. Superpairs: every card you have seen stays visible, pairs stand out.
 + **Experiments dry streak**: Attempts and Enchanting XP since your last ultra-rare, beside the table's menus. /sbc resetdrystreak starts it over.
 

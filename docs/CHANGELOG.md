@@ -1,5 +1,102 @@
 # SkyBlock Companion - changelog
 
+## [Beta 0.3](https://github.com/Skyblock-Companion/SBC/releases/tag/beta-0.3)
+
+The last version for Minecraft 26.2. The next ones are for 26.3 and 26.4.
+
+### New Features
+
+#### Skills
+
++ Added Collection goals: pick a collection tier to work towards with `/sbc collections goal`. A card counts your collection up to it, and a line says when you will get there. (#3) - [f67dd6b](https://github.com/Skyblock-Companion/SBC/commit/f67dd6b)
+    + `/sbc collections goal hard_stone 7` sets one. Without a tier, the goal goes away.
+
+#### Items
+
++ Added Missing enchants: hold Shift on an item to see the enchants it can still take, above its rarity line. - [b11b829](https://github.com/Skyblock-Companion/SBC/commit/b11b829)
+    + An enchant that can't go next to one the item already has, like Blast Protection next to Protection, is left out.
+
+#### Fishing
+
++ Added the Fishing view: while a fishing rod is in your hand, the Fishing card also shows the sea creature cap, the Golden Fish and your fishing profit. - [3241971](https://github.com/Skyblock-Companion/SBC/commit/3241971)
+    + Trophy fish shows only your last catch and what is missing, until you hold its key.
+    + Cards that have nothing to do with fishing (reputation, daily quests, minibosses, the next contest) step aside until you put the rod away.
+
+#### HUD
+
++ Added an Air card: while the vanilla bubbles are hidden, a card above the hotbar says how many seconds of air you have left. - [c650bfd](https://github.com/Skyblock-Companion/SBC/commit/c650bfd)
+
+#### General
+
++ Added support for Minecraft 26.4. - [6dbf642](https://github.com/Skyblock-Companion/SBC/commit/6dbf642), [60f2bfa](https://github.com/Skyblock-Companion/SBC/commit/60f2bfa), [0c8888c](https://github.com/Skyblock-Companion/SBC/commit/0c8888c)
+
+### Improvements
+
+#### HUD
+
++ A card gets wider right away and narrower only after 4 seconds, so a catch or a longer number no longer makes it and the cards beside it jump. - [c6fb1ac](https://github.com/Skyblock-Companion/SBC/commit/c6fb1ac)
++ The Reel timer stays above the hotbar the whole time you hold a rod, so casting and reeling no longer move the other cards. - [d01c189](https://github.com/Skyblock-Companion/SBC/commit/d01c189)
++ The scoreboard keeps an event's own lines under it, like the contest bracket under Miria's Contest. - [8458b65](https://github.com/Skyblock-Companion/SBC/commit/8458b65)
+
+#### Foraging
+
++ Your Forest and Desert Whispers stay known after the tab list stops showing them: the scoreboard has a Whispers line under the powders on Galatea and in Torrhus Canyon, and a perk's tooltip says how many you have of the kind it costs. - [148528b](https://github.com/Skyblock-Companion/SBC/commit/148528b)
+
+#### Slayer
+
++ The Inferno Demonlord card says what to do with your daggers. - [9ead599](https://github.com/Skyblock-Companion/SBC/commit/9ead599)
+    + Near the boss or its demons: the shield to break and how many hits it takes, what to do now (hit, right-click to switch the attunement, or take the other dagger), and the boss's phase and health.
+    + With a dagger in hand and no shield near, what each dagger is on.
+
+#### Menus
+
++ Maxed collections are gold in Hypixel's Collections menus. It's an option of Slot overlays. - [4c9ae7b](https://github.com/Skyblock-Companion/SBC/commit/4c9ae7b)
++ A maxed collection gets the gold card of a maxed skill on the profile page. - [77eed0a](https://github.com/Skyblock-Companion/SBC/commit/77eed0a)
++ The Garden plots panel shows the plot you stand in, with a bright edge and "(you are here)" in its tooltip. - [6d9a5e3](https://github.com/Skyblock-Companion/SBC/commit/6d9a5e3)
++ Market search works without a Booster Cookie: the Search button opens Hypixel's own sign again and the search fills it in. Searching from anywhere else says you need a cookie. - [858bcff](https://github.com/Skyblock-Companion/SBC/commit/858bcff)
+
+#### Minions
+
++ A Lava Bucket counts as minion fuel. - [133b2c2](https://github.com/Skyblock-Companion/SBC/commit/133b2c2)
+
+#### General
+
++ The Item List, the warp menu and the other screens open without a wait the first time: island maps and warp pictures are read once the game has loaded. - [2e6bdf3](https://github.com/Skyblock-Companion/SBC/commit/2e6bdf3)
++ Fewer profile lookups: a player you looked up is remembered for 10 minutes, and lookups the mod makes in the background are marked as such. - [5548ce6](https://github.com/Skyblock-Companion/SBC/commit/5548ce6)
++ The rest of the marks on mobs stay behind walls too, like the Trevor animal, slayer and Crimson Isle bosses, dungeon mobs and Garden visitors. - [b345014](https://github.com/Skyblock-Companion/SBC/commit/b345014), [e9f5330](https://github.com/Skyblock-Companion/SBC/commit/e9f5330)
+
+### Fixes
+
+#### Mining
+
++ Fixed the Pickonimbus 2000 counting as 2000 pickaxes in the Nucleus profit. (#4) - [5b6773c](https://github.com/Skyblock-Companion/SBC/commit/5b6773c)
+
+#### Tracking
+
++ Fixed compacted items counting twice when the [Sacks] line came after the pickup: the items a compactor used come off every tracker. The farming card keeps counting what your sacks took in for 35 seconds after you stop, so Cactus and Enchanted Cactus Green no longer both count. - [73a05c1](https://github.com/Skyblock-Companion/SBC/commit/73a05c1)
+
+#### Minions
+
++ Fixed a minion's menu updating another minion of the same type and tier, often the next one in a row: it updates the one you clicked, and only on your island. - [e0634e8](https://github.com/Skyblock-Companion/SBC/commit/e0634e8)
+    + A minion you never opened says so on the minions page instead of "no fuel / upgrades".
+
+#### Menus
+
++ Fixed the Accessory Bag pages, Magical Power and accessories not being read under the bag's new title. - [50bf386](https://github.com/Skyblock-Companion/SBC/commit/50bf386)
+
+#### Items
+
++ Fixed Hunting shards in your inventory having no Bazaar price. - [143237e](https://github.com/Skyblock-Companion/SBC/commit/143237e)
++ Fixed the enchant abbreviation of Looting after Luck, Chance and Divine Gift became one enchant. - [927f97b](https://github.com/Skyblock-Companion/SBC/commit/927f97b)
+
+#### HUD
+
++ Fixed Hide in F3 hiding every card while any debug option was on, like hitboxes. It checks the F3 screen itself now. - [c3403f1](https://github.com/Skyblock-Companion/SBC/commit/c3403f1)
+
+#### General
+
++ Fixed your profile's museum data never loading. - [5548ce6](https://github.com/Skyblock-Companion/SBC/commit/5548ce6)
+
 ## [Beta 0.2](https://github.com/Skyblock-Companion/SBC/releases/tag/beta-0.2)
 
 ### New Features
