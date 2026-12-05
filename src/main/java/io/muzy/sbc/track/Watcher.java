@@ -183,8 +183,14 @@ public final class Watcher {
             storage.merge(name, st.getCount(), Integer::sum);
             storageSlots++;
         }
+        // only the minions on your own island are kept
+        if (!"PRIVATE_ISLAND".equals(GameState.island)) return;
+        // the minion you clicked, then the one under the crosshair. the nearest of the same type and tier is the last
+        // guess: in a row of the same minions it is often the wrong one, so all the others would never update
+        net.minecraft.world.phys.Vec3 clicked = io.muzy.sbc.minion.MinionFeatures.openedAt();
+        String key = clicked != null ? Minions.keyAt(GameState.island, clicked.x, clicked.y, clicked.z) : null;
         Entity looked = mc.crosshairPickEntity;
-        String key = looked instanceof ArmorStand a ? GameState.island + "@" + a.blockPosition().toShortString() : null;
+        if (key == null && looked instanceof ArmorStand a) key = GameState.island + "@" + a.blockPosition().toShortString();
         if (key == null) key = Minions.nearestKey(GameState.island, type, tier, mc.player.position());
         if (key == null) key = GameState.island + "@" + type + tier;
         Minions.observe(key, type, tier, GameState.island, upgrades, fuel, storage, Math.max(storageSlots, tierSlots(tier)));
