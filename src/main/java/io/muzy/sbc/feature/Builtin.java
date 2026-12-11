@@ -225,7 +225,7 @@ public final class Builtin {
                 .option(Option.bool("bars.hideActionBar", "Remove health, defense and mana from Hypixel's action bar", "The bars show them; the rest of the action bar (abilities, healing, mana use) stays.", true))
                 .option(Option.bool("bars.rift", "Bars in the Rift", "Off: Minecraft's hearts in the Rift.", true))
                 .option(Option.bool("bars.rift_hp", "Rift health as points", "20, 19, 18 instead of hearts: 10, 9.5, 9.", false))
-                .option(Option.bool("bars.hideVanilla", "Hide the vanilla hearts, hunger, armor and air", "Off: Minecraft's hearts stay as they are.", true)));
+                .option(Option.bool("bars.hideVanilla", "Hide the vanilla hearts, hunger, armor and air", "Air shows as its own card while it runs out. Off: Minecraft's hearts stay as they are.", true)));
         Features.add(new Feature("market_search", "Menus", "Market search", "In the Auction House and Bazaar the Search button (or Y) opens a search that lists matches as you type - write hyp and Hyperion shows up with its prices. Y also works anywhere in SkyBlock.", "Skyblocker: search overlay")
                 .when(SKYBLOCK));
         io.muzy.sbc.item.StorageCache.init();
@@ -256,6 +256,7 @@ public final class Builtin {
         io.muzy.sbc.areas.AreaPack.register();
         io.muzy.sbc.minion.MinionFeatures.register();
         io.muzy.sbc.skills.SkillCards.register();
+        io.muzy.sbc.skills.CollectionGoals.register();
         io.muzy.sbc.pets.PetExtras.register();
         io.muzy.sbc.core.Bits.register();
         io.muzy.sbc.areas.CommunityUpgrades.register();
@@ -277,6 +278,7 @@ public final class Builtin {
         io.muzy.sbc.rift.Rift.register();
         io.muzy.sbc.crimson.Crimson.register();
         io.muzy.sbc.item.enchants.EnchantTooltip.register();
+        io.muzy.sbc.item.enchants.MissingEnchants.register();
         io.muzy.sbc.item.market.Market.register();
         io.muzy.sbc.item.guard.ConsumableProtection.register();
         io.muzy.sbc.item.calc.SignCalculator.register();

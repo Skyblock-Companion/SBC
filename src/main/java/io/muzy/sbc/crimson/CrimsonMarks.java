@@ -50,7 +50,7 @@ public final class CrimsonMarks {
         for (Atom a : FOUND) {
             if (a.stand().isRemoved() || !a.stand().isAlive()) continue;
             w.box(a.stand().getBoundingBox(), a.color(), false, false);
-            w.dynamicText(a.stand().position().add(0, -1, 0), a.label(), 1, 0);
+            if (w.seen(a.stand().position().add(0, -1, 0))) w.dynamicText(a.stand().position().add(0, -1, 0), a.label(), 1, 0);
         }
     }
 
@@ -81,7 +81,7 @@ public final class CrimsonMarks {
         for (var e : BOSSES.entrySet()) {
             if (e.getKey().isRemoved()) continue;
             var b = e.getKey().getBoundingBox();
-            w.dynamicText(new Vec3(b.getCenter().x, b.maxY + 1, b.getCenter().z), "§cMagma Boss " + e.getValue(), 1.5, 0);
+            if (w.seen(b.getCenter())) w.dynamicText(new Vec3(b.getCenter().x, b.maxY + 1, b.getCenter().z), "§cMagma Boss " + e.getValue(), 1.5, 0);
         }
     }
 

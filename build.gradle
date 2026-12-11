@@ -1,9 +1,23 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.18.4'
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
 }
 
 // each Minecraft version is its own project under versions/, all built from the same src/ by Stonecutter
 def mc = stonecutter.current.version
+
+// a name that only moved is swapped in that version's copy of the code, instead of a condition at every use.
+// 26.4: the gui draws with GuiPipeline, RenderPipelines.GUI_TEXTURED is GuiPipeline.TEXTURED
+stonecutter.replacements {
+    string(stonecutter.eval(mc, '>=26.4')) {
+        replace('import net.minecraft.client.renderer.RenderPipelines;', 'import net.minecraft.client.gui.GuiPipeline;')
+    }
+    string(stonecutter.eval(mc, '>=26.4')) {
+        replace('RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA', 'GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA')
+    }
+    regex(stonecutter.eval(mc, '>=26.4')) {
+        replace('RenderPipelines\\.GUI_TEXTURED\\b', 'GuiPipeline.TEXTURED', 'GuiPipeline\\.TEXTURED\\b', 'RenderPipelines.GUI_TEXTURED')
+    }
+}
 
 version = project.mod_version
 group = 'io.muzy'
@@ -26,7 +40,8 @@ dependencies {
 }
 
 processResources {
-    def props = [version: project.version, minecraft: mc, fabric_api: project.fabric_version.split('[+]')[0]]
+    // minecraft_range: a version whose name the loader reads differently, like a release candidate
+    def props = [version: project.version, minecraft: project.findProperty('minecraft_range') ?: "~${mc}", fabric_api: project.fabric_version.split('[+]')[0]]
     inputs.properties props
     // escapeBackslash keeps the \n in the description as written: without it the json gets a real line break, which
     // the loader lets through but Modrinth's launcher can't read, so it showed no name or icon for the mod

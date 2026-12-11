@@ -585,7 +585,8 @@ public final class MuseumData {
 
     private static void resync(Profile.Data d, java.util.function.Consumer<String> say) {
         PanelStore.data().museumResync = System.currentTimeMillis();
-        Net.getJson(io.muzy.sbc.core.ProfileServer.museum(d.profileId), null).whenComplete((json, e) -> {
+        // through ProfileServer: without the version header the server never answers it
+        io.muzy.sbc.core.ProfileServer.get(io.muzy.sbc.core.ProfileServer.museum(d.profileId)).whenComplete((json, e) -> {
             String out;
             try {
                 JsonObject members = e != null ? null : json.getAsJsonObject().getAsJsonObject("members");

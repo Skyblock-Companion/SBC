@@ -308,7 +308,7 @@ public final class DungeonObjects {
                 if (!DungeonMarks.headTexture(st.getItemBySlot(EquipmentSlot.HEAD)).equals(felTexture())) continue;
                 Vec3 at = st.position();
                 w.waypointBox(at.add(-0.5, -0.23, -0.5), color, false, false, -0.2);
-                if (line && at.distanceTo(mc.player.position()) <= 30) w.line(w.eye.add(mc.player.getLookAngle().scale(2)), at.add(0, 0.15, 0), color, 3f, true);
+                if (line && at.distanceTo(mc.player.position()) <= 30 && w.seen(at.add(0, 0.15, 0))) w.line(w.eye.add(mc.player.getLookAngle().scale(2)), at.add(0, 0.15, 0), color, 3f, true);
             }
         }
     }
@@ -318,7 +318,7 @@ public final class DungeonObjects {
         int color = DungeonMarks.color(STARRED, "color", 0xFFF57738);
         for (int id : starred) {
             Entity e = w.mc.level.getEntity(id);
-            if (e != null) w.box(e.getBoundingBox(), color, false, true);
+            if (e != null) w.box(e.getBoundingBox(), color, false, false);
         }
     }
 

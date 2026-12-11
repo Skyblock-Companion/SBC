@@ -133,7 +133,7 @@ public final class RiftColosseum {
         for (var e : HITS.entrySet()) {
             Vec3 at = e.getKey().position();
             w.waypointBox(at.add(-0.5, 0, -0.5), 0xFFFF5555, true, false, 0);
-            w.dynamicText(at.add(-0.5, 1, -0.5), text(e.getValue(), phase), 1.2, 0);
+            if (w.seen(at.add(0, 0.5, 0))) w.dynamicText(at.add(-0.5, 1, -0.5), text(e.getValue(), phase), 1.2, 0);
         }
     }
 

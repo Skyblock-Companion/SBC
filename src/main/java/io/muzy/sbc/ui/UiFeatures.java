@@ -50,6 +50,9 @@ public final class UiFeatures {
         if (!MarketSearchScreen.isMarketTitle(title)) return false;
         String sn = GameState.strip(slot.getItem().getHoverName().getString()).trim();
         if (sn.equals("Search") || sn.startsWith("Search ") && !sn.contains("Settings")) {
+            // our screen sends /bz or /auctionsearch, which need a Booster Cookie. without one Hypixel's own sign opens,
+            // and our search takes the sign over and fills it in, which works at the NPC without a cookie
+            if (!GameState.hasCookie()) return false;
             Minecraft.getInstance().gui.setScreen(new MarketSearchScreen(screen, MarketSearchScreen.modeFor(title)));
             return true;
         }
@@ -69,7 +72,7 @@ public final class UiFeatures {
 
     // key over a hovered slot. true = a lookup key took it
     public static boolean key(AbstractContainerScreen<?> cs, KeyEvent event) {
-        Slot hovered = ((ContainerAccess) cs).sbc$hovered();
+        Slot hovered = io.muzy.sbc.mc.Compat.hovered((ContainerAccess) cs);
         if (hovered == null || !hovered.hasItem()) return false;
         return keyOver(cs, hovered.getItem(), event);
     }

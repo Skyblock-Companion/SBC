@@ -274,7 +274,7 @@ public abstract class HudElement {
     }
 
     public final int wholeWidth() {
-        return sections().isEmpty() ? width() : arrangement().width();
+        return sections().isEmpty() ? steady(width()) : arrangement().width();
     }
 
     public final int wholeHeight() {
@@ -410,7 +410,30 @@ public abstract class HudElement {
     }
 
     protected final int drawWidth() {
-        return forcedWidth > 0 ? forcedWidth : width();
+        return forcedWidth > 0 ? forcedWidth : steady(width());
+    }
+
+    // a card on screen keeps its width a moment: wider at once, narrower only once it stayed narrower a few seconds.
+    // a catch or a longer number no longer makes it and the cards beside it jump. the editor and pictures stay exact
+    private static final long SHRINK_MS = 4000;
+    private int steadyWidth;
+    private long narrowerSince;
+
+    protected final int steady(int w) {
+        return demo ? w : steady(w, System.currentTimeMillis());
+    }
+
+    final int steady(int w, long now) {
+        if (w >= steadyWidth) {
+            steadyWidth = w;
+            narrowerSince = 0;
+            return w;
+        }
+        if (narrowerSince == 0) narrowerSince = now;
+        if (now - narrowerSince < SHRINK_MS) return steadyWidth;
+        steadyWidth = w;
+        narrowerSince = 0;
+        return w;
     }
 
     // empty row = small gap, not a whole blank line

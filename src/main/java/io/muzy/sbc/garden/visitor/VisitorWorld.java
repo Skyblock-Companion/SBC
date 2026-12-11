@@ -66,9 +66,9 @@ public final class VisitorWorld {
             }
             if (!names) continue;
             Entity tag = Visitors.nameTagOf(w.mc, v);
-            if (tag == null || w.mc.player == null || tag.distanceTo(w.mc.player) > 15) continue;
+            if (tag == null || w.mc.player == null || tag.distanceTo(w.mc.player) > 15 || !w.seen(tag.position().add(0, 1.5, 0))) continue;
             w.dynamicText(tag.position().add(0, 2.23, 0), v.status.display, 1, 0);
-            if (!overName) continue;
+            if (!overName || !w.seen(tag.position().add(0, 1.5, 0))) continue;
             int line = 0;
             for (VisitorReward reward : v.warned()) {
                 w.dynamicText(tag.position().add(0, 2.73 + line * 0.25, 0), "§c§l! " + reward.displayName + " §c§l!", 1, 0);
@@ -124,7 +124,7 @@ public final class VisitorWorld {
             Entity entity = w.mc.level == null ? null : w.mc.level.getEntity(e.getKey());
             if (entity == null || w.mc.player == null) continue;
             w.filledBox(entity.getBoundingBox(), 0xAA0000, 50 / 255f, false);
-            w.dynamicText(entity.position().add(0, entity.getBbHeight() + 0.6, 0), "§c" + e.getValue() + " §7" + Math.round(entity.distanceTo(w.mc.player)) + "m", 1, 0);
+            if (w.seen(entity.position().add(0, entity.getBbHeight() * 0.5, 0))) w.dynamicText(entity.position().add(0, entity.getBbHeight() + 0.6, 0), "§c" + e.getValue() + " §7" + Math.round(entity.distanceTo(w.mc.player)) + "m", 1, 0);
         }
     }
 

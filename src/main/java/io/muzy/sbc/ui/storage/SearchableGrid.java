@@ -156,11 +156,19 @@ abstract class SearchableGrid extends AbstractContainerWidget {
     }
 
     @Override
+    //? if >=26.4 {
+    /*protected void extractWidgetRenderState(GuiGraphicsExtractor context) {
+        if (modern) drawSearchRow(context, getX() + 1, getY(), getWidth() - 1, searchField.isFocused(), overSearchRow(context.mouseX(), context.mouseY()));
+        searchField.extractRenderState(context);
+        widgetsContainer.extractRenderState(context);
+    }
+    *///?} else {
     protected void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
         if (modern) drawSearchRow(context, getX() + 1, getY(), getWidth() - 1, searchField.isFocused(), overSearchRow(mouseX, mouseY));
         searchField.extractRenderState(context, mouseX, mouseY, deltaTicks);
         widgetsContainer.extractRenderState(context, mouseX, mouseY, deltaTicks);
     }
+    //?}
 
     // search text on the row classic draws, a click anywhere on that row counts
     private final class SearchBox extends EditBox {
@@ -231,6 +239,24 @@ abstract class SearchableGrid extends AbstractContainerWidget {
         }
 
         @Override
+        //? if >=26.4 {
+        /*protected void extractWidgetRenderState(GuiGraphicsExtractor context) {
+            context.enableScissor(getX(), getY(), getRight(), getBottom());
+            for (AbstractWidget widget : filteredWidgets) {
+                if (isVisible(widget)) widget.extractRenderState(context);
+            }
+            extractScrollbar(context);
+            context.disableScissor();
+        }
+
+        @Override
+        protected void extractScrollbar(GuiGraphicsExtractor context) {
+            int mouseX = context.mouseX(), mouseY = context.mouseY();
+            if (!modern) {
+                super.extractScrollbar(context);
+                return;
+            }
+        *///?} else {
         protected void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
             context.enableScissor(getX(), getY(), getRight(), getBottom());
             for (AbstractWidget widget : filteredWidgets) {
@@ -246,6 +272,7 @@ abstract class SearchableGrid extends AbstractContainerWidget {
                 super.extractScrollbar(context, mouseX, mouseY);
                 return;
             }
+        //?}
             if (!scrollable()) return;
             boolean over = isOverScrollbar(mouseX, mouseY);
             drawScrollbar(context, scrollBarX(), getY(), getHeight(), scrollBarY(), scrollerHeight(), over);

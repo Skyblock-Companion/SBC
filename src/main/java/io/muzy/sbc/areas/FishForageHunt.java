@@ -327,7 +327,7 @@ public final class FishForageHunt {
     public static final HudElement FISHING = new RichCard("fishing_session", "Fishing", "Fishing", Zone.TOP_LEFT, 38, "fishing_session") {
         @Override
         public boolean visible() {
-            return fishingRodHeld() && (catches > 0 || trophies > 0 || goldenUp || creatures > 0);
+            return fishingRodHeld() && (catches > 0 || trophies > 0 || goldenUp || creatures > 0 || FishingView.active());
         }
 
         private Content both(Session s) {
@@ -336,6 +336,11 @@ public final class FishForageHunt {
 
         @Override
         protected Content live() {
+            Content c = live0();
+            return FishingView.active() ? FishingView.withSummary(c) : c;
+        }
+
+        private Content live0() {
             return both(new Session(sessionStart == 0 ? 0 : System.currentTimeMillis() - sessionStart, coins, catches, doubles, trophies, creatures, tiers, creatureRarity, creatureNames, creatureNameRarity, lastCreature, goldenUp, (System.currentTimeMillis() - lastGolden) / 1000));
         }
 

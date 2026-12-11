@@ -26,7 +26,6 @@ import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 // water board, display only, from skyblocker puzzle/waterboard: WaterboardOneFlow reads which of the 4
@@ -53,16 +52,16 @@ public final class Waterboard {
             this.initial = initial;
         }
 
-        // skyblocker LeverType colors, the games DyeColor
+        // skyblocker LeverType colors: the game's DyeColor colours, written out since 26.4 took them off DyeColor
         int color() {
             return switch (this) {
-                case COAL -> DyeColor.RED.getTextureDiffuseColor();
-                case GOLD -> DyeColor.YELLOW.getTextureDiffuseColor();
-                case QUARTZ -> DyeColor.LIGHT_GRAY.getTextureDiffuseColor();
-                case DIAMOND -> DyeColor.CYAN.getTextureDiffuseColor();
-                case EMERALD -> DyeColor.LIME.getTextureDiffuseColor();
-                case TERRACOTTA -> DyeColor.ORANGE.getTextureDiffuseColor();
-                case WATER -> DyeColor.LIGHT_BLUE.getTextureDiffuseColor();
+                case COAL -> 0xFFB02E26; // RED
+                case GOLD -> 0xFFFED83D; // YELLOW
+                case QUARTZ -> 0xFF9D9D97; // LIGHT_GRAY
+                case DIAMOND -> 0xFF169C9C; // CYAN
+                case EMERALD -> 0xFF80C71F; // LIME
+                case TERRACOTTA -> 0xFFF9801D; // ORANGE
+                case WATER -> 0xFF3AB3DA; // LIGHT_BLUE
             };
         }
 

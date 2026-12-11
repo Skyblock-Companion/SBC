@@ -15,7 +15,12 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 // from skyblocker EquipmentLayerRendererMixin: armor model of one item
 @Mixin(EquipmentLayerRenderer.class)
 public abstract class CustomLooksArmorMixin {
+    // 26.4 returns a number from it
+    //? if >=26.4 {
+    /*@ModifyVariable(method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)I", at = @At("HEAD"), argsOnly = true, require = 0)
+    *///?} else {
     @ModifyVariable(method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)V", at = @At("HEAD"), argsOnly = true, require = 0)
+    //?}
     private ResourceKey<EquipmentAsset> sbc$armor(ResourceKey<EquipmentAsset> asset, @Local(argsOnly = true) ItemStack stack) {
         if (Safe.resting("CustomLooksArmorMixin.armor")) return asset;
         try {

@@ -5,6 +5,7 @@ package io.muzy.sbc.ui;
 import com.mojang.blaze3d.platform.InputConstants;
 //?}
 import io.muzy.sbc.core.Config;
+import io.muzy.sbc.mc.DrawScreen;
 import io.muzy.sbc.web.Html;
 import io.muzy.sbc.web.WebPage;
 import io.muzy.sbc.web.WikiLayout;
@@ -29,7 +30,7 @@ import java.util.Set;
 
 // the skyblock wiki inside mc, drawn by the mod. other sites dont open on purpose
 // works like a normal browser: tabs (ctrl+t / ctrl+w / ctrl+tab), back/forward/reload/home, address bar
-public final class BrowserScreen extends Screen {
+public final class BrowserScreen extends DrawScreen {
     private static final int STRIP = 0xFF202124, STRIP_TAB = 0xFF35363A, BAR = 0xFF35363A, PILL = 0xFF202124, PAGE = 0xFF1B1F27;
     private static final int TAB_H = 18, BAR_H = 22, BOOK_H = 14;
 
@@ -291,11 +292,11 @@ public final class BrowserScreen extends Screen {
     // --- drawing ---
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void drawBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         ui.begin(g, mouseX, mouseY);
         int W = width, H = height;
         ui.rect(0, 0, W, H, 0xC0060810);

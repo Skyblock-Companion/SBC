@@ -4,8 +4,8 @@ package io.muzy.sbc.ui;
 //? if >=26.3 {
 import com.mojang.blaze3d.platform.InputConstants;
 //?}
+import io.muzy.sbc.mc.DrawScreen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
@@ -14,7 +14,7 @@ import net.minecraft.network.chat.Component;
 *///?}
 
 // dialogue while theres answers to pick: click or 1-9, esc closes
-public final class DialogueScreen extends Screen {
+public final class DialogueScreen extends DrawScreen {
     private final Ui ui = new Ui();
 
     public DialogueScreen() {
@@ -27,11 +27,11 @@ public final class DialogueScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void drawBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         if (!Dialogue.hasOptions() || Dialogue.dismissed) {
             onClose();
             return;

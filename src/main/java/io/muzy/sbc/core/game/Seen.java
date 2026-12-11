@@ -92,6 +92,8 @@ public final class Seen {
 
     // skill -> the level youre going for (skyhanni customGoalLevel), only what you set with /sbc skills
     public Map<String, Integer> skillGoals = new LinkedHashMap<>();
+    // collection id (the apis key, like collections does) -> the tier youre going for, set with /sbc collections
+    public Map<String, Integer> collectionGoals = new LinkedHashMap<>();
     // from skyhanni BitsApi bitsAvailable + museumMilestone, -1 = unknown
     public long bitsAvailable = -1;
     // minion slots you have, from the crafted minions item or the island tab. -1 = not shown yet

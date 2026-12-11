@@ -61,8 +61,13 @@ public final class LegacyHost extends SbcScreen {
                 inner.init(LegacyHost.this.width, LegacyHost.this.height);
                 inited = true;
             }
+            //? if >=26.4 {
+            /*inner.extractBackground(g);
+            inner.extractRenderState(g);
+            *///?} else {
             inner.extractBackground(g, mouseX, mouseY, partialTicks);
             inner.extractRenderState(g, mouseX, mouseY, partialTicks);
+            //?}
         }
     }
 

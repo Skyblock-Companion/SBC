@@ -15,8 +15,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 // fabrics afterExtract only comes after that tooltip, anything drawn there covers it
 @Mixin(Screen.class)
 public abstract class ScreenOverlayMixin {
+    //? if >=26.4 {
+    /*@Inject(method = "extractRenderStateWithTooltipAndSubtitles", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;extractDeferredElements()V"), require = 0)
+    private void sbc$overlays(GuiGraphicsExtractor g, CallbackInfo ci) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
+    *///?} else {
     @Inject(method = "extractRenderStateWithTooltipAndSubtitles", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;extractDeferredElements(IIF)V"), require = 0)
     private void sbc$overlays(GuiGraphicsExtractor g, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    //?}
         if (Safe.resting("ScreenOverlayMixin.overlays")) return;
         try {
             SbcMod.containerOverlays((Screen) (Object) this, g, mouseX, mouseY);

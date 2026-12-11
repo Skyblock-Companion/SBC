@@ -778,7 +778,8 @@ final class PagesPlan {
         String right = perDay > 0 ? (Minions.measured(r) ? "" : "~") + Prices.coins(perDay) + "/day" : "no price";
         int top = ui.card(x, y, w, h, Minions.pretty(r.type) + " Minion " + r.tier, "hopper", right, MINIONS);
         int ix = x + 6, iw = w - 12, ry = y + top;
-        ui.text(ui.ellipsize(GameState.pretty(r.island) + " · seen " + SbTime.dur(System.currentTimeMillis() - r.lastSeen) + " ago", iw - 70), ix, ry, Ui.DIM);
+        String seen = r.lastSeen > 0 ? "seen " + SbTime.dur(System.currentTimeMillis() - r.lastSeen) + " ago" : "not opened yet";
+        ui.text(ui.ellipsize(GameState.pretty(r.island) + " · " + seen, iw - 70), ix, ry, Ui.DIM);
         double full = Minions.hoursUntilFull(r);
         if (full >= 0) ui.textRight(full < 1 ? "FULL soon" : "full in " + SbTime.dur((long) (full * 3_600_000)), ix + iw, ry, full < 2 ? Ui.RED : Ui.MUTED);
         ry += 11;
@@ -795,7 +796,8 @@ final class PagesPlan {
             if (cx + ui.chipWidth(u) > x + w - 4) break;
             cx += ui.chip(cx, ry, u, Ui.CYAN) + 3;
         }
-        if (r.fuel.isEmpty() && r.upgrades.isEmpty()) ui.chip(cx, ry, "no fuel / upgrades", Ui.DIM);
+        // a minion only shows its fuel and upgrades in its own menu
+        if (r.fuel.isEmpty() && r.upgrades.isEmpty()) ui.chip(cx, ry, r.lastSeen > 0 ? "no fuel / upgrades" : "open it once to see its fuel", Ui.DIM);
         ry += 14;
         if (shownAdvice > 0) {
             ui.section("Best upgrades for this minion", ix, ry, iw, MINIONS);

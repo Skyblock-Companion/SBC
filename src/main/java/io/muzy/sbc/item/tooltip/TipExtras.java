@@ -66,7 +66,7 @@ public final class TipExtras {
 
     private static Slot focused() {
         var mc = Minecraft.getInstance();
-        return mc.gui.screen() instanceof AbstractContainerScreen<?> cs && cs instanceof ContainerAccess a ? a.sbc$hovered() : null;
+        return mc.gui.screen() instanceof AbstractContainerScreen<?> cs && cs instanceof ContainerAccess a ? io.muzy.sbc.mc.Compat.hovered(a) : null;
     }
 
     private static String screenTitle() {
@@ -398,7 +398,7 @@ public final class TipExtras {
 
     // skyblocker gets the bz id from the repos attribute file which we dont have, so the id is built from the shard name
     // a name that doesnt fit just gets no line
-    static String shardProduct(String name) {
+    public static String shardProduct(String name) {
         int index = name.indexOf("Shard");
         if (index > 0) name = name.substring(0, index - 1);
         name = name.replace("BUY ", "").replace("SELL ", "");

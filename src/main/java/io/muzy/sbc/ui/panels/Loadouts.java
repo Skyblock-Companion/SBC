@@ -188,7 +188,7 @@ public final class Loadouts {
         *///?}
         Option favourites = option("favorites");
         if (!Features.on("loadout_highlight") || favourites == null || !favourites.bool()) return true;
-        Slot hovered = ((ContainerAccess) cs).sbc$hovered();
+        Slot hovered = io.muzy.sbc.mc.Compat.hovered((ContainerAccess) cs);
         if (hovered == null) return true;
         int n = loadoutNumber(hovered.index);
         if (n < 0 || hovered.getItem().isEmpty()) return true;
@@ -247,7 +247,7 @@ public final class Loadouts {
         String title = GameState.strip(cs.getTitle().getString()).trim();
         String name = ARMOR_SETS.matcher(title).matches() ? "Armor" : EQUIPMENT_SETS.matcher(title).matches() ? "Equipment" : null;
         if (name == null) return;
-        Slot hovered = ((ContainerAccess) cs).sbc$hovered();
+        Slot hovered = io.muzy.sbc.mc.Compat.hovered((ContainerAccess) cs);
         if (hovered == null || hovered.getItem() != stack || hovered.index < FIRST_SLOT || hovered.index >= FIRST_SLOT + MAX_SLOT_PER_PAGE) return;
         int column = hovered.index - FIRST_SLOT;
         List<ItemStack> pieces = new ArrayList<>(4);

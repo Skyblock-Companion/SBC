@@ -11,6 +11,7 @@ import io.muzy.sbc.core.ItemRepo;
 import io.muzy.sbc.core.LegacyItems;
 import io.muzy.sbc.core.Prices;
 import io.muzy.sbc.core.Safe;
+import io.muzy.sbc.mc.DrawScreen;
 import io.muzy.sbc.ui.theme.Modern;
 import io.muzy.sbc.ui.theme.Theme;
 import net.minecraft.client.Minecraft;
@@ -32,7 +33,7 @@ import java.util.Set;
 
 // ah / bz search while you type: "hyp" lists hyperion and everything else starting like it, with bz and lbin prices
 // picking one sends that markets own search
-public final class MarketSearchScreen extends Screen {
+public final class MarketSearchScreen extends DrawScreen {
     private record Cand(String id, String name, String lower, boolean bazaar, boolean ah, double value) {}
 
     private static List<Cand> index;
@@ -264,7 +265,7 @@ public final class MarketSearchScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void drawBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
     }
 
     private static String enchantName(String bzId) {
@@ -363,7 +364,7 @@ public final class MarketSearchScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         ui.begin(g, mouseX, mouseY);
         paint(ui);
         ui.flushTooltip();
@@ -596,7 +597,18 @@ public final class MarketSearchScreen extends Screen {
         Minecraft mc = Minecraft.getInstance();
         var conn = mc.getConnection();
         mc.gui.setScreen(null);
-        if (conn != null && !name.isBlank()) conn.sendCommand(cmd + " " + name.trim());
+        if (conn == null || name.isBlank()) return;
+        // the search commands need a Booster Cookie: say how it works without one instead of Hypixel refusing
+        if (io.muzy.sbc.core.GameState.cookieKnownOff()) {
+            noCookie();
+            return;
+        }
+        conn.sendCommand(cmd + " " + name.trim());
+    }
+
+    public static void noCookie() {
+        var p = Minecraft.getInstance().player;
+        if (p != null) p.sendSystemMessage(net.minecraft.network.chat.Component.literal("§b[SBC] §cSearching the Bazaar or Auction House from anywhere needs a Booster Cookie. §7Without one, open them at the Hub and click Search: SBC's search works there."));
     }
 
     @Override

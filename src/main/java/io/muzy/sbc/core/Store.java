@@ -48,6 +48,8 @@ public final class Store {
     public Map<String, Integer> forgeTiers = new HashMap<>();
     // id -> epochMillis when its ready (forge, kat, cookie...)
     public Map<String, Long> timers = new HashMap<>();
+    // "Forest" / "Desert" -> Whispers you have, as the tab list last showed them (core/Whispers)
+    public Map<String, Long> whispers = new HashMap<>();
     // cookie end time per profile name, 0 = known off
     public Map<String, Long> cookieUntil = new HashMap<>();
     // next greenhouse growth stage per profile name

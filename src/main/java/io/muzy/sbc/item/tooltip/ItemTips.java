@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package io.muzy.sbc.item.tooltip;
 
-import io.muzy.sbc.mc.mixin.GuiGraphicsAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
@@ -31,11 +30,7 @@ public final class ItemTips {
         if (FancyTooltip.active()) {
             List<ClientTooltipComponent> comps = FancyTooltip.build(stack, lines);
             if (comps != null) {
-                //? if >=26.3 {
-                ((GuiGraphicsAccessor) g).sbc$tooltipLast(mc.font, comps, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, FancyTooltip.style(), true, true);
-                //?} else {
-                /*((GuiGraphicsAccessor) g).sbc$tooltipLast(mc.font, comps, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, FancyTooltip.style(), true);
-                *///?}
+                io.muzy.sbc.mc.Compat.tooltipLast(g, mc.font, comps, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, FancyTooltip.style());
                 return;
             }
         }

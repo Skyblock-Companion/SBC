@@ -160,7 +160,7 @@ public final class SuperCraft {
         if (!b("super_craft.reminder", true) || !stack.is(Items.GOLDEN_PICKAXE) || lines.size() < 2) return;
         var mc = Minecraft.getInstance();
         if (!(mc.gui.screen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> cs) || !(cs instanceof io.muzy.sbc.mc.mixin.ContainerAccess acc)) return;
-        Slot focused = acc.sbc$hovered();
+        Slot focused = io.muzy.sbc.mc.Compat.hovered(acc);
         if (focused == null || focused.index != PICKAXE_SLOT || focused.getItem() != stack || !RECIPE_MENU.matcher(GameState.strip(cs.getTitle().getString())).matches()) return;
         // items with a uuid cant stack, so shift click changes nothing for them
         var cd = cs.getMenu().slots.get(RESULT_SLOT).getItem().get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);

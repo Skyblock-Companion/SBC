@@ -20,11 +20,9 @@ import io.muzy.sbc.ui.SideHelper;
 import io.muzy.sbc.ui.Ui;
 import io.muzy.sbc.ui.theme.Modern;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
-import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
@@ -39,7 +37,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -775,7 +772,7 @@ public final class Experiments {
     }
 
     private static void play(net.minecraft.sounds.SoundEvent sound, float pitch) {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch));
+        Minecraft.getInstance().getSoundManager().play(io.muzy.sbc.mc.Compat.uiSound(sound, pitch));
     }
 
     // skyhanni SlotClickEvent, true eats the click

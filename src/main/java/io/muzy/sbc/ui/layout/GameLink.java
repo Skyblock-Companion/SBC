@@ -10,7 +10,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
@@ -104,7 +103,7 @@ final class GameLink {
     }
 
     private static void playUiSound(SoundEvent event) {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(event, 1));
+        Minecraft.getInstance().getSoundManager().play(io.muzy.sbc.mc.Compat.uiSound(event, 1));
     }
 
     //? if >=26.3 {

@@ -275,7 +275,9 @@ public final class ProfileChat {
         CHECKED.put(name, now);
         Feature f = Features.get("party_check");
         String items = f == null || f.option("items") == null ? "HYPERION,TERMINATOR" : f.option("items").text();
-        Profile.fetch(name, d -> party(d, items).forEach(ProfileChat::say), error -> say(PREFIX + "§7" + name + ": §c" + error));
+        Profile.fetchInBackground(name, 10 * 60_000L, d -> party(d, items).forEach(ProfileChat::say), error -> {
+            if (error != null) say(PREFIX + "§7" + name + ": §c" + error);
+        });
     }
 
     // name of whoever joined your dungeon party per this line, or null

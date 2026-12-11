@@ -2,7 +2,9 @@
 // Changed in 2026 from code or data of Modern Warp Menu; see THIRD_PARTY_NOTICES.md.
 package io.muzy.sbc.ui.screens;
 
-//? if >=26.3 {
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} else if >=26.3 {
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 //?} else {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline;
@@ -33,15 +35,25 @@ final class WarpBlit {
     private WarpBlit() {}
 
     static void blit(GuiGraphicsExtractor gui, Identifier texture, float x, float y, float w, float h, int color) {
+        //? if >=26.4 {
+        /*GpuTextureView view = Minecraft.getInstance().getTextureManager().getTexture(texture).textureView();
+        *///?} else {
         GpuTextureView view = Minecraft.getInstance().getTextureManager().getTexture(texture).getTextureView();
+        //?}
         ((GuiGraphicsAccessor) gui).sbc$guiRenderState().addGuiElement(new State(RenderPipelines.GUI_TEXTURED,
                 TextureSetup.singleTexture(view, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR)),
                 new Matrix3x2f(gui.pose()), x, y, x + w, y + h, 0f, 1f, 0f, 1f, color, null));
     }
 
+    //? if >=26.4 {
+    /*private record State(GuiPipeline pipeline, TextureSetup textureSetup, Matrix3x2f pose, float x0, float y0, float x1, float y1, float u0, float u1, float v0, float v1, int color,
+                         @Nullable ScreenRectangle scissorArea, @Nullable ScreenRectangle bounds) implements GuiElementRenderState {
+        State(GuiPipeline pipeline, TextureSetup textureSetup, Matrix3x2f pose, float x0, float y0, float x1, float y1, float u0, float u1, float v0, float v1, int color, @Nullable ScreenRectangle scissorArea) {
+    *///?} else {
     private record State(RenderPipeline pipeline, TextureSetup textureSetup, Matrix3x2f pose, float x0, float y0, float x1, float y1, float u0, float u1, float v0, float v1, int color,
                          @Nullable ScreenRectangle scissorArea, @Nullable ScreenRectangle bounds) implements GuiElementRenderState {
         State(RenderPipeline pipeline, TextureSetup textureSetup, Matrix3x2f pose, float x0, float y0, float x1, float y1, float u0, float u1, float v0, float v1, int color, @Nullable ScreenRectangle scissorArea) {
+        //?}
             this(pipeline, textureSetup, pose, x0, y0, x1, y1, u0, u1, v0, v1, color, scissorArea, bounds((int) x0, (int) y0, (int) x1, (int) y1, pose, scissorArea));
         }
 

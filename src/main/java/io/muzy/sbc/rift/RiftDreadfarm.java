@@ -135,7 +135,7 @@ public final class RiftDreadfarm {
             Vec3 p = st.position();
             if (range) RiftScan.cylinder(w, p.add(0, -4, 0), LIGHTNING_DISTANCE, 20, RiftScan.color(ID, "rift_dreadfarm.volt_color", 0x3C0000FF));
             Long since = CHARGING.get(st);
-            if (warning && since != null && now - since < CHARGE_TIME) w.dynamicText(p.add(0, 2.5, 0), "§eLightning: " + RiftScan.seconds(CHARGE_TIME - (now - since)), 2.5, 0);
+            if (warning && since != null && now - since < CHARGE_TIME && w.seen(p.add(0, 1, 0))) w.dynamicText(p.add(0, 2.5, 0), "§eLightning: " + RiftScan.seconds(CHARGE_TIME - (now - since)), 2.5, 0);
         }
     }
 

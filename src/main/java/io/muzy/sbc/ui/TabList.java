@@ -262,7 +262,7 @@ public final class TabList {
         if (c == null) return "";
         StringBuilder out = new StringBuilder();
         String[] was = {""};
-        c.visit((style, text) -> {
+        io.muzy.sbc.mc.Compat.visit(c, (style, text) -> {
             if (text.isEmpty()) return Optional.empty();
             String now = codesOf(style);
             if (!now.equals(was[0])) {

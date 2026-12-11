@@ -9,8 +9,8 @@ import com.mojang.blaze3d.platform.NativeImage;
 import io.muzy.sbc.SbcMod;
 import io.muzy.sbc.core.Config;
 import io.muzy.sbc.core.Net;
+import io.muzy.sbc.mc.ImageTexture;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 
@@ -255,7 +255,7 @@ public final class SkyMaps {
             m.width = img.getWidth();
             m.height = img.getHeight();
             Identifier id = Identifier.fromNamespaceAndPath("sbcompanion", "skymap/" + m.island.toLowerCase(Locale.ROOT));
-            Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(() -> "sbcompanion map " + m.island, img));
+            ImageTexture.of("sbcompanion map " + m.island, img).register(id);
             m.texture = id;
             m.image = img;
             loadedOrder.remove(m.island);
@@ -264,7 +264,7 @@ public final class SkyMaps {
             while (loadedOrder.size() > 3) {
                 IslandMap old = maps.get(loadedOrder.remove(0));
                 if (old != null && old.texture != null) {
-                    Minecraft.getInstance().getTextureManager().release(old.texture);
+                    ImageTexture.release(old.texture);
                     old.texture = null;
                     old.image = null;
                 }

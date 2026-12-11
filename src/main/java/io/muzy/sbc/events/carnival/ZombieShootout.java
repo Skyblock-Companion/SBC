@@ -112,7 +112,7 @@ public final class ZombieShootout {
         for (Seen s : zombies) {
             if (highest && s.type() != maxType) continue;
             Zombie z = s.entity();
-            if (Combat.opt(ID, "boxes")) w.box(z.getBoundingBox().inflate(0.1, 0.05, 0).move(0, 0.05, 0), s.type().color, false, walls);
+            if (Combat.opt(ID, "boxes")) w.box(z.getBoundingBox().inflate(0.1, 0.05, 0).move(0, 0.05, 0), s.type().color, false, false);
             if (Combat.opt(ID, "timers")) {
                 Long at = FIRST_SEEN.get(z.getId());
                 if (at == null) continue;
@@ -171,7 +171,7 @@ public final class ZombieShootout {
                 .option(Option.bool("carnival_zombies.timers", "Zombie timers", "", true))
                 .option(Option.bool("carnival_zombies.lamp_timer", "Lamp timer", "", true))
                 .option(Option.bool("carnival_zombies.highest_only", "Only the highest worth", "Only box and time the zombies worth most.", false))
-                .option(Option.bool("carnival_zombies.through_walls", "Through walls", "", false)));
+                .option(Option.bool("carnival_zombies.through_walls", "Lamp through walls", "The lamp also shows behind blocks. Zombies show only where you can see them.", false)));
         ChatBus.register(ChatBus.OBSERVE + 25, ID, f, line -> {
             String clean = GameState.strip(line.plain());
             if (Patterns.get("SH.event.carnival.shootout.start").matcher(clean).matches()) started = true;

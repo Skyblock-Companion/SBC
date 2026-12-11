@@ -126,13 +126,13 @@ public final class PlayerFormat {
         Matcher m = PlayerChat.GLOBAL.matcher(span);
         String level = m.matches() ? m.group("level") : null;
         if (level == null) return null;
-        return line.<String>visit((style, text) -> text.contains(level) && style.getColor() != null ? Optional.of(LegacyText.chatStyle(style)) : Optional.empty(), Style.EMPTY).orElse(null);
+        return io.muzy.sbc.mc.Compat.<String>visit(line, (style, text) -> text.contains(level) && style.getColor() != null ? Optional.of(LegacyText.chatStyle(style)) : Optional.empty(), Style.EMPTY).orElse(null);
     }
 
     // first hover and click in the line
     static Style events(Component line) {
         Style[] out = {Style.EMPTY};
-        line.visit((style, text) -> {
+        io.muzy.sbc.mc.Compat.visit(line, (style, text) -> {
             ClickEvent click = style.getClickEvent();
             HoverEvent hover = style.getHoverEvent();
             if (out[0].getClickEvent() == null && click != null) out[0] = out[0].withClickEvent(click);

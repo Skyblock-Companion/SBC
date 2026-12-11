@@ -59,7 +59,7 @@ public final class DungeonMisc {
             for (ArmorStand st : level.getEntitiesOfClass(ArmorStand.class, g.getBoundingBox().inflate(0, 1, 0), s -> s.hasCustomName())) {
                 String health = guardianHealth(GameState.strip(st.getName().getString()));
                 if (health == null) continue;
-                w.label("§a" + health, g.position(), DungeonMarks.opt("dungeon_guardians", "through_walls"));
+                w.label("§a" + health, g.position(), false);
             }
         }
     }
@@ -160,8 +160,7 @@ public final class DungeonMisc {
 
     public static void register() {
         Feature g = Features.add(new Feature("dungeon_guardians", "Dungeons", "Guardian health", "The health of the guardians in the Floor 3 boss, on the guardians themselves.", "Skyblocker: Guardian Health Display")
-                .when(() -> DungeonRun.inDungeon() || SbcMod.DEV).world(DungeonMisc::drawGuardians).left(() -> inBoss = false)
-                .option(Option.bool("dungeon_guardians.through_walls", "Through walls", "Also shows the health of guardians behind blocks.", false)));
+                .when(() -> DungeonRun.inDungeon() || SbcMod.DEV).world(DungeonMisc::drawGuardians).left(() -> inBoss = false));
         ChatBus.register(ChatBus.OBSERVE + 18, "dungeonguardians", g, DungeonMisc::onChat);
         Features.add(new Feature("dungeon_salvage", "Dungeons", "Salvage helper", "In the Salvage menu, marks dungeon items worth under 100k, which are safe to salvage.", "Skyblocker: Salvage Helper")
                 .when(() -> GameState.inSkyBlock || SbcMod.DEV)

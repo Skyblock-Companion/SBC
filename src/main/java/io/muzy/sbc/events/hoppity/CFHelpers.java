@@ -84,7 +84,7 @@ public final class CFHelpers {
     private static int hoveredSlot() {
         var mc = Minecraft.getInstance();
         if (mc.gui == null || !(mc.gui.screen() instanceof AbstractContainerScreen<?> s) || !(s instanceof ContainerAccess a)) return -1;
-        Slot slot = a.sbc$hovered();
+        Slot slot = io.muzy.sbc.mc.Compat.hovered(a);
         return slot == null ? -1 : slot.index;
     }
 
@@ -262,7 +262,9 @@ public final class CFHelpers {
     public static boolean key(Screen s, int key) {
         if (!HoppityEnv.world.inSkyBlock() || !ChocolateFactory.inChocolateFactory || !(s instanceof ContainerScreen)) return true;
         var mc = Minecraft.getInstance();
-        //? if >=26.3 {
+        //? if >=26.4 {
+        /*boolean closes = key == InputConstants.KEY_ESCAPE || mc.options.keyInventory.matches(new net.minecraft.client.input.KeyEvent(key, 0, 0, false));
+        *///?} else if >=26.3 {
         boolean closes = key == InputConstants.KEY_ESCAPE || mc.options.keyInventory.matches(new net.minecraft.client.input.KeyEvent(key, 0, 0));
         //?} else {
         /*boolean closes = key == GLFW.GLFW_KEY_ESCAPE || mc.options.keyInventory.matches(new net.minecraft.client.input.KeyEvent(key, 0, 0));

@@ -19,8 +19,12 @@ public interface GuiGraphicsAccessor {
     @Accessor("guiRenderState")
     GuiRenderState sbc$guiRenderState();
 
+    // called through io.muzy.sbc.mc.Compat.tooltipLast
     @Invoker("setTooltipForNextFrameInternal")
-    //? if >=26.3 {
+    //? if >=26.4 {
+    /*// the last number is the line the gap comes after, 26.3 had a flag for a gap under the first line
+    void sbc$tooltipLast(Font font, List<ClientTooltipComponent> lines, int x, int y, ClientTooltipPositioner positioner, Identifier style, boolean focused, int gapAfter);
+    *///?} else if >=26.3 {
     // the last flag is the gap under the first line, always there before 26.3
     void sbc$tooltipLast(Font font, List<ClientTooltipComponent> lines, int x, int y, ClientTooltipPositioner positioner, Identifier style, boolean focused, boolean gap);
     //?} else {

@@ -2,14 +2,8 @@
 package io.muzy.sbc.ui;
 
 import com.mojang.blaze3d.platform.NativeImage;
-//? if >=26.3 {
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-//?} else {
-/*import com.mojang.blaze3d.pipeline.RenderPipeline;
-*///?}
-import net.minecraft.client.Minecraft;
+import io.muzy.sbc.mc.ImageTexture;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 
 import java.util.HashMap;
@@ -167,11 +161,11 @@ public final class Bling {
             if (rarity != 0) roundInto(px, W, H, o + 1, o + 1, s - 2, s - 2, 3, Ui.alpha(rarity, 0.16f), 0);
             roundInto(px, W, H, o + 2, o + 2, s - 4, Math.max(2, s / 3), 2, 0x14FFFFFF, 0);
             id = Identifier.fromNamespaceAndPath("sbcompanion", "slot_" + plateSerial++);
-            DynamicTexture tex = new DynamicTexture(() -> "sbcompanion slot", W, H, true);
-            NativeImage img = tex.getPixels();
+            ImageTexture tex = ImageTexture.blank("sbcompanion slot", W, H);
+            NativeImage img = tex.pixels();
             for (int yy = 0; yy < H; yy++) for (int xx = 0; xx < W; xx++) img.setPixel(xx, yy, px[yy * W + xx]);
             tex.upload();
-            Minecraft.getInstance().getTextureManager().register(id, tex);
+            tex.register(id);
             SLOTS.put(k, id);
         }
         int pad = selected ? 4 : 1, W = s + 2 * pad;

@@ -21,7 +21,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.player.RemotePlayer;
@@ -432,7 +431,7 @@ public final class CustomWardrobe {
             if (!inPage(s)) scale *= 0.9f;
             int cx = x + w / 2, cy = y + h / 2;
             boolean follow = flag("eyesFollowMouse", true);
-            InventoryScreen.extractEntityInInventoryFollowsMouse(ui.g, x, y, x + w, y + h, Math.max(5, Math.round(scale / 2)), 0.0625f, follow ? ui.mx : cx, follow ? ui.my : cy, p);
+            io.muzy.sbc.mc.Compat.entity(ui.g, x, y, x + w, y + h, Math.max(5, Math.round(scale / 2)), 0.0625f, follow ? ui.mx : cx, follow ? ui.my : cy, p);
         } catch (Throwable t) {
             broken = true;
             SbcMod.LOG.warn("Could not draw a wardrobe player", t);
@@ -484,7 +483,7 @@ public final class CustomWardrobe {
     // --- the screens ---
 
     // grid instead of the chest. chest stays open and gets read a few times a sec
-    private static final class WardrobeScreen extends Screen {
+    private static final class WardrobeScreen extends io.muzy.sbc.mc.DrawScreen {
         private final Ui ui = new Ui();
         ChestMenu menu;
         private long keyAt, readAt;
@@ -502,13 +501,13 @@ public final class CustomWardrobe {
         }
 
         @Override
-        public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
-            super.extractBackground(g, mouseX, mouseY, a);
+        protected void drawBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+            super.drawBackground(g, mouseX, mouseY, a);
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
-            super.extractRenderState(g, mouseX, mouseY, a);
+        protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+            super.draw(g, mouseX, mouseY, a);
             long now = System.currentTimeMillis();
             if (now - readAt > 150) {
                 readAt = now;

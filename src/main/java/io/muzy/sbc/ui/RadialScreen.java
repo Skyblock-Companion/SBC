@@ -5,6 +5,7 @@ package io.muzy.sbc.ui;
 import com.mojang.blaze3d.platform.InputConstants;
 //?}
 import io.muzy.sbc.core.GameState;
+import io.muzy.sbc.mc.DrawScreen;
 import io.muzy.sbc.ui.theme.Modern;
 import io.muzy.sbc.ui.theme.Theme;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -27,7 +28,7 @@ import java.util.List;
 // any hypixel menu as a wheel. real entries on a ring, hovered one named in the middle, click = the exact
 // click on that slot
 // the chest stays open underneath
-public final class RadialScreen extends Screen {
+public final class RadialScreen extends DrawScreen {
     private static final int TILE = 28;
 
     private final Ui ui = new Ui();
@@ -50,7 +51,7 @@ public final class RadialScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void drawBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
     }
 
     // nothing, or the glass hypixel fills menus with
@@ -91,7 +92,7 @@ public final class RadialScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         ui.begin(g, mouseX, mouseY);
         ui.rect(0, 0, width, height, 0xAA060810);
         List<Spot> spots = spots();

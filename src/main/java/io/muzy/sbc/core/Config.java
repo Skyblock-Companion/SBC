@@ -264,7 +264,12 @@ public final class Config {
         }
         // fastest mixed the playstyles room to room, normal is the default now. only for who still had the old one
         if (I.configVersion < 13 && "fastest".equals(I.routeSet)) I.routeSet = "normal";
-        I.configVersion = 13;
+        // both Heart of the Forest whispers got their own place on the scoreboard, under the powders
+        if (I.configVersion < 14 && !I.boardEntries.isEmpty() && !I.boardEntries.contains("WHISPERS")) {
+            int powder = I.boardEntries.indexOf("POWDER");
+            I.boardEntries.add(powder < 0 ? I.boardEntries.size() : powder + 1, "WHISPERS");
+        }
+        I.configVersion = 14;
     }
 
     // /sbc reset: every feature + hud switch back on, options kept

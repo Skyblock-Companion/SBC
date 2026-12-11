@@ -103,7 +103,7 @@ public enum OreBlock {
 
     private static boolean gemstone(BlockState s, DyeColor color) {
         Block b = s.getBlock();
-        return b instanceof StainedGlassBlock g && g.getColor() == color || b instanceof StainedGlassPaneBlock p && p.getColor() == color;
+        return (b instanceof StainedGlassBlock || b instanceof StainedGlassPaneBlock) && io.muzy.sbc.mc.Compat.glassColor(b) == color;
     }
 
     // a gemstones ore type is just its own name

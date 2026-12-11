@@ -275,7 +275,7 @@ public final class ChatExtras {
     static String promptIn(Component message) {
         String text = message.getString();
         if (PHRASES.stream().noneMatch(text::contains)) return null;
-        return message.<String>visit((style, part) -> {
+        return io.muzy.sbc.mc.Compat.<String>visit(message, (style, part) -> {
             String t = GameState.strip(part).replaceAll("\\s+", " ").trim();
             if (PHRASES_PLAIN.contains(t) && style.getClickEvent() instanceof ClickEvent.RunCommand(String command) && (command.startsWith("/chatprompt") || command.startsWith("/selectnpcoption"))) return Optional.of(command);
             return Optional.empty();

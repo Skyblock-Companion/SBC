@@ -90,8 +90,21 @@ public class UIAdapter<R extends ParentUIComponent> implements GuiEventListener,
         return this.height;
     }
 
+    // 26.4 hands only the graphics, the mouse and the frame's tick are on them
+    //? if >=26.4 {
+    /*@Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        draw(graphics, graphics.mouseX(), graphics.mouseY(), graphics.partialTicks());
+    }
+    *///?} else {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        draw(graphics, mouseX, mouseY, a);
+    }
+    //?}
+
+    // the whole ui at this mouse, which a screen can move (the companion's canvas)
+    public void draw(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         var ui = graphics instanceof UIGraphics already ? already : UIGraphics.of(graphics);
         this.frame(ui, mouseX, mouseY, a, GameLink.frameDelta(), GameLink.windowWidth(), GameLink.windowHeight());
     }
@@ -114,7 +127,11 @@ public class UIAdapter<R extends ParentUIComponent> implements GuiEventListener,
         var ui = graphics instanceof UIGraphics already ? already : UIGraphics.of(graphics);
 
         this.rootComponent.drawTooltip(ui, mouseX, mouseY, partialTicks, GameLink.frameDelta());
+        //? if >=26.4 {
+        /*ui.extractDeferredElements();
+        *///?} else {
         ui.extractDeferredElements(mouseX, mouseY, partialTicks);
+        //?}
     }
 
     @Override
@@ -161,7 +178,11 @@ public class UIAdapter<R extends ParentUIComponent> implements GuiEventListener,
     }
 
     @Override
+    //? if >=26.4 {
+    /*public NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger) {
+    *///?} else {
     public NarrationPriority narrationPriority() {
+    //?}
         return NarrationPriority.NONE;
     }
 

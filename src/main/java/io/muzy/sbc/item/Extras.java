@@ -146,7 +146,7 @@ public final class Extras {
         boolean armor = io.muzy.sbc.item.market.Market.b("tip_breakdown", "tip_breakdown.armor", true) && ARMOR_SETS.matcher(title).matches();
         boolean equipment = io.muzy.sbc.item.market.Market.b("tip_breakdown", "tip_breakdown.equipment", true) && EQUIPMENT_SETS.matcher(title).matches();
         if (!armor && !equipment) return;
-        var slot = acc.sbc$hovered();
+        var slot = io.muzy.sbc.mc.Compat.hovered(acc);
         if (slot == null || slot.getItem() != st || slot.index < 36 || slot.index > 44) return;
         int column = slot.index - 36;
         valueOptions();

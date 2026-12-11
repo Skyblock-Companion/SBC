@@ -17,13 +17,11 @@ import io.muzy.sbc.garden.milestones.GardenCropMilestoneDisplay;
 import io.muzy.sbc.garden.milestones.GardenCropSpeed;
 import io.muzy.sbc.garden.milestones.GardenMilestones;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.commands.SharedSuggestionProvider;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
@@ -95,7 +93,7 @@ public final class CropCommands {
     private static LiteralArgumentBuilder<FabricClientCommandSource> calc(LiteralArgumentBuilder<FabricClientCommandSource> word, boolean time) {
         String name = time ? "calccroptime" : "calccrop";
         return word.executes(c -> usage(name + " <crop> [from tier] [to tier]  §7for example §e/sbc " + name + " wheat 20 30")).then(argument("crop", StringArgumentType.string())
-                .suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(CropType.values()).map(t -> t.simpleName), b))
+                .suggests((c, b) -> io.muzy.sbc.mc.Compat.suggest(Arrays.stream(CropType.values()).map(t -> t.simpleName).toList(), b))
                 .executes(c -> say(StringArgumentType.getString(c, "crop"), null, null, time))
                 .then(argument("current", IntegerArgumentType.integer(0))
                         .executes(c -> say(StringArgumentType.getString(c, "crop"), IntegerArgumentType.getInteger(c, "current"), null, time))

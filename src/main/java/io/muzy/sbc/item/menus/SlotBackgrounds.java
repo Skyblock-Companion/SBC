@@ -24,10 +24,12 @@ public final class SlotBackgrounds {
     private static final Pattern MEDAL = Pattern.compile("You placed in the (?<bracket>DIAMOND|PLATINUM|GOLD|SILVER|BRONZE) bracket!");
     // columns of the round shapes rows
     private static final int[] ROUND = {5, 3, 2, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 2, 3, 5};
-    private static final Map<ItemStack, Integer> MEDALS = new WeakHashMap<>(), ATTRIBUTES = new WeakHashMap<>();
+    private static final Map<ItemStack, Integer> MEDALS = new WeakHashMap<>(), ATTRIBUTES = new WeakHashMap<>(), MAXED = new WeakHashMap<>();
+    // the gold of a maxed skill on the profile page: its gold, and the light gold edge along its top and bottom
+    private static final int MAXED_GOLD = 0xFFC14D, MAXED_EDGE = 0xFFD27A;
     private static long clearedAt;
     // settings kept at hand bc this runs for every slot every frame
-    private static Option rarityOn, medalsOn, attributesOn, opacity, style, legacyColors;
+    private static Option rarityOn, medalsOn, attributesOn, maxedOn, opacity, style, legacyColors;
 
     private SlotBackgrounds() {}
 
@@ -65,6 +67,23 @@ public final class SlotBackgrounds {
         });
     }
 
+    // a collection in Hypixel's Collections menus is maxed when it has no "Progress to" line left. a locked one has
+    // no "View all your ... Collection" line, so it never counts
+    static boolean maxedCollection(List<String> lore) {
+        StringBuilder all = new StringBuilder();
+        for (String l : lore) {
+            String s = io.muzy.sbc.core.GameState.strip(l).trim();
+            if (s.startsWith("Progress to ")) return false;
+            all.append(s).append(' ');
+        }
+        // a long name pushes "Collection" onto the next line: "View all your Mangrove Log" / "Collection progress..."
+        return all.toString().matches("(?s).*View all your .+? Collection progress.*");
+    }
+
+    private static boolean maxed(ItemStack st) {
+        return MAXED.computeIfAbsent(st, s -> maxedCollection(io.muzy.sbc.track.Watcher.lore(s)) ? 1 : 0) == 1;
+    }
+
     private static boolean legacyAttributes(ItemStack st) {
         return ATTRIBUTES.computeIfAbsent(st, s -> {
             var data = s.get(DataComponents.CUSTOM_DATA);
@@ -92,6 +111,7 @@ public final class SlotBackgrounds {
         if (now - clearedAt > 300_000) { // skyblocker clears these every 5 min
             MEDALS.clear();
             ATTRIBUTES.clear();
+            MAXED.clear();
             clearedAt = now;
         }
         if (rarity != 0 && rarityOn.bool()) fill(g, x, y, alpha(rarity));
@@ -100,6 +120,13 @@ public final class SlotBackgrounds {
             if (medal != 0) fill(g, x, y, alpha(medal));
         }
         if (attributesOn.bool() && legacyAttributes(st)) fill(g, x, y, 0xFFFF0000);
+        if (maxedOn.bool() && maxed(st)) {
+            fill(g, x, y, alpha(MAXED_GOLD));
+            if (style == null || !style.choice().equals("Round")) {
+                g.fill(x, y, x + 16, y + 1, 0xA6000000 | MAXED_EDGE);
+                g.fill(x, y + 15, x + 16, y + 16, 0x80000000 | MAXED_EDGE);
+            }
+        }
     }
 
     // called from Menus. the settings live on the feature that already draws the rarity glow
@@ -110,6 +137,7 @@ public final class SlotBackgrounds {
                 .option(legacyColors = Option.bool("slotinfo.legacy_colors", "Classic rarity colours", "", false))
                 .option(medalsOn = Option.bool("slotinfo.jacob_medals", "Jacob's contest medals", "The colour of the medal behind a contest in Your Contests.", true))
                 .option(attributesOn = Option.bool("slotinfo.legacy_attributes", "Items with old attributes", "Red behind an item that still has attributes.", true))
+                .option(maxedOn = Option.bool("slotinfo.maxed_collections", "Maxed collections", "Gold behind a maxed collection in Hypixel's Collections menus.", true))
                 .option(opacity = Option.number("slotinfo.opacity", "Opacity", "", 0.28, 0.05, 1.0, 0.05))
                 .option(style = Option.choice("slotinfo.style", "Shape", "", "Square", "Square", "Round"))
                 .option(Option.bool("slotinfo.max_pet_level", "Level of maxed pets", "Off: a pet at its top level shows no number.", false));

@@ -97,7 +97,7 @@ public final class EquipmentSlots {
         if (!(s instanceof InventoryScreen inv) || !on()) return;
         ContainerAccess a = (ContainerAccess) s;
         ui.begin(g, mx, my);
-        paint(ui, g, a.sbc$left(), a.sbc$top(), EquipmentCache.current(), inv.getMenu().getCarried().isEmpty() && a.sbc$hovered() == null);
+        paint(ui, g, a.sbc$left(), a.sbc$top(), EquipmentCache.current(), inv.getMenu().getCarried().isEmpty() && io.muzy.sbc.mc.Compat.hovered(a) == null);
         if (customize()) paintCustomize(ui, a.sbc$left(), a.sbc$top());
         placed = true;
         ui.flushTooltip();

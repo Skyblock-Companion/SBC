@@ -127,7 +127,7 @@ public final class Dojo {
         for (var e : ZOMBIES.entrySet()) {
             float seconds = Math.max((e.getValue() - now) / 1000f, 0);
             String code = seconds > 1 ? "§a" : seconds > 0 ? "§e" : "§c";
-            w.dynamicText(e.getKey().getEyePosition(partial), code + String.format(Locale.ROOT, "%.1f", seconds), 1.5, 0);
+            if (w.seen(e.getKey().getEyePosition(partial))) w.dynamicText(e.getKey().getEyePosition(partial), code + String.format(Locale.ROOT, "%.1f", seconds), 1.5, 0);
         }
     }
 
@@ -177,7 +177,7 @@ public final class Dojo {
         AABB box = new AABB(aim.add(-0.5, -0.5, -0.5), aim.add(0.5, 0.5, 0.5));
         Vec3 eye = w.mc.player.getEyePosition(partial);
         boolean looking = box.clip(eye, eye.add(w.mc.player.getViewVector(partial).scale(30))).isPresent();
-        w.box(box, looking ? 0xFF00FF00 : 0xFFC0C0C0, false, true);
+        w.box(box, looking ? 0xFF00FF00 : 0xFFC0C0C0, false, false);
     }
 
     // --- mastery ---

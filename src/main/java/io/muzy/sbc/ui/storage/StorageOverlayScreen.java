@@ -271,12 +271,20 @@ public class StorageOverlayScreen extends AbstractContainerScreen<StorageOverlay
         }
     }
 
+    //? if >=26.4 {
+    /*@Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        ui.begin(graphics, graphics.mouseX(), graphics.mouseY());
+        super.extractRenderState(graphics);
+    }
+    *///?} else {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         ui.begin(graphics, mouseX, mouseY);
         super.extractRenderState(graphics, mouseX, mouseY, a);
         this.extractTooltip(graphics, mouseX, mouseY);
     }
+    //?}
 
     @Override
     public void onClose() {
@@ -290,36 +298,108 @@ public class StorageOverlayScreen extends AbstractContainerScreen<StorageOverlay
         super.onClose();
     }
 
+    // a page slot stays inside the grid (true: pageSlotEnd after it is drawn). ox, oy: where the drawing's 0,0 is on
+    // the screen, the menu's corner before 26.4 and the screen's own in 26.4
+    private boolean pageSlotBegin(GuiGraphicsExtractor graphics, Slot slot, int ox, int oy) {
+        if (slot.container instanceof Inventory || grid == null) return false;
+        ScreenRectangle rectangle = grid.getGridRectangle();
+        graphics.enableScissor(rectangle.left() - ox, rectangle.top() - oy, rectangle.right() - ox, rectangle.bottom() - oy);
+        return true;
+    }
+
+    // dimmed or marked by the search, then the grid's edge goes
+    private void pageSlotEnd(GuiGraphicsExtractor graphics, Slot slot, int ox, int oy) {
+        if (grid.openBackpack != null) {
+            int x = leftPos + slot.x - ox, y = topPos + slot.y - oy;
+            if (!grid.openBackpack.matchedSlots.get(slot.getContainerSlot())) StorageLook.dim(ui, x, y);
+            else if (grid.searching && slot.hasItem()) StorageLook.found(ui, x, y);
+        }
+        graphics.disableScissor();
+    }
+
+    //? if >=26.4 {
+    /*// 26.4 draws each slot through a widget, so the page slots get one of ours
     @Override
-    protected void extractSlot(GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY) {
-        if (slot.container instanceof Inventory || grid == null) {
-            super.extractSlot(graphics, slot, mouseX, mouseY);
-        } else {
-            // keep the page slots inside the grid
-            ScreenRectangle rectangle = grid.getGridRectangle();
-            rectangle = new ScreenRectangle(rectangle.position().x() - leftPos, rectangle.position().y() - topPos, rectangle.width(), rectangle.height());
-            graphics.enableScissor(rectangle.left(), rectangle.top(), rectangle.right(), rectangle.bottom());
-            super.extractSlot(graphics, slot, mouseX, mouseY);
-            if (grid.openBackpack != null) {
-                if (!grid.openBackpack.matchedSlots.get(slot.getContainerSlot())) StorageLook.dim(ui, slot.x, slot.y);
-                else if (grid.searching && slot.hasItem()) StorageLook.found(ui, slot.x, slot.y);
-            }
-            graphics.disableScissor();
+    protected void updateSlotWidgets() {
+        List<net.minecraft.client.gui.components.inventory.SlotWidget> widgets = new ArrayList<>();
+        for (Slot slot : menu.slots) widgets.add(new PageSlotWidget(slot));
+        setSlotWidgets(widgets);
+    }
+
+    private final class PageSlotWidget extends net.minecraft.client.gui.components.inventory.SlotWidget {
+        PageSlotWidget(Slot slot) {
+            super(slot, Minecraft.getInstance(), imageWidth, leftPos, topPos, defaultTooltip(Minecraft.getInstance()));
+        }
+
+        @Override
+        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+            boolean page = pageSlotBegin(graphics, slot(), 0, 0);
+            super.extractWidgetRenderState(graphics);
+            if (page) pageSlotEnd(graphics, slot(), 0, 0);
+        }
+
+        // a page slot scrolled out of the grid isn't under the mouse (StorageOverlayHoverMixin before 26.4)
+        @Override
+        public boolean isMouseOver(double x, double y) {
+            return super.isMouseOver(x, y) && slotReachable(slot(), x, y);
+        }
+
+        @Override
+        public boolean isHovered() {
+            var mouse = Minecraft.getInstance().mouseHandler;
+            var window = Minecraft.getInstance().getWindow();
+            return super.isHovered() && slotReachable(slot(), mouse.getScaledXPos(window), mouse.getScaledYPos(window));
         }
     }
 
+    // the slot under the mouse
+    private Slot hovered() {
+        var w = getHoveredSlot();
+        return w == null ? null : w.slot();
+    }
+
+    // the open page's slots moved with the grid: their widgets go with them
+    private void slotsMoved() {
+        io.muzy.sbc.mc.Compat.placeSlots(this, leftPos, topPos);
+    }
+    *///?} else {
     @Override
+    protected void extractSlot(GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY) {
+        boolean page = pageSlotBegin(graphics, slot, leftPos, topPos);
+        super.extractSlot(graphics, slot, mouseX, mouseY);
+        if (page) pageSlotEnd(graphics, slot, leftPos, topPos);
+    }
+
+    private Slot hovered() {
+        return hoveredSlot;
+    }
+
+    private void slotsMoved() {
+    }
+    //?}
+
+    @Override
+    //? if >=26.4 {
+    /*protected boolean hasClickedOutside(double mouseX, double mouseY) {
+    *///?} else {
     protected boolean hasClickedOutside(double mouseX, double mouseY, int xo, int yo) {
+    //?}
         // a card isnt outside, clicking one must not drop the cursor item
         StorageLook.Layout look = layout();
         if (look.inFrame(mouseX, mouseY) || look.inSide(mouseX, mouseY)) return false;
-        return super.hasClickedOutside(mouseX, mouseY, xo, yo) && (mouseX < getLeftPos() || mouseX > getLeftPos() + width || mouseY < this.topPos || mouseY > this.topPos + getHeight());
+        //? if >=26.4 {
+        /*boolean outside = super.hasClickedOutside(mouseX, mouseY);
+        *///?} else {
+        boolean outside = super.hasClickedOutside(mouseX, mouseY, xo, yo);
+        //?}
+        return outside && (mouseX < getLeftPos() || mouseX > getLeftPos() + width || mouseY < this.topPos || mouseY > this.topPos + getHeight());
     }
 
     @Override
     public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
         // scroll works everywhere except over an item
-        if (this.hoveredSlot != null && this.hoveredSlot.hasItem()) return super.mouseScrolled(x, y, scrollX, scrollY);
+        Slot hovered = hovered();
+        if (hovered != null && hovered.hasItem()) return super.mouseScrolled(x, y, scrollX, scrollY);
         return this.getChildAt(x, y).filter(child -> child.mouseScrolled(x, y, scrollX, scrollY)).isPresent();
     }
 
@@ -338,16 +418,26 @@ public class StorageOverlayScreen extends AbstractContainerScreen<StorageOverlay
     @Override
     public void removed() {
         super.removed();
-        if (saveMousePosition) previousMousePosition = new Vector2d(minecraft.mouseHandler.xpos(), minecraft.mouseHandler.ypos());
+        if (saveMousePosition) {
+            var mouse = (io.muzy.sbc.mc.mixin.MouseHandlerAccessor) minecraft.mouseHandler;
+            previousMousePosition = new Vector2d(mouse.sbc$xpos(), mouse.sbc$ypos());
+        }
     }
 
     private void slotBox(int itemX, int itemY) {
         StorageLook.slot(ui, itemX, itemY);
     }
 
+    //? if >=26.4 {
+    /*@Override
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+    *///?} else {
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         super.extractBackground(graphics, mouseX, mouseY, a);
+    //?}
         ui.begin(graphics, mouseX, mouseY);
         StorageLook.Layout look = layout();
         boolean open = grid != null && grid.openBackpack != null;
@@ -370,7 +460,11 @@ public class StorageOverlayScreen extends AbstractContainerScreen<StorageOverlay
     }
 
     @Override
+    //? if >=26.4 {
+    /*protected void extractLabels(GuiGraphicsExtractor graphics) {
+    *///?} else {
     protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    //?}
         // classic says it on the inventory card band
     }
 
@@ -402,7 +496,11 @@ public class StorageOverlayScreen extends AbstractContainerScreen<StorageOverlay
         }
 
         @Override
+        //? if >=26.4 {
+        /*protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        *///?} else {
         protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        //?}
             if (alone) StorageLook.loneButton(ui, getX(), getY(), getWidth(), getHeight(), label, accent, isHovered());
             else StorageLook.button(ui, getX(), getY(), getWidth(), getHeight(), label, hint, icon, accent, isHovered());
             return;
@@ -489,7 +587,7 @@ public class StorageOverlayScreen extends AbstractContainerScreen<StorageOverlay
         @Override
         public boolean isMouseOver(double mouseX, double mouseY) {
             // mouse belongs to the open pages slots while its over one
-            if (hoveredSlot != null && getGridRectangle().containsPoint((int) mouseX, (int) mouseY)) return false;
+            if (hovered() != null && getGridRectangle().containsPoint((int) mouseX, (int) mouseY)) return false;
             return super.isMouseOver(mouseX, mouseY);
         }
 
@@ -499,11 +597,17 @@ public class StorageOverlayScreen extends AbstractContainerScreen<StorageOverlay
         }
 
         @Override
+        //? if >=26.4 {
+        /*protected void extractWidgetRenderState(GuiGraphicsExtractor context) {
+            super.extractWidgetRenderState(context);
+        *///?} else {
         protected void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
             super.extractWidgetRenderState(context, mouseX, mouseY, deltaTicks);
+        //?}
             // open page scrolled away = its slots go with it
             if (openBackpack != null && (openBackpack.getBottom() < getY() + HEADER_H || openBackpack.getY() >= getBottom())) {
                 handler.moveBackpackSlots(0, -1000, 9);
+                slotsMoved();
             }
             if (searching && nothingShown) {
                 ScreenRectangle rectangle = getGridRectangle();
@@ -582,7 +686,12 @@ public class StorageOverlayScreen extends AbstractContainerScreen<StorageOverlay
         }
 
         @Override
+        //? if >=26.4 {
+        /*public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+            int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        *///?} else {
         public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        //?}
             int x = getX(), y = getY();
             Theme theme = Theme.current();
             StorageLook.Page look = look();
@@ -600,7 +709,7 @@ public class StorageOverlayScreen extends AbstractContainerScreen<StorageOverlay
                     int itemX = x + (i - 9) % columns * SLOT_SIZE + 8, itemY = y + (i - 9) / columns * SLOT_SIZE + SLOT_SIZE;
                     if (!currentStack.isEmpty()) {
                         one.setItem(0, currentStack);
-                        Slot slot = new Slot(one, 0, itemX, itemY);
+                        Slot slot = io.muzy.sbc.mc.Compat.slot(one, 0, itemX, itemY);
                         SlotInfo.back(graphics, slot);
                         graphics.item(currentStack, itemX, itemY);
                         graphics.itemDecorations(font, currentStack, itemX, itemY);
@@ -617,6 +726,7 @@ public class StorageOverlayScreen extends AbstractContainerScreen<StorageOverlay
             } else {
                 // the real slots of the open page move here
                 handler.moveBackpackSlots(getX() - leftPos + 8, getY() - topPos + SLOT_SIZE, columns);
+                slotsMoved();
             }
             if (!look.seen()) StorageLook.pageHint(ui, x, y, getWidth(), getHeight());
             if (isHovered() && !open) StorageLook.pageHover(ui, x, y, getWidth(), getHeight(), look.accent());

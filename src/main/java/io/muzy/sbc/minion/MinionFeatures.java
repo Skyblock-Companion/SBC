@@ -144,6 +144,12 @@ public final class MinionFeatures {
 
     // --- what the player does ---
 
+    // where the minion whose menu is open stands: the one you clicked. null when the menu came some other way
+    public static Vec3 openedAt() {
+        if (lastClickedEntity != null) return lastClickedEntity;
+        return minionOpen ? lastMinion : null;
+    }
+
     private static InteractionResult useEntity(Entity entity) {
         if (ours()) lastClickedEntity = entity.position();
         return InteractionResult.PASS;

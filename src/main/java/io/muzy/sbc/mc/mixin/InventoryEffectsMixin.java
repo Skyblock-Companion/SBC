@@ -16,17 +16,29 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 // from skyblocker InventoryScreenMixin: hides the potion effect list next to the inventory in skyblock
 @Mixin(InventoryScreen.class)
 public abstract class InventoryEffectsMixin {
+    //? if >=26.4 {
+    /*@Redirect(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/EffectsInInventory;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"),
+            require = 0)
+    private void sbc$hideEffects(EffectsInInventory effects, GuiGraphicsExtractor g) {
+        if (!sbc$effectsHidden()) effects.extractRenderState(g);
+    }
+    *///?} else {
     @Redirect(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/EffectsInInventory;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V"),
             require = 0)
     private void sbc$hideEffects(EffectsInInventory effects, GuiGraphicsExtractor g, int mouseX, int mouseY) {
-        boolean hide = false;
+        if (!sbc$effectsHidden()) effects.extractRenderState(g, mouseX, mouseY);
+    }
+    //?}
+
+    private static boolean sbc$effectsHidden() {
         try {
-            hide = UiFeatures.hidePotionEffects();
+            return UiFeatures.hidePotionEffects();
         } catch (Throwable t) {
             Safe.caught("InventoryEffectsMixin.hideEffects", t);
+            return false;
         }
-        if (!hide) effects.extractRenderState(g, mouseX, mouseY);
     }
 
     // from skyblocker InventoryScreenMixin: with equipment next to the player the offhand slot moves right,
@@ -43,7 +55,11 @@ public abstract class InventoryEffectsMixin {
     }
 
     @Inject(method = "extractBackground", at = @At("TAIL"), require = 0)
+    //? if >=26.4 {
+    /*private void sbc$equipmentBack(GuiGraphicsExtractor g, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+    *///?} else {
     private void sbc$equipmentBack(GuiGraphicsExtractor g, int mouseX, int mouseY, float a, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+    //?}
         if (Safe.resting("InventoryEffectsMixin.equipmentBack")) return;
         try {
             io.muzy.sbc.ui.panels.EquipmentSlots.background(g, (ContainerAccess) (Object) this);

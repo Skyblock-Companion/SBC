@@ -291,7 +291,7 @@ public final class MenuMarks {
     public static int hoveredSlot() {
         Minecraft mc = Minecraft.getInstance();
         if (mc == null || mc.gui == null || !(mc.gui.screen() instanceof AbstractContainerScreen<?> s)) return -1;
-        Slot hovered = ((ContainerAccess) s).sbc$hovered();
+        Slot hovered = io.muzy.sbc.mc.Compat.hovered((ContainerAccess) s);
         return hovered == null ? -1 : hovered.index;
     }
 }

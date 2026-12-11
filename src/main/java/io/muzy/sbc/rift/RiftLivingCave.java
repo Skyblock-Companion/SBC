@@ -145,7 +145,7 @@ public final class RiftLivingCave {
             w.dynamicText(b.location, "§bBreak!", 1.5, 0);
             w.waypointBox(b.location, color, false, false, 0);
             w.box(b.entity.getBoundingBox(), (color & 0xFFFFFF) | 0x32000000, true, false);
-            w.line(b.entity.position().add(0, 0.5, 0), b.location.add(0.5, 0.5, 0.5), color, 3f, true);
+            w.line(b.entity.position().add(0, 0.5, 0), b.location.add(0.5, 0.5, 0.5), color, 3f, false);
         }
     }
 

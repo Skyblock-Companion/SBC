@@ -4,8 +4,7 @@ package io.muzy.sbc.ui.screens;
 import com.mojang.blaze3d.platform.NativeImage;
 import io.muzy.sbc.SbcMod;
 import io.muzy.sbc.core.data.DataImages;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import io.muzy.sbc.mc.ImageTexture;
 import net.minecraft.resources.Identifier;
 
 import java.io.InputStream;
@@ -18,6 +17,10 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class WarpImages {
     private static final String TEXTURE_FOLDER = "textures/gui/warp/islands/";
     private static final Set<String> uploaded = ConcurrentHashMap.newKeySet(), loading = ConcurrentHashMap.newKeySet();
+    // read off the game thread, waiting for the graphics card: Warmup's tick uploads one a tick, never all in one frame
+    private record Read(Identifier id, String name, NativeImage image) {}
+
+    private static final java.util.Queue<Read> READ = new java.util.concurrent.ConcurrentLinkedQueue<>();
 
     private WarpImages() {}
 
@@ -38,7 +41,7 @@ public final class WarpImages {
             }
             try (InputStream in = Files.newInputStream(file)) {
                 NativeImage image = NativeImage.read(in);
-                Minecraft.getInstance().execute(() -> upload(id, name, image));
+                READ.add(new Read(id, name, image));
             } catch (Exception e) {
                 SbcMod.LOG.info("Could not read the island picture {}: {}", name, e.toString());
             }
@@ -46,11 +49,29 @@ public final class WarpImages {
         return false;
     }
 
+    // game thread, every tick: the next picture that is read goes up
+    public static void uploadOne() {
+        Read r = READ.poll();
+        if (r != null) upload(r.id(), r.name(), r.image());
+    }
+
+    // game thread: starts fetching and reading every island picture of both warp menus, before anyone opens one
+    public static void preload() {
+        for (boolean rift : new boolean[] {false, true}) {
+            WarpLayout layout = WarpLayout.get(rift);
+            if (layout == null) continue;
+            for (WarpLayout.Island island : layout.islands) {
+                if (island.texture() != null) ready(island.texture().id());
+                if (island.hover() != null) ready(island.hover().id());
+            }
+        }
+    }
+
     private static void upload(Identifier id, String name, NativeImage image) {
-        DynamicTexture texture = new DynamicTexture(() -> "sbcompanion warp " + name, image);
+        ImageTexture texture = ImageTexture.of("sbcompanion warp " + name, image);
         // picture is on the gpu now, theyre big so drop the copy in memory
-        texture.setPixels(new NativeImage(1, 1, false));
-        Minecraft.getInstance().getTextureManager().register(id, texture);
+        texture.dropPixels();
+        texture.register(id);
         uploaded.add(name);
     }
 }

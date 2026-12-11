@@ -36,7 +36,7 @@ public final class BuyKey {
         if (key == null || !key.matches(event)) return true;
         String id = ItemList.hoveredId();
         if (id == null && s instanceof ContainerAccess a) {
-            var slot = a.sbc$hovered();
+            var slot = io.muzy.sbc.mc.Compat.hovered(a);
             if (slot != null && !slot.getItem().isEmpty()) id = Gain.sbId(slot.getItem());
         }
         if (id == null || id.isEmpty()) return true;

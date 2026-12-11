@@ -445,7 +445,7 @@ public final class Vitals {
 
     private static int nameColor(net.minecraft.network.chat.Component line, String name) {
         int[] color = {0};
-        line.visit((style, text) -> {
+        io.muzy.sbc.mc.Compat.visit(line, (style, text) -> {
             if (color[0] == 0 && style.getColor() != null && !text.isBlank() && name.contains(text.replace("✦", "").trim())) color[0] = style.getColor().getValue();
             return java.util.Optional.empty();
         }, net.minecraft.network.chat.Style.EMPTY);
@@ -463,7 +463,7 @@ public final class Vitals {
     // pet tab line with colors, name color = rarity
     public static void readPetStyle(net.minecraft.network.chat.Component line) {
         int[] color = {0};
-        line.visit((style, text) -> {
+        io.muzy.sbc.mc.Compat.visit(line, (style, text) -> {
             if (style.getColor() != null && !text.contains("Lvl") && text.chars().anyMatch(Character::isLetter)) color[0] = style.getColor().getValue();
             return java.util.Optional.empty();
         }, net.minecraft.network.chat.Style.EMPTY);

@@ -16,7 +16,7 @@ public final class Minions {
 
     public static final List<String> FUELS = List.of("Hyper Catalyst", "Catalyst", "Tasty Cheese", "Foul Flesh", "Hamster Wheel",
             "Plasma Bucket", "Magma Bucket", "Enchanted Lava Bucket", "Everburning Flame", "Inferno Minion Fuel", "Solar Panel",
-            "Enchanted Charcoal", "Enchanted Coal", "Block of Coal", "Enchanted Bread", "Coal");
+            "Enchanted Charcoal", "Enchanted Coal", "Block of Coal", "Enchanted Bread", "Coal", "Lava Bucket");
     public static final List<String> UPGRADES = List.of("Super Compactor 3000", "Compactor", "Diamond Spreading", "Minion Expander",
             "Flycatcher", "Auto Smelter", "Budget Hopper", "Enchanted Hopper", "Corrupt Soil", "Sleepy Hollow", "Lesser Soulflow Engine",
             "Soulflow Engine", "Krampus Helmet", "Enchanted Egg", "Potato Spreading", "Berberis Fuel Injector", "Mithril Infusion");
@@ -74,6 +74,11 @@ public final class Minions {
         for (var e : all.entrySet()) {
             Store.MinionRecord r = e.getValue();
             r.storage.keySet().removeIf(n -> n.contains("Required Items") || n.contains("Collect") || n.contains("Pickup"));
+            // a menu read away from your island (an old version did) is no minion of yours
+            if (!hasCoords(e.getKey()) && !"PRIVATE_ISLAND".equals(r.island)) {
+                drop.add(e.getKey());
+                continue;
+            }
             if (hasCoords(e.getKey())) continue;
             for (var o : all.entrySet())
                 if (o.getValue() != r && hasCoords(o.getKey()) && o.getValue().tier == r.tier && sameType(o.getValue(), r.type)) {
@@ -113,7 +118,7 @@ public final class Minions {
     }
 
     // key of the block a minion stands on, like the head scan makes it
-    static String keyAt(String island, double x, double y, double z) {
+    public static String keyAt(String island, double x, double y, double z) {
         return island + "@" + (int) Math.floor(x) + ", " + (int) Math.floor(y) + ", " + (int) Math.floor(z);
     }
 

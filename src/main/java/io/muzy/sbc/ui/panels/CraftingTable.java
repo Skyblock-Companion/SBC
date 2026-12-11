@@ -77,7 +77,7 @@ public final class CraftingTable {
                 Slot slot;
                 if (Arrays.binarySearch(active, i) >= 0) {
                     int[] at = coords(i, mirrorverse);
-                    slot = new Slot(original.container, original.getContainerSlot(), at[0], at[1]);
+                    slot = io.muzy.sbc.mc.Compat.slot(original.container, original.getContainerSlot(), at[0], at[1], original);
                 } else {
                     slot = new Disabled(original.container, original.getContainerSlot());
                 }
@@ -87,7 +87,7 @@ public final class CraftingTable {
             int yOffset = (rows - 4) * 18 + 19;
             for (int i = rows * 9; i < slots.size(); i++) {
                 Slot original = slots.get(i);
-                Slot slot = new Slot(original.container, original.getContainerSlot(), original.x, original.y - yOffset);
+                Slot slot = io.muzy.sbc.mc.Compat.slot(original.container, original.getContainerSlot(), original.x, original.y - yOffset, original);
                 slot.index = i;
                 slots.set(i, slot);
             }
@@ -101,7 +101,11 @@ public final class CraftingTable {
 
     private static final class Disabled extends Slot {
         Disabled(Container container, int index) {
+            //? if >=26.4 {
+            /*super(container, index, -20, -20, Slot.Section.CONTAINER);
+            *///?} else {
             super(container, index, -20, -20);
+            //?}
         }
 
         @Override
@@ -125,7 +129,14 @@ public final class CraftingTable {
         protected void init() {
             super.init();
             if (!menu.mirrorverse) {
+                //? if >=26.4 {
+                /*moreCrafts = new ImageButton(leftPos + 152, topPos + 63, 16, 16, MORE_CRAFTS, b -> {
+                    var w = io.muzy.sbc.mc.Compat.slotWidget(this, menu.slots.get(26));
+                    if (w != null) slotClicked(w, menu.slots.get(26).index, 0, ContainerInput.PICKUP);
+                });
+                *///?} else {
                 moreCrafts = new ImageButton(leftPos + 152, topPos + 63, 16, 16, MORE_CRAFTS, b -> slotClicked(menu.slots.get(26), menu.slots.get(26).index, 0, ContainerInput.PICKUP));
+                //?}
                 moreCrafts.setTooltip(Tooltip.create(Component.literal("More Crafts")));
                 addRenderableWidget(moreCrafts);
             }
@@ -135,22 +146,38 @@ public final class CraftingTable {
         @Override
         public void containerTick() {
             super.containerTick();
+            //? if >=26.4 {
+            /*// 26.4 draws each slot as a widget: a hidden one draws as empty
+            for (var w : io.muzy.sbc.mc.Compat.slotWidgets(this)) w.overrideItemToRender(hidden(w.slot()) ? ItemStack.EMPTY : null, null);
+            *///?}
             if (moreCrafts == null) return;
             ItemStack stack = menu.slots.get(26).getItem();
             moreCrafts.active = stack.isEmpty() || path(stack).equals("player_head");
         }
 
-        @Override
-        protected void extractSlot(GuiGraphicsExtractor g, Slot slot, int mouseX, int mouseY) {
+        // the barrier in the result slot and the plain glass around the grid are not drawn
+        private static boolean hidden(Slot slot) {
             ItemStack stack = slot.getItem();
-            if (slot.index == 23 && path(stack).equals("barrier")) return;
-            if (path(stack).equals("gray_stained_glass_pane") && Gain.sbId(stack).isEmpty()) return;
-            super.extractSlot(g, slot, mouseX, mouseY);
+            if (slot.index == 23 && path(stack).equals("barrier")) return true;
+            return path(stack).equals("gray_stained_glass_pane") && Gain.sbId(stack).isEmpty();
         }
 
+        //? if <26.4 {
+        @Override
+        protected void extractSlot(GuiGraphicsExtractor g, Slot slot, int mouseX, int mouseY) {
+            if (!hidden(slot)) super.extractSlot(g, slot, mouseX, mouseY);
+        }
+        //?}
+
+        //? if >=26.4 {
+        /*@Override
+        public void extractBackground(GuiGraphicsExtractor g) {
+            super.extractBackground(g);
+        *///?} else {
         @Override
         public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
             super.extractBackground(g, mouseX, mouseY, a);
+        //?}
             int j = (height - imageHeight) / 2;
             g.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos, j, 0, 0, imageWidth, imageHeight, 256, 256);
             // their picture has 4px margin, for packs with other edges

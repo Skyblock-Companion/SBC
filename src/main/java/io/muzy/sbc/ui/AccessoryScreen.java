@@ -9,10 +9,9 @@ import io.muzy.sbc.core.ItemInfo;
 import io.muzy.sbc.core.ItemRepo;
 import io.muzy.sbc.core.Prices;
 import io.muzy.sbc.core.Profile;
-import io.muzy.sbc.ui.theme.Modern;
+import io.muzy.sbc.mc.DrawScreen;
 import io.muzy.sbc.core.GameState;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -24,14 +23,12 @@ import net.minecraft.network.chat.Component;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 // accessory bag helper on top of hypixels bag view: every family, what tier you have, top tier, cost and how
 // much MP it adds. sorted by value
-public final class AccessoryScreen extends Screen {
+public final class AccessoryScreen extends DrawScreen {
     private static final int[] MP = {3, 5, 8, 12, 16, 22, 3, 5};
     private static final int[] RCOL = {0xFFFFFFFF, 0xFF55FF55, 0xFF5555FF, 0xFFAA00AA, 0xFFFFAA00, 0xFFFF55FF, 0xFFFF5555, 0xFFFF5555};
 
@@ -106,11 +103,11 @@ public final class AccessoryScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void drawBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         if (chains == null || (chains.isEmpty() && !ItemRepo.accessories().isEmpty())) build();
         scale = Math.min(1.3f, Math.min(width / 900f, height / 480f));
         int W = Math.round(width / scale), H = Math.round(height / scale);

@@ -81,6 +81,12 @@ public final class GardenPlotInfo {
         return PLOT_MAP[index(z)][index(x)];
     }
 
+    // the cell of the 5x5 grid a position is in, row by row from the north-west like Configure Plots shows it. -1 outside
+    public static int cellAt(double x, double z) {
+        if (x < -240 || x > 240 || z < -240 || z > 240) return -1;
+        return index(z) * 5 + index(x);
+    }
+
     private static int index(double v) {
         return Math.max(0, Math.min(4, (int) Math.floor((v + 240) / 96)));
     }

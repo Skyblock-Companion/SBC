@@ -355,16 +355,16 @@ public final class ForageHelpers {
         int color = 0;
         String name = null;
         if (galatea && s.is(Blocks.FLOWERING_AZALEA) && opt(BLOCKS, "lushlilac")) {
-            color = DyeColor.MAGENTA.getTextColor();
+            color = 0xFFFF00FF; // DyeColor MAGENTA's text colour
             name = "Lushlilac";
         } else if (galatea && s.is(Blocks.SEA_PICKLE) && opt(BLOCKS, "sea_lumies") && s.getValue(SeaPickleBlock.PICKLES) >= Features.get(BLOCKS).option(BLOCKS + ".sea_lumies_min").number()) {
-            color = DyeColor.CYAN.getTextColor();
+            color = 0xFF00FFFF; // CYAN's
             name = "Sea Lumies";
         } else if (!galatea && s.is(Blocks.BEE_NEST) && opt(BLOCKS, "honeyhive") && s.getValue(BeehiveBlock.HONEY_LEVEL) == BeehiveBlock.MAX_HONEY_LEVELS && !mc.level.getBlockState(p.above()).is(Blocks.BIRCH_FENCE)) {
-            color = DyeColor.BLUE.getTextColor();
+            color = 0xFF0000FF; // BLUE's
             name = "Honeyhive";
         } else if (!galatea && s.is(Blocks.CRIMSON_FUNGUS) && opt(BLOCKS, "ruby_veilshroom")) {
-            color = DyeColor.PURPLE.getTextColor();
+            color = 0xFFA020F0; // PURPLE's
             name = "Ruby Veilshroom";
         }
         BlockPos key = p.immutable();
@@ -471,7 +471,7 @@ public final class ForageHelpers {
         queue.add(GLASS_FLOOR);
         while (!queue.isEmpty()) {
             BlockPos here = queue.poll();
-            if (mc.level.getBlockState(here).getBlock() instanceof StainedGlassBlock g) counts.merge(g.getColor(), 1, Integer::sum);
+            if (mc.level.getBlockState(here).getBlock() instanceof StainedGlassBlock g && io.muzy.sbc.mc.Compat.glassColor(g) != null) counts.merge(io.muzy.sbc.mc.Compat.glassColor(g), 1, Integer::sum);
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 BlockPos n = here.relative(d);
                 if (!visited.contains(n) && mc.level.getBlockState(n).getBlock() instanceof StainedGlassBlock) {
@@ -844,10 +844,15 @@ public final class ForageHelpers {
         boolean maxed = level >= max;
         int costAt = -1;
         for (int i = 0; i < tip.size(); i++) if (Patterns.get("SH.mining.hotm.perk.cost.new").matcher(GameState.strip(tip.get(i).getString()).trim()).matches()) costAt = i;
-        if (costAt >= 0 && !maxed && level > 0 && opt(HOTF, "current") && whispers >= 0) {
+        // a perk costs Forest or Desert Whispers, its cost line says which: what you have of that one
+        String kind = null;
+        for (int i = costAt + 1; costAt >= 0 && i < Math.min(tip.size(), costAt + 3) && kind == null; i++) kind = io.muzy.sbc.core.Whispers.kindIn(tip.get(i).getString());
+        long have = kind == null ? -1 : io.muzy.sbc.core.Whispers.of(kind);
+        if (have < 0 && io.muzy.sbc.core.Whispers.FOREST.equals(kind)) have = whispers;
+        if (costAt >= 0 && !maxed && level > 0 && opt(HOTF, "current") && have >= 0) {
             tip.add(costAt + 2, Component.literal(" "));
             tip.add(costAt + 3, Component.literal("§7You have"));
-            tip.add(costAt + 4, Component.literal("§3" + String.format(Locale.ROOT, "%,d", whispers) + " Forest Whispers"));
+            tip.add(costAt + 4, Component.literal((kind.equals(io.muzy.sbc.core.Whispers.DESERT) ? "§6" : "§3") + String.format(Locale.ROOT, "%,d", have) + " " + kind + " Whispers"));
         }
         if (costAt >= 0 && opt(HOTF, "ten") && mc.hasShiftDown()) {
             int to = Math.min(level + 10, max), levels = Math.min(max - level, 10);

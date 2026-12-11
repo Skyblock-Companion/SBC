@@ -2,6 +2,7 @@
 package io.muzy.sbc.ui;
 
 import io.muzy.sbc.core.GameState;
+import io.muzy.sbc.mc.DrawScreen;
 import io.muzy.sbc.nav.Navigator;
 import io.muzy.sbc.tasks.Mission;
 import io.muzy.sbc.web.WebPage;
@@ -16,7 +17,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 // the page of an npc, mob, place or warp from the Item List, like an items page: what and where it is, the
 // wikis first lines about it, and the way there
-public final class WorldScreen extends Screen {
+public final class WorldScreen extends DrawScreen {
     // wiki intros by name, asked once a game. null while asking, "" = the wiki has no page
     private static final Map<String, String> INTROS = new ConcurrentHashMap<>();
 
@@ -70,11 +71,11 @@ public final class WorldScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void drawBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         int w = 420, h = 178;
         scale = Math.min(1f, Math.min(width / (w + 20f), height / (h + 20f)));
         g.pose().pushMatrix();

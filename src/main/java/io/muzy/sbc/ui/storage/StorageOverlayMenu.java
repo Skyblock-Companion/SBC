@@ -24,12 +24,12 @@ public class StorageOverlayMenu extends ChestMenu {
         if (!isBackpack) {
             for (int i = 0; i < rows * 9; i++) {
                 Slot slot = slots.get(i);
-                slots.set(i, new InactiveSlot(slot.container, slot.getContainerSlot(), slot.x, slot.y));
+                slots.set(i, new InactiveSlot(slot));
             }
         } else {
             for (int i = 0; i < 9; i++) {
                 Slot slot = slots.get(i);
-                slots.set(i, new InactiveSlot(slot.container, slot.getContainerSlot(), slot.x, slot.y));
+                slots.set(i, new InactiveSlot(slot));
             }
             updateBackpackSlots(height);
         }
@@ -46,7 +46,7 @@ public class StorageOverlayMenu extends ChestMenu {
     public void shiftInventory(int shift) {
         for (int i = rows * 9; i < slots.size(); i++) {
             Slot originalSlot = slots.get(i);
-            Slot slot = new Slot(originalSlot.container, originalSlot.getContainerSlot(), originalSlot.x, originalSlot.y + shift);
+            Slot slot = io.muzy.sbc.mc.Compat.slot(originalSlot.container, originalSlot.getContainerSlot(), originalSlot.x, originalSlot.y + shift, originalSlot);
             slot.index = i;
             slots.set(i, slot);
         }
@@ -55,7 +55,11 @@ public class StorageOverlayMenu extends ChestMenu {
     public void updateBackpackSlots(int height) {
         for (int i = 9; i < rows * 9; ++i) {
             Slot originalSlot = slots.get(i);
+            //? if >=26.4 {
+            /*Slot slot = new Slot(originalSlot.container, originalSlot.getContainerSlot(), 0, -20, originalSlot.getSection()) {
+            *///?} else {
             Slot slot = new Slot(originalSlot.container, originalSlot.getContainerSlot(), 0, -20) {
+            //?}
                 @Override
                 public boolean isActive() {
                     return this.y > firstActiveY() && this.y < height - 94;
@@ -88,8 +92,13 @@ public class StorageOverlayMenu extends ChestMenu {
     }
 
     private static class InactiveSlot extends Slot {
-        InactiveSlot(Container container, int slot, int x, int y) {
-            super(container, slot, x, y);
+        // the same place in the same container, but never active
+        InactiveSlot(Slot like) {
+            //? if >=26.4 {
+            /*super(like.container, like.getContainerSlot(), like.x, like.y, like.getSection());
+            *///?} else {
+            super(like.container, like.getContainerSlot(), like.x, like.y);
+            //?}
         }
 
         @Override

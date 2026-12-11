@@ -54,7 +54,7 @@ public final class LegacyText {
     // components own text without siblings (unformattedTextForChatCompat)
     private static String ownText(Component c) {
         StringBuilder sb = new StringBuilder();
-        c.getContents().visit(t -> {
+        io.muzy.sbc.mc.Compat.visit(c.getContents(), t -> {
             sb.append(t);
             return java.util.Optional.empty();
         });

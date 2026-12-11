@@ -436,7 +436,7 @@ public final class Crimson {
     private static void drawMatriarch(WorldDraw w) {
         if (pearls.isEmpty() || !GameState.area.equals("Belly of the Beast")) return;
         int highlight = io.muzy.sbc.rift.RiftScan.color(MATRIARCH, "crimson_matriarch.highlight_color", 0xFF55FFFF), lineColor = io.muzy.sbc.rift.RiftScan.color(MATRIARCH, "crimson_matriarch.line_color", 0xFF55FF55);
-        if (b(MATRIARCH, "crimson_matriarch.highlight", true)) for (Pearl p : pearls) w.box(p.slime().getBoundingBox().inflate(0.1), highlight, true, true);
+        if (b(MATRIARCH, "crimson_matriarch.highlight", true)) for (Pearl p : pearls) w.box(p.slime().getBoundingBox().inflate(0.1), highlight, true, false);
         if (!b(MATRIARCH, "crimson_matriarch.line", true)) return;
         List<Pearl> sorted = new ArrayList<>(pearls);
         sorted.sort(java.util.Comparator.comparingDouble(p -> p.location().y));

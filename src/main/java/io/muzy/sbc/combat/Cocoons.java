@@ -74,7 +74,7 @@ public final class Cocoons {
         if (!canCocoon && Combat.opt(ID, "require_belt")) return;
         long now = System.currentTimeMillis();
         for (Cocoon c : ALL) {
-            if (c.at().distanceTo(w.eye) >= SIGHT) continue;
+            if (c.at().distanceTo(w.eye) >= SIGHT || !w.seen(c.at())) continue;
             if (Combat.opt(ID, "name")) w.dynamicText(c.at(), "§f" + c.name(), 2.0, 0);
             if (Combat.opt(ID, "timer")) {
                 long left = LIFETIME - (now - c.spawned());

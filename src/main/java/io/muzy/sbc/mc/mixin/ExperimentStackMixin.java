@@ -15,6 +15,19 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 // from skyblocker modifyDisplayStack: in experiments a slot can show the card or number it holds under a blank
+//? if >=26.4 {
+/*@Mixin(net.minecraft.client.gui.components.inventory.SlotWidget.class)
+public abstract class ExperimentStackMixin {
+    @ModifyArg(method = "extractWidgetRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fakeItem(Lnet/minecraft/world/item/ItemStack;III)V"), index = 0, require = 0)
+    private ItemStack sbc$fake(ItemStack stack) {
+        return sbc$display(((net.minecraft.client.gui.components.inventory.SlotWidget) (Object) this).slot(), stack);
+    }
+
+    @ModifyArg(method = "extractWidgetRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;item(Lnet/minecraft/world/item/ItemStack;III)V"), index = 0, require = 0)
+    private ItemStack sbc$item(ItemStack stack) {
+        return sbc$display(((net.minecraft.client.gui.components.inventory.SlotWidget) (Object) this).slot(), stack);
+    }
+*///?} else {
 @Mixin(AbstractContainerScreen.class)
 public abstract class ExperimentStackMixin {
     @Unique
@@ -27,20 +40,19 @@ public abstract class ExperimentStackMixin {
 
     @ModifyArg(method = "extractSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fakeItem(Lnet/minecraft/world/item/ItemStack;III)V"), index = 0, require = 0)
     private ItemStack sbc$fake(ItemStack stack) {
-        if (Safe.resting("ExperimentStackMixin.fake")) return stack;
-        try {
-            return Experiments.display(sbc$drawing, stack);
-        } catch (Throwable t) {
-            Safe.caught("ExperimentStackMixin.fake", t);
-            return stack;
-        }
+        return sbc$display(sbc$drawing, stack);
     }
 
     @ModifyArg(method = "extractSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;item(Lnet/minecraft/world/item/ItemStack;III)V"), index = 0, require = 0)
     private ItemStack sbc$item(ItemStack stack) {
+        return sbc$display(sbc$drawing, stack);
+    }
+//?}
+
+    private static ItemStack sbc$display(Slot slot, ItemStack stack) {
         if (Safe.resting("ExperimentStackMixin.item")) return stack;
         try {
-            return Experiments.display(sbc$drawing, stack);
+            return Experiments.display(slot, stack);
         } catch (Throwable t) {
             Safe.caught("ExperimentStackMixin.item", t);
             return stack;
