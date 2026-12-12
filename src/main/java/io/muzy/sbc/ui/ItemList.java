@@ -447,7 +447,7 @@ public final class ItemList {
         String[] pet = p == null ? PetCard.parse(id) : null;
         double bin = AuctionPrices.lowestBin(pet == null ? id : AuctionPrices.petKey(pet[0], pet[1], false)), npc = ItemRepo.npcPrice(id);
         if (bin > 0) out.append(out.isEmpty() ? "" : "  ").append("§7BIN §6").append(Prices.coins(bin));
-        if (npc > 0) out.append(out.isEmpty() ? "" : "  ").append("§7NPC §e").append(Prices.coins(npc));
+        if (npc > 0) out.append(out.isEmpty() ? "" : "  ").append(pet == null ? "§7NPC §e" : "§7George §e").append(Prices.coins(npc));
         return out.isEmpty() ? "§7No price known" : out.toString();
     }
 

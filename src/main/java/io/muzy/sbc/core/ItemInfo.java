@@ -228,12 +228,16 @@ public final class ItemInfo {
             out.add("§7Bazaar buy: §6" + Prices.coins(p.buy()) + "  §7sell: §6" + Prices.coins(p.sell()));
             out.add("§7Sold per week: §f" + Prices.coins(p.sellWeek()));
         }
+        double npc = ItemRepo.npcPrice(id);
+        String[] pet = PetCard.parse(id);
+        if (pet != null) {
+            out.addAll(PetCard.prices(pet));
+            if (npc > 0) out.add("§7George pays: §6" + Prices.coins(npc));
+            return out;
+        }
         double value = AuctionPrices.value(id);
         if (p == null && value > 0) out.add("§7Value (lowest BIN): §6" + Prices.coins(value));
-        double npc = ItemRepo.npcPrice(id);
         if (npc > 0) out.add("§7NPC sell: §6" + Prices.coins(npc));
-        String[] pet = PetCard.parse(id);
-        if (pet != null) out.addAll(PetCard.prices(pet));
         return out;
     }
 
