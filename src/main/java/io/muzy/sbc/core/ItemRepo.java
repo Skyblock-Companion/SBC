@@ -101,24 +101,13 @@ public final class ItemRepo {
 
     public static void load() {
         try {
-            String itemsJson = RepoData.read("items.min.json"), petsJson = RepoData.read("pets.min.json");
+            String itemsJson = RepoData.read("items.min.json");
             if (itemsJson != null) {
                 for (JsonElement e : JsonParser.parseString(itemsJson).getAsJsonArray()) add(e.getAsJsonObject());
             }
             loadShards();
-            if (petsJson != null) {
-                JsonObject root = JsonParser.parseString(petsJson).getAsJsonObject();
-                for (Map.Entry<String, JsonElement> p : root.entrySet()) {
-                    JsonObject tiers = p.getValue().getAsJsonObject().getAsJsonObject("tiers");
-                    if (tiers == null) continue;
-                    Map<String, String> t = new HashMap<>();
-                    for (Map.Entry<String, JsonElement> te : tiers.entrySet()) {
-                        JsonObject to = te.getValue().getAsJsonObject();
-                        if (to.has("texture")) t.put(te.getKey(), to.get("texture").getAsString());
-                    }
-                    petTextures.put(p.getKey(), t);
-                }
-            }
+            Catalog.load();
+            loadPets();
             SbcMod.LOG.info("Item repo: {} items, {} pets", items.size(), petTextures.size());
         } catch (Exception ex) {
             SbcMod.LOG.warn("Could not read the item repo", ex);
@@ -166,6 +155,21 @@ public final class ItemRepo {
                 String sid = o.getAsJsonObject("components").getAsJsonObject("minecraft:custom_data").get("id").getAsString();
                 if (!items.containsKey(sid)) add(o);
             }
+        }
+    }
+
+    static void loadPets() {
+        String petsJson = RepoData.read("pets.min.json");
+        if (petsJson == null) return;
+        for (Map.Entry<String, JsonElement> p : JsonParser.parseString(petsJson).getAsJsonObject().entrySet()) {
+            JsonObject tiers = p.getValue().getAsJsonObject().getAsJsonObject("tiers");
+            if (tiers == null) continue;
+            Map<String, String> t = new HashMap<>();
+            for (Map.Entry<String, JsonElement> te : tiers.entrySet()) {
+                JsonObject to = te.getValue().getAsJsonObject();
+                if (to.has("texture")) t.put(te.getKey(), to.get("texture").getAsString());
+            }
+            petTextures.put(p.getKey(), t);
         }
     }
 
@@ -219,6 +223,7 @@ public final class ItemRepo {
     // tooltip lines like hypixel shows them (with § colors), empty = unknown
     public static List<String> lore(String id) {
         List<String> l = lores.get(id);
+        if (l == null) l = Catalog.lore(id);
         if (l != null) return l;
         String[] pet = PetCard.parse(id);
         return pet != null ? PetCard.lore(pet) : List.of();
@@ -227,6 +232,7 @@ public final class ItemRepo {
     // name in its rarity color ("§6Hyperion")
     public static String coloredName(String id) {
         String c = coloredNames.get(id);
+        if (c == null) c = Catalog.coloredName(id);
         if (c != null) return c;
         String[] pet = PetCard.parse(id);
         return pet != null ? PetCard.coloredName(pet) : name(id);
@@ -261,6 +267,8 @@ public final class ItemRepo {
         if (n != null) return n;
         Entry e = items.get(id);
         if (e != null && !e.name().isEmpty()) return e.name();
+        n = Catalog.name(id);
+        if (n != null) return n;
         String[] pet = PetCard.parse(id);
         return pet != null ? PetCard.name(pet) : GameState.pretty(id);
     }

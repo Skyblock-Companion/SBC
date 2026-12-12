@@ -13,13 +13,16 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.component.ResolvableProfile;
 
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 // icons that look like the real sb item. each stack carries its sb id (custom_data) so packs that retexture
@@ -39,13 +42,17 @@ public final class ItemIcons {
         if (c != null) return c;
         try {
             ItemRepo.Entry e = sbId == null || sbId.isEmpty() ? null : ItemRepo.get(sbId);
+            if (e == null) e = Catalog.entry(sbId);
             String material = e != null ? e.material() : "minecraft:" + (fallbackVanilla == null || fallbackVanilla.isEmpty() ? "paper" : fallbackVanilla);
             Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(material));
             if (item == null || item == Items.AIR) item = Items.PAPER;
             ItemStack st = new ItemStack(item);
             if (sbId != null && !sbId.isEmpty()) {
-                CompoundTag tag = new CompoundTag();
-                tag.putString("id", sbId);
+                CompoundTag tag = Catalog.data(sbId);
+                if (tag == null) {
+                    tag = new CompoundTag();
+                    tag.putString("id", sbId);
+                }
                 st.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
             }
             String model = sbId == null ? null : seen.getOrDefault(sbId, e != null ? e.model() : null);
@@ -53,6 +60,8 @@ public final class ItemIcons {
             String tex = texture != null ? texture : e != null ? e.texture() : null;
             if (tex != null && item == Items.PLAYER_HEAD) st.set(DataComponents.PROFILE, head(tex));
             if (glint || (e != null && e.glint())) st.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+            int liquid = Catalog.color(sbId);
+            if (liquid >= 0) st.set(DataComponents.POTION_CONTENTS, new PotionContents(Optional.empty(), Optional.of(liquid), List.of(), Optional.empty()));
             if (color >= 0) st.set(DataComponents.DYED_COLOR, new DyedItemColor(color));
             cache.put(key, st);
             if (cache.size() > 3000) cache.clear();

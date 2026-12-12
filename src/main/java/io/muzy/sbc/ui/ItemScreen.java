@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package io.muzy.sbc.ui;
 
+import io.muzy.sbc.core.Catalog;
 import io.muzy.sbc.core.GameState;
 import io.muzy.sbc.core.ItemInfo;
 import io.muzy.sbc.core.ItemRepo;
@@ -73,7 +74,7 @@ public final class ItemScreen extends DrawScreen {
         ui.text(id, x + 52, y + 30, Ui.DIM);
         int bx = x + 52, by = y + 44;
         boolean cookie = GameState.hasCookie();
-        String name = ItemRepo.name(id);
+        String name = Catalog.searchName(id);
         List<ItemInfo.Shop> shops = ItemInfo.shops(id);
         if (ItemInfo.onBazaar(id))
             bx += button("ib_bz", bx, by, cookie ? "Bazaar" : "Go to Bazaar", () -> {
@@ -87,12 +88,14 @@ public final class ItemScreen extends DrawScreen {
                 else goTo("HUB", "Auction House", "Auction Master", "Auctioneer");
                 onClose();
             });
-        bx += button("ib_wiki", bx, by, "Wiki", () -> minecraft.gui.setScreen(new BrowserScreen(this, WebPage.WIKI + "/w/" + name.replace(' ', '_'))));
+        bx += button("ib_wiki", bx, by, "Wiki", () -> minecraft.gui.setScreen(new BrowserScreen(this, WebPage.WIKI + "/w/" + Catalog.wikiPage(id))));
         // hypixels own recipe viewer (/viewrecipe <id>), supercraft button included
-        bx += button("ib_recipe", bx, by, "Recipe", () -> {
-            Mission.run("viewrecipe " + id);
-            onClose();
-        });
+        // it takes an item's id, not a book's, a pet's, a rune's or a potion's
+        if (Catalog.kind(id) == Catalog.Kind.ITEM)
+            bx += button("ib_recipe", bx, by, "Recipe", () -> {
+                Mission.run("viewrecipe " + id);
+                onClose();
+            });
         if (!shops.isEmpty()) {
             String npc = titleCase(shops.get(0).npc());
             bx += button("ib_nav", bx, by, "Navigate", () -> {

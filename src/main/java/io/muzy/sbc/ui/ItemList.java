@@ -5,10 +5,11 @@ package io.muzy.sbc.ui;
 import com.mojang.blaze3d.platform.InputConstants;
 //?}
 import io.muzy.sbc.core.AuctionPrices;
-import io.muzy.sbc.core.Gain;
+import io.muzy.sbc.core.Catalog;
 import io.muzy.sbc.core.ItemInfo;
 import io.muzy.sbc.core.ItemRepo;
 import io.muzy.sbc.core.LegacyItems;
+import io.muzy.sbc.core.PetCard;
 import io.muzy.sbc.core.Prices;
 import io.muzy.sbc.core.Safe;
 import io.muzy.sbc.core.Store;
@@ -25,15 +26,17 @@ import net.minecraft.world.item.ItemStack;
 *///?}
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
-// every sb item in a panel next to any inventory. search (spaces = all words, typos ok), filter bazaar /
-// craftable / starred
+// every sb item, book, pet, rune and potion in a panel next to any inventory, then the world. search (spaces = all
+// words, typos ok), filter bazaar / craftable / starred
 // click = recipe, right click = what its used in, F = star
 public final class ItemList {
     private static final Ui ui = new Ui();
-    // World = npcs, mobs, places and warps (WorldIndex). All has them too while you search
+    // World = npcs, mobs, places and warps (WorldIndex). All has them too, after the items
     private static final String[] FILTERS = {"All", "Bazaar", "Craft", "World", "Stars"};
     private static final int[] FILTER_COLORS = {Modern.AQUA, Modern.WARN, Modern.GOOD, 0xFF55FF55, Modern.GOLD};
     private static final int COL = 20;
@@ -43,7 +46,7 @@ public final class ItemList {
     private static int filter, scroll;
     private static List<String> shown = List.of();
     private static String shownKey = "", shownHead = "";
-    // how many items pass the search for each filter
+    // how many entries pass the search for each filter
     private static final int[] counts = new int[FILTERS.length];
     private static String hoverId;
 
@@ -73,9 +76,14 @@ public final class ItemList {
         return i == q.length();
     }
 
+    // everything in the list: items, books, pets, runes, potions and the world
+    static int total() {
+        return Catalog.ids().size() + WorldIndex.all().size();
+    }
+
     private static void refresh() {
         String head = query + "|" + filter + "|" + Store.I.favourites.size();
-        String key = head + "|" + ItemRepo.ids().size() + "|" + Prices.all().size() + "|" + WorldIndex.all().size();
+        String key = head + "|" + Catalog.ids().size() + "|" + Prices.all().size() + "|" + WorldIndex.all().size();
         if (key.equals(shownKey)) return;
         shownKey = key;
         String q = query.toLowerCase(Locale.ROOT).trim();
@@ -83,9 +91,11 @@ public final class ItemList {
         List<String> out = new ArrayList<>();
         List<String> loose = new ArrayList<>();
         java.util.Arrays.fill(counts, 0);
-        for (String id : ItemRepo.ids()) {
+        Map<String, String> names = new HashMap<>();
+        for (String id : Catalog.ids()) {
             String name = io.muzy.sbc.core.GameState.strip(ItemRepo.name(id));
-            boolean strict = match(id, name, words);
+            names.put(id, name);
+            boolean strict = match(id, name + " " + Catalog.words(id), words);
             if (!strict && !(q.length() >= 3 && subsequence(name, q.replace(" ", "")))) continue;
             boolean bazaar = ItemInfo.onBazaar(id), craft = ItemInfo.craftable(id), star = Store.I.favourites.contains(id);
             counts[0]++;
@@ -99,15 +109,17 @@ public final class ItemList {
         out.sort((a, b) -> {
             boolean fa = Store.I.favourites.contains(a), fb = Store.I.favourites.contains(b);
             if (fa != fb) return fa ? -1 : 1;
-            return io.muzy.sbc.core.GameState.strip(ItemRepo.name(a)).compareToIgnoreCase(io.muzy.sbc.core.GameState.strip(ItemRepo.name(b)));
+            int byName = names.get(a).compareToIgnoreCase(names.get(b));
+            // the same name is one pet in each rarity: lowest first
+            return byName != 0 ? byName : a.compareTo(b);
         });
         // the world: by name, kind, island or area ("baker", "npc hub"), all of it on the World tab
         List<String> world = new ArrayList<>();
         for (WorldIndex.Entry e : WorldIndex.all()) {
             if (!q.isEmpty() && !match(e.id(), e.name() + " " + e.kind() + " " + io.muzy.sbc.core.GameState.pretty(e.island()) + " " + e.area(), words)) continue;
             counts[3]++;
-            if (!q.isEmpty()) counts[0]++;
-            if (filter == 3 || filter == 0 && !q.isEmpty()) world.add(e.id());
+            counts[0]++;
+            if (filter == 3 || filter == 0) world.add(e.id());
         }
         world.sort(java.util.Comparator.comparingInt((String id) -> WorldIndex.order(WorldIndex.get(id).kind())).thenComparing(id -> WorldIndex.get(id).name(), String.CASE_INSENSITIVE_ORDER));
         out.addAll(world);
@@ -244,7 +256,7 @@ public final class ItemList {
     static void paintClosed(Ui ui, int left, int top, int cw, int sw, int sh, List<int[]> hud) {
         Theme t = Theme.current();
         boolean book = false;
-        String count = book || ItemRepo.ids().isEmpty() ? "" : number(ItemRepo.ids().size());
+        String count = book || ItemRepo.ids().isEmpty() ? "" : number(total());
         int w = ui.width("› " + CLOSED_LABEL) + 10, right = left + cw + 4;
         px = right + w <= sw - 2 ? right : Math.max(2, left - 4 - w);
         py = tabY(px, w, top, sh, hud);
@@ -261,8 +273,8 @@ public final class ItemList {
         ui.textShadow("›", px + 5, py + 4, ACCENT);
         ui.textShadow(CLOSED_LABEL, px + 5 + ui.width("› "), py + 4, hv ? 0xFFFFFFFF : Modern.LABEL);
         if (hv && !book) {
-            if (count.isEmpty()) ui.tooltip("§bItem List", "§7Every SkyBlock item, with recipes and prices", "", "§eClick to open");
-            else ui.tooltip("§bItem List", "§7Every SkyBlock item, with recipes and prices", "§f" + count + " §7items known", "", "§eClick to open");
+            if (count.isEmpty()) ui.tooltip("§bItem List", "§7Every SkyBlock item, book, pet, rune and potion,", "§7with recipes and prices, and every place and NPC", "", "§eClick to open");
+            else ui.tooltip("§bItem List", "§7Every SkyBlock item, book, pet, rune and potion,", "§7with recipes and prices, and every place and NPC", "§f" + count + " §7entries", "", "§eClick to open");
         }
         ui.click(px, py, pw, ph, ItemList::open);
     }
@@ -320,9 +332,9 @@ public final class ItemList {
         if (closeHover) ui.rect(px + pw - 16, py + 1, 15, 12, Ui.alpha(ACCENT, 0.35f));
         ui.click(px + pw - 16, py + 1, 15, 12, ItemList::close);
         ui.textShadow("‹", px + pw - 10, py + 3, closeHover ? 0xFFFFFFFF : Modern.LABEL);
-        int known = ItemRepo.ids().size(), n = shown.size();
+        int known = total(), n = shown.size();
         String count = filter == 3 || !query.isBlank() ? "§f" + number(n) + " §7results"
-                : n == known ? "§f" + number(n) + " §7items" : Modern.fraction(number(n), number(known), 'f', '7') + " §b" + percent(known == 0 ? 0 : (double) n / known);
+                : n == known ? "§f" + number(n) + " §7entries" : Modern.fraction(number(n), number(known), 'f', '7') + " §b" + percent(known == 0 ? 0 : (double) n / known);
         ui.textShadow(count, px + pw - 18 - ui.width(count), py + 3, Modern.LABEL);
 
         int sx = px + 8, sy = py + 18, sw = pw - 16;
@@ -381,7 +393,8 @@ public final class ItemList {
                     // the item's real tooltip with the mod's lines, like over an inventory. outside SkyBlock the
                     // price lines are not added there, so the list adds its own
                     List<String> extra = new ArrayList<>();
-                    if (!io.muzy.sbc.core.GameState.inSkyBlock) {
+                    // not there for a pet either, it is every level at once
+                    if (!io.muzy.sbc.core.GameState.inSkyBlock || Catalog.kind(id) == Catalog.Kind.PET) {
                         extra.add("");
                         extra.addAll(ItemInfo.priceLines(id));
                     }
@@ -431,7 +444,8 @@ public final class ItemList {
         StringBuilder out = new StringBuilder();
         Prices.Product p = Prices.get(id);
         if (p != null) out.append("§7Buy §6").append(Prices.coins(p.buy())).append("  §7Sell §e").append(Prices.coins(p.sell()));
-        double bin = AuctionPrices.lowestBin(id), npc = ItemRepo.npcPrice(id);
+        String[] pet = p == null ? PetCard.parse(id) : null;
+        double bin = AuctionPrices.lowestBin(pet == null ? id : AuctionPrices.petKey(pet[0], pet[1], false)), npc = ItemRepo.npcPrice(id);
         if (bin > 0) out.append(out.isEmpty() ? "" : "  ").append("§7BIN §6").append(Prices.coins(bin));
         if (npc > 0) out.append(out.isEmpty() ? "" : "  ").append("§7NPC §e").append(Prices.coins(npc));
         return out.isEmpty() ? "§7No price known" : out.toString();
@@ -542,8 +556,8 @@ public final class ItemList {
             /*if (hovered != null && !hovered.getItem().isEmpty() && (key == GLFW.GLFW_KEY_R || key == GLFW.GLFW_KEY_U)) {
             *///?}
                 ItemStack st = hovered.getItem();
-                String sb = Gain.sbId(st);
-                if (!sb.isEmpty() && ItemRepo.get(sb) != null) {
+                String sb = Catalog.idOf(st);
+                if (sb != null) {
                     //? if >=26.3 {
                     ItemScreen.open(sb, key == InputConstants.KEY_U);
                     //?} else {
