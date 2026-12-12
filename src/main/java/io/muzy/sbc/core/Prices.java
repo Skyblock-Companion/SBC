@@ -39,21 +39,27 @@ public final class Prices {
                 error = "Bazaar unavailable";
                 return;
             }
-            Map<String, Product> map = new HashMap<>();
-            Map<String, Book> bookMap = new HashMap<>();
-            JsonObject ps = json.getAsJsonObject().getAsJsonObject("products");
-            for (Map.Entry<String, JsonElement> en : ps.entrySet()) {
-                JsonObject q = en.getValue().getAsJsonObject().getAsJsonObject("quick_status");
-                if (q == null) continue;
-                map.put(en.getKey(), new Product(en.getKey(), d(q, "buyPrice"), d(q, "sellPrice"), d(q, "buyMovingWeek"),
-                        d(q, "sellMovingWeek"), (int) d(q, "buyOrders"), (int) d(q, "sellOrders")));
-                JsonObject product = en.getValue().getAsJsonObject();
-                bookMap.put(en.getKey(), new Book(summary(product, "buy_summary"), summary(product, "sell_summary")));
-            }
-            products = map;
-            books = bookMap;
+            read(json.getAsJsonObject().getAsJsonObject("products"));
             error = "";
         });
+    }
+
+    static void read(JsonObject ps) {
+        Map<String, Product> map = new HashMap<>();
+        Map<String, Book> bookMap = new HashMap<>();
+        for (Map.Entry<String, JsonElement> en : ps.entrySet()) {
+            JsonObject q = en.getValue().getAsJsonObject().getAsJsonObject("quick_status");
+            if (q == null) continue;
+            Product p = new Product(en.getKey(), d(q, "buyPrice"), d(q, "sellPrice"), d(q, "buyMovingWeek"),
+                    d(q, "sellMovingWeek"), (int) d(q, "buyOrders"), (int) d(q, "sellOrders"));
+            // hypixel also lists books the bazaar doesn't take, like Sharpness V: no order, no price, never sold
+            if (p.buy() <= 0 && p.sell() <= 0 && p.buyWeek() <= 0 && p.sellWeek() <= 0) continue;
+            map.put(en.getKey(), p);
+            JsonObject product = en.getValue().getAsJsonObject();
+            bookMap.put(en.getKey(), new Book(summary(product, "buy_summary"), summary(product, "sell_summary")));
+        }
+        products = map;
+        books = bookMap;
     }
 
     private static double[][] summary(JsonObject product, String key) {

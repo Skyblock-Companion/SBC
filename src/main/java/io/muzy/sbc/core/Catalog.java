@@ -69,7 +69,7 @@ public final class Catalog {
                 String id = PetCard.id(pet.getKey(), tier);
                 if (id != null) out.add(id);
             }
-        // books only the bazaar knows, like the higher levels of Champion
+        // a book the bazaar sells before our data has it
         for (String id : Prices.all().keySet()) if (bookLevel(id) > 0) out.add(id);
         builtFrom = from;
         return all = List.copyOf(out);
