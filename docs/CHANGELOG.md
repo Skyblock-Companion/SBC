@@ -1,8 +1,18 @@
 # SkyBlock Companion - changelog
 
-## [Beta 0.3](https://github.com/Skyblock-Companion/SBC/releases/tag/beta-0.3)
+## [Beta 0.3.1](https://github.com/Skyblock-Companion/SBC/releases/tag/beta-0.3.1)
 
 The last version for Minecraft 26.2. The next ones are for 26.3 and 26.4.
+
+### Fixes
+
+#### General
+
++ Fixed a crash on Minecraft 26.2 and 26.3 as soon as you joined a world or a server. (#6) - [b7aae8b](https://github.com/Skyblock-Companion/SBC/commit/b7aae8b)
+
+## [Beta 0.3](https://github.com/Skyblock-Companion/SBC/releases/tag/beta-0.3)
+
+On Minecraft 26.2 and 26.3 this version crashes when you join a world. Use Beta 0.3.1 there.
 
 ### New Features
 
