@@ -52,11 +52,12 @@ public final class HudHooks {
         //?}
     }
 
-    private static void draw(HudElement el, GuiGraphicsExtractor g, DeltaTracker d) {
+    // the vanilla layer itself
+    static void draw(HudElement el, GuiGraphicsExtractor g, DeltaTracker d) {
         //? if >=26.4 {
         /*el.extractRenderState(g);
         *///?} else {
-        draw(el, g, d);
+        el.extractRenderState(g, d);
         //?}
     }
 
