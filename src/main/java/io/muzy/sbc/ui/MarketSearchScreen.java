@@ -34,7 +34,8 @@ import java.util.Set;
 // ah / bz search while you type: "hyp" lists hyperion and everything else starting like it, with bz and lbin prices
 // picking one sends that markets own search
 public final class MarketSearchScreen extends DrawScreen {
-    private record Cand(String id, String name, String lower, boolean bazaar, boolean ah, double value) {}
+    // pet: its type when the row is a pet (BEE), every rarity of it in one row
+    private record Cand(String id, String name, String lower, boolean bazaar, boolean ah, double value, String pet) {}
 
     private static List<Cand> index;
     private static int indexSize = -1;
@@ -178,11 +179,11 @@ public final class MarketSearchScreen extends DrawScreen {
         return out;
     }
 
-    private String withExtras(String search, boolean auction) {
+    // pet: the pet's type when the search is for a pet, null for an item
+    private String withExtras(String search, boolean auction, String petKey) {
         if (!auction) return search;
-        String petKey = search.toUpperCase(Locale.ROOT).replace(' ', '_');
-        boolean pet = ItemRepo.petTypes().contains(petKey);
-        String id = ItemRepo.idForName(search);
+        boolean pet = petKey != null;
+        String id = pet ? null : ItemRepo.idForName(search);
         boolean starable = id != null && ItemRepo.upgradeCosts(id) != null;
         return extras(search, pet, pet ? io.muzy.sbc.core.Pets.maxLevel(petKey) : 100, maxPetLevel, starable, dungeonStars);
     }
@@ -207,9 +208,9 @@ public final class MarketSearchScreen extends DrawScreen {
         mc.gui.setScreen(null);
     }
 
-    private void answer(String search, boolean bazaar) {
+    private void answer(String search, boolean bazaar, String pet) {
         saveHistory(search);
-        String text = withExtras(search.trim(), !bazaar && !museum);
+        String text = withExtras(search.trim(), !bazaar && !museum, pet);
         if (sign != null) pushSign(text);
         else send(bazaar ? "bz" : "auctionsearch", text);
     }
@@ -284,7 +285,7 @@ public final class MarketSearchScreen extends DrawScreen {
     }
 
     private static List<Cand> index() {
-        int size = ItemRepo.ids().size() + Prices.all().size();
+        int size = ItemRepo.ids().size() + Prices.all().size() + ItemRepo.petTypes().size() + (AuctionPrices.ready() ? 1 : 0);
         if (index != null && size == indexSize) return index;
         indexSize = size;
         List<Cand> out = new ArrayList<>(size);
@@ -296,14 +297,23 @@ public final class MarketSearchScreen extends DrawScreen {
             boolean bz = Prices.get(id) != null;
             double bin = AuctionPrices.lowestBin(id);
             if (!seen.add(name.toLowerCase(Locale.ROOT) + (bz ? "|bz" : "|ah"))) continue;
-            out.add(new Cand(id, name, name.toLowerCase(Locale.ROOT), bz, bin > 0, Math.max(bin, bz ? Prices.get(id).buy() : 0)));
+            out.add(new Cand(id, name, name.toLowerCase(Locale.ROOT), bz, bin > 0, Math.max(bin, bz ? Prices.get(id).buy() : 0), null));
         }
         for (var e : Prices.all().entrySet()) {
             String id = e.getKey();
             if (ItemRepo.ids().contains(id) || !id.startsWith("ENCHANTMENT_")) continue;
             String name = enchantName(id);
             if (!seen.add(name.toLowerCase(Locale.ROOT) + "|bz")) continue;
-            out.add(new Cand(id, name, name.toLowerCase(Locale.ROOT), true, false, e.getValue().buy()));
+            out.add(new Cand(id, name, name.toLowerCase(Locale.ROOT), true, false, e.getValue().buy(), null));
+        }
+        // pets: one row each, the auction house sells every rarity under the same name
+        for (String type : new java.util.TreeSet<>(ItemRepo.petTypes())) {
+            List<String> tiers = io.muzy.sbc.core.PetCard.tiers(type);
+            if (tiers.isEmpty()) continue;
+            String name = ItemRepo.petName(type);
+            if (!seen.add(name.toLowerCase(Locale.ROOT) + "|pet")) continue;
+            double cheapest = petBin(type, false);
+            out.add(new Cand(io.muzy.sbc.core.PetCard.id(type, tiers.get(tiers.size() - 1)), name, name.toLowerCase(Locale.ROOT), false, cheapest > 0, cheapest, type));
         }
         index = out;
         return out;
@@ -491,6 +501,23 @@ public final class MarketSearchScreen extends DrawScreen {
     }
 
     // "§6§lLEGENDARY DUNGEON SWORD", "" when there is none
+    // cheapest lowest BIN over every rarity of a pet, at level 1 or at max level, 0 when none is listed
+    private static double petBin(String type, boolean max) {
+        double best = 0;
+        for (String tier : io.muzy.sbc.core.PetCard.tiers(type)) {
+            double bin = AuctionPrices.lowestBin(AuctionPrices.petKey(type, tier, max));
+            if (bin > 0 && (best == 0 || bin < best)) best = bin;
+        }
+        return best;
+    }
+
+    // "Pet  Common - Legendary"
+    private static String petRarities(String type) {
+        List<String> tiers = io.muzy.sbc.core.PetCard.tiers(type);
+        String first = io.muzy.sbc.core.PetCard.rarity(tiers.get(0)), last = io.muzy.sbc.core.PetCard.rarity(tiers.get(tiers.size() - 1));
+        return "§7Pet  " + (tiers.size() == 1 ? first : first + " §7- " + last);
+    }
+
     private static String kindOf(String id) {
         List<String> lore = ItemRepo.lore(id);
         for (int i = lore.size() - 1; i >= 0; i--) {
@@ -523,7 +550,11 @@ public final class MarketSearchScreen extends DrawScreen {
         Prices.Product p = Prices.get(c.id);
         double bin = AuctionPrices.lowestBin(c.id), npc = book ? 0 : ItemRepo.npcPrice(c.id);
         String top, bottom;
-        if (p != null) {
+        if (c.pet != null) {
+            double low = petBin(c.pet, false), max = petBin(c.pet, true);
+            top = low > 0 ? "§7Lvl 1 §6" + Prices.coins(low) : "§7no price";
+            bottom = max > 0 ? "§7Max §6" + Prices.coins(max) : "";
+        } else if (p != null) {
             top = "§7Buy §6" + Prices.coins(p.buy());
             bottom = "§7Sell §e" + Prices.coins(p.sell());
         } else {
@@ -546,7 +577,8 @@ public final class MarketSearchScreen extends DrawScreen {
         if (p != null) {
             more = (p.buy() > 0 ? "§7spread §f" + Prices.coins(p.buy() - p.sell()) + " §b" + ItemList.percent((p.buy() - p.sell()) / p.buy()) + "  " : "")
                     + "§7week §f" + Prices.coins(p.buyWeek()) + " §7bought §f" + Prices.coins(p.sellWeek()) + " §7sold";
-        } else if (!book) more = GameState.strip(kindOf(c.id));
+        } else if (c.pet != null) more = GameState.strip(petRarities(c.pet));
+        else if (!book) more = GameState.strip(kindOf(c.id));
         if (!more.isEmpty()) ui.textShadow(ui.ellipsize(more, right - rw - 6 - mx), mx, line2, Modern.DIM);
         if (over && on) rowTip(ui, c, book, p, bin, npc);
     }
@@ -556,6 +588,20 @@ public final class MarketSearchScreen extends DrawScreen {
         List<String> tip = new ArrayList<>();
         String colored = ItemRepo.coloredName(c.id);
         tip.add(book ? "§9" + c.name + (level(c.id) > 0 ? " " + roman(level(c.id)) : "") : colored == null || colored.isEmpty() ? c.name : colored);
+        if (c.pet != null) {
+            // every rarity: cheapest at level 1 and at max level
+            tip.add(petRarities(c.pet));
+            tip.add("");
+            for (String tier : io.muzy.sbc.core.PetCard.tiers(c.pet)) {
+                double low = AuctionPrices.lowestBin(AuctionPrices.petKey(c.pet, tier, false)), max = AuctionPrices.lowestBin(AuctionPrices.petKey(c.pet, tier, true));
+                tip.add(io.muzy.sbc.core.PetCard.rarity(tier) + "  §7Lvl 1 " + (low > 0 ? "§6" + Prices.coins(low) : "§8-") + "  §7Max " + (max > 0 ? "§6" + Prices.coins(max) : "§8-"));
+            }
+            tip.add("");
+            tip.add("§eClick§7 search the Auction House");
+            tip.add("§7The §aMax pet§7 button finds only max level ones");
+            ui.tooltip(tip.toArray(new String[0]));
+            return;
+        }
         String kind = book ? "" : kindOf(c.id);
         if (!kind.isEmpty()) tip.add(kind);
         if (p != null) {
@@ -590,7 +636,9 @@ public final class MarketSearchScreen extends DrawScreen {
     }
 
     private void run(Cand c, boolean other) {
-        answer(c.name, c.bazaar != other);
+        boolean bazaar = c.bazaar != other;
+        // a pet on the bazaar side has nothing to find, the bazaar doesnt sell pets
+        answer(c.name, bazaar, bazaar ? null : c.pet);
     }
 
     private void send(String cmd, String name) {
@@ -694,7 +742,7 @@ public final class MarketSearchScreen extends DrawScreen {
         /*if (k == GLFW.GLFW_KEY_ENTER || k == GLFW.GLFW_KEY_KP_ENTER) {
         *///?}
             if (!results.isEmpty() && sel < results.size()) run(results.get(sel), false);
-            else if (query.length() > 0) answer(query.toString(), mode == 1);
+            else if (query.length() > 0) answer(query.toString(), mode == 1, ItemRepo.petType(query.toString()));
             return true;
         }
         return true;

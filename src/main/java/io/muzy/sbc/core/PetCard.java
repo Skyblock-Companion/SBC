@@ -19,6 +19,20 @@ public final class PetCard {
         return null;
     }
 
+    // the rarities a pet comes in, common first
+    public static List<String> tiers(String type) {
+        java.util.Set<String> has = ItemRepo.petTiers().get(type);
+        List<String> out = new ArrayList<>();
+        if (has != null) for (String t : TIERS) if (has.contains(t)) out.add(t);
+        return out;
+    }
+
+    // "§6Legendary"
+    public static String rarity(String tier) {
+        int i = java.util.Arrays.asList(TIERS).indexOf(tier);
+        return "§" + (i >= 0 && i < CODES.length() ? CODES.charAt(i) : 'f') + GameState.pretty(tier);
+    }
+
     // type + tier of a pet id, null if its not one of the pets the repo knows
     public static String[] parse(String id) {
         if (id == null) return null;
@@ -31,7 +45,7 @@ public final class PetCard {
     }
 
     static String name(String[] pet) {
-        return GameState.pretty(pet[0]);
+        return ItemRepo.petName(pet[0]);
     }
 
     static String coloredName(String[] pet) {

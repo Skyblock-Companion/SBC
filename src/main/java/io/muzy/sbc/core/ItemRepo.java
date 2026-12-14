@@ -24,6 +24,9 @@ public final class ItemRepo {
     private static final Map<String, Entry> items = new HashMap<>();
     // pet type -> tier -> head texture (base64)
     private static final Map<String, Map<String, String>> petTextures = new HashMap<>();
+    // the name hypixel gives each pet: GOLEM is Iron Golem, TYRANNOSAURUS is T-Rex
+    private static final Map<String, String> petNames = new HashMap<>();
+    private static final Map<String, String> petTypesByName = new HashMap<>();
     private static final Map<String, Double> npc = new ConcurrentHashMap<>();
     private static final Map<String, String> names = new ConcurrentHashMap<>();
     private static final Map<String, com.google.gson.JsonArray> upgradeCosts = new ConcurrentHashMap<>();
@@ -59,6 +62,21 @@ public final class ItemRepo {
 
     public static java.util.Set<String> petTypes() {
         return petTextures.keySet();
+    }
+
+    public static String petName(String type) {
+        String n = petNames.get(type);
+        return n != null ? n : GameState.pretty(type);
+    }
+
+    // BEE for "bee", GOLEM for "iron golem", null when no pet is called that
+    public static String petType(String name) {
+        if (name == null) return null;
+        String lower = name.trim().toLowerCase(java.util.Locale.ROOT);
+        String type = petTypesByName.get(lower);
+        if (type != null) return type;
+        type = lower.toUpperCase(java.util.Locale.ROOT).replace(' ', '_');
+        return petTextures.containsKey(type) ? type : null;
     }
 
     // museum items -> museum xp for donating one (0 if hypixel doesnt say)
@@ -170,6 +188,15 @@ public final class ItemRepo {
                 if (to.has("texture")) t.put(te.getKey(), to.get("texture").getAsString());
             }
             petTextures.put(p.getKey(), t);
+            JsonElement n = p.getValue().getAsJsonObject().get("name");
+            if (n != null && n.isJsonPrimitive()) {
+                // "§7[Lvl 100] §9Montezuma" -> Montezuma
+                String name = GameState.strip(n.getAsString()).replaceFirst("^\\[Lvl [^\\]]*\\]\\s*", "").trim();
+                if (!name.isEmpty()) {
+                    petNames.put(p.getKey(), name);
+                    petTypesByName.put(name.toLowerCase(java.util.Locale.ROOT), p.getKey());
+                }
+            }
         }
     }
 

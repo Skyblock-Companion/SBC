@@ -186,7 +186,12 @@ public final class Catalog {
     // what to type into the bazaar or the auction house. the bazaar lists every level of a book under its enchant
     public static String searchName(String id) {
         String name = ItemRepo.name(id);
-        return kind(id) == Kind.BOOK ? name.substring(0, name.lastIndexOf(' ')) : name;
+        return switch (kind(id)) {
+            case BOOK -> name.substring(0, name.lastIndexOf(' '));
+            // every pet in the auction house is called "[Lvl N] Name", so "] Bee" finds bees and not bee hives
+            case PET -> "] " + name;
+            default -> name;
+        };
     }
 
     // the page the wiki has for it: one per enchant, rune and potion, not one per level
@@ -196,7 +201,8 @@ public final class Catalog {
             // these two names belong to other pages
             case BOOK -> searchName(id) + (id.startsWith("ENCHANTMENT_ULTIMATE_BANK_") || id.startsWith("ENCHANTMENT_ULTIMATE_WISDOM_") ? " (Enchantment)" : "");
             case RUNE -> name.substring(0, name.lastIndexOf(' '));
-            case PET -> name + " Pet";
+            // the wiki names its pet pages by type: Golem Pet, Tyrannosaurus Pet
+            case PET -> GameState.pretty(PetCard.parse(id)[0]) + " Pet";
             case POTION -> name.replaceFirst(" [IVXLC]+( Splash)? Potion$", " Potion");
             case ITEM -> name;
         }).replace(' ', '_');
