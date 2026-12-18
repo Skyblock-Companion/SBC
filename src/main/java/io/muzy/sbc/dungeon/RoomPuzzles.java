@@ -299,7 +299,7 @@ public final class RoomPuzzles {
             }
             if (creeperBase == null) return;
             List<BlockPos> targets = new ArrayList<>();
-            for (BlockPos p : BlockPos.betweenClosed(creeperBase.getX() - 15, 86, creeperBase.getZ() - 15, creeperBase.getX() + 16, 68, creeperBase.getZ() + 16))
+            for (BlockPos p : BlockPos.betweenClosed(new BlockPos(creeperBase.getX() - 15, 68, creeperBase.getZ() - 15), new BlockPos(creeperBase.getX() + 16, 86, creeperBase.getZ() + 16)))
                 if (isTarget(mc, p)) targets.add(p.immutable());
             Vec3 creeper = new Vec3(creeperBase.getX() + 0.5, 75.75, creeperBase.getZ() + 0.5);
             record Scored(Beam beam, double dist) {}
