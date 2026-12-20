@@ -43,7 +43,7 @@ public final class Slayers {
     private static final io.muzy.sbc.core.Patterns.P XP_LEFT = io.muzy.sbc.core.Patterns.p("Slayers.XP_LEFT");
     private static final Map<String, EntityType<?>> MOB = Map.of(
             "Revenant Horror", EntityTypes.ZOMBIE, "Atoned Horror", EntityTypes.ZOMBIE, "Tarantula Broodfather", EntityTypes.SPIDER, "Conjoined Brood", EntityTypes.SPIDER,
-            "Sven Packmaster", EntityTypes.WOLF, "Voidgloom Seraph", EntityTypes.ENDERMAN, "Inferno Demonlord", EntityTypes.BLAZE,
+            "Sven Packmaster", EntityTypes.WOLF, "Packmaster Soul", EntityTypes.WOLF, "Voidgloom Seraph", EntityTypes.ENDERMAN, "Inferno Demonlord", EntityTypes.BLAZE,
             "Riftstalker Bloodfiend", EntityTypes.PLAYER, "Bloodfiend", EntityTypes.PLAYER);
     private static final String[] TIERS = {"", "I", "II", "III", "IV", "V"};
     private static final int[] XP_PER_TIER = {5, 25, 100, 500, 1500};
@@ -279,7 +279,7 @@ public final class Slayers {
         return switch (bossName) {
             case "Revenant Horror", "Atoned Horror" -> "Zombie";
             case "Tarantula Broodfather", "Conjoined Brood" -> "Spider";
-            case "Sven Packmaster" -> "Wolf";
+            case "Sven Packmaster", "Packmaster Soul" -> "Wolf";
             case "Voidgloom Seraph" -> "Enderman";
             case "Inferno Demonlord" -> "Blaze";
             case "Riftstalker Bloodfiend", "Bloodfiend" -> "Vampire";

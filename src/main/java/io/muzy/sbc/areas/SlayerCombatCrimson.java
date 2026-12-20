@@ -440,7 +440,7 @@ public final class SlayerCombatCrimson {
     private static final Map<String, Looks.Look> BOSS_LOOKS = Map.of(
             "Revenant Horror", new Looks.Look(0xFF7BD66F, "minecraft:rotten_flesh"), "Atoned Horror", new Looks.Look(0xFF4FD8A8, "minecraft:rotten_flesh"),
             "Tarantula Broodfather", new Looks.Look(0xFFE0566B, "minecraft:cobweb"), "Conjoined Brood", new Looks.Look(0xFFE0566B, "minecraft:spider_eye"),
-            "Sven Packmaster", new Looks.Look(0xFFB8C7D9, "minecraft:mutton"), "Voidgloom Seraph", new Looks.Look(0xFFC77DFF, "minecraft:ender_pearl"),
+            "Sven Packmaster", new Looks.Look(0xFFB8C7D9, "minecraft:mutton"), "Packmaster Soul", new Looks.Look(0xFF9FB4CF, "minecraft:bone"), "Voidgloom Seraph", new Looks.Look(0xFFC77DFF, "minecraft:ender_pearl"),
             "Inferno Demonlord", new Looks.Look(0xFFFF9F45, "minecraft:blaze_powder"), "Riftstalker Bloodfiend", new Looks.Look(0xFFFF4D6A, "minecraft:redstone"),
             "Bloodfiend", new Looks.Look(0xFFFF4D6A, "minecraft:redstone"));
 

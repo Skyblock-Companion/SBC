@@ -37,7 +37,7 @@ public final class SlayerApi {
     public enum Type {
         REVENANT("Revenant Horror", "REVENANT", Zombie.class, Set.of("Revenant Sycophant", "Revenant Champion", "Deformed Revenant", "Atoned Champion", "Atoned Revenant"), "Atoned Horror"),
         TARANTULA("Tarantula Broodfather", "TARANTULA", Spider.class, Set.of("Tarantula Vermin", "Tarantula Beast", "Mutant Tarantula", "Primordial Jockey", "Primordial Viscount"), "Conjoined Brood"),
-        SVEN("Sven Packmaster", "SVEN", Wolf.class, Set.of("Pack Enforcer", "Sven Follower", "Sven Alpha")),
+        SVEN("Sven Packmaster", "SVEN", Wolf.class, Set.of("Pack Enforcer", "Sven Follower", "Sven Alpha", "Follower Soul", "Primal Soul"), "Packmaster Soul"),
         //? if >=26.3 {
         VOID("Voidgloom Seraph", "VOID", Enderman.class, Set.of("Voidling Devotee", "Voidling Radical", "Voidcrazed Maniac")),
         //?} else {
@@ -156,7 +156,7 @@ public final class SlayerApi {
             case "Graveyard" -> "HUB".equals(island) ? Type.REVENANT : null;
             case "Revenant Cave", "Crypts" -> Type.REVENANT;
             case "Spider Mound", "Arachne's Burrow", "Arachne's Sanctuary", "Burning Desert" -> Type.TARANTULA;
-            case "Ruins", "Howling Cave", "Soul Cave", "Spirit Cave" -> Type.SVEN;
+            case "Ruins", "Howling Cave", "Soul Cave", "Spirit Cave", "Restless Cave" -> Type.SVEN;
             case "Void Sepulture", "Zealot Bruiser Hideout" -> Type.VOID;
             case "", "no_area" -> "THE_END".equals(island) ? Type.VOID : null;
             case "Stronghold", "The Wasteland", "Smoldering Tomb" -> Type.INFERNO;

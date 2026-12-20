@@ -1693,7 +1693,7 @@
  "SH.mob.detection.filter.boss": "^. (?:\\[Lv(?<level>\\d+)\\] )?(?<mobType>[^\\w\\s✯\\-]+ )?(?<name>[^ᛤ\n]*?)(?: ᛤ)?(?: [\\d\\/BMk.,]+| █+)? .$",
  "SH.mob.detection.filter.dojo": "^(?:(?<points>\\d+) pts|(?<empty>\\w+))$",
  "SH.mob.detection.filter.dungeon": "^(?:\\[Lv(?<level>\\d+)\\] )?(?<mobType>[^\\w\\s✯\\-]+ )?(?:(?<star>✯)\\s)?(?:(?<attribute>Flaming|Stormy|Speedy|Fortified|Healthy|Healing|Boomer|Golden|Stealth)\\s)?(?:\\[[\\w\\d]+\\]\\s)?(?<name>[^ᛤ]+)(?: ᛤ)?\\s[^\\s]+$",
- "SH.mob.detection.filter.slayer": "^(?:\\[Lv(?<level>\\d+)\\] )?(?<mobType>[^\\w\\s✯\\-]+ )?. (?<name>.*)(?: (?<tier>[IV]+)|(?<=Atoned Horror|Conjoined Brood)) \\d+.*",
+ "SH.mob.detection.filter.slayer": "^(?:\\[Lv(?<level>\\d+)\\] +)?(?<mobType>[^\\w\\s✯\\-]+ )?. (?<name>.*)(?: (?<tier>[IV]+)|(?<=Atoned Horror|Conjoined Brood|Packmaster Soul)) \\d+.*",
  "SH.mob.detection.filter.summon": "^(?<owner>\\w+)'s (?<name>.*) \\d+.*",
  "SH.mob.detection.jerry": "(?:\\[\\w+(?<level>\\d+)] )?... (?:(?:a(?=a ))?(?<owner>\\w+)'s (?<name>\\w+ Jerrya?)) \\d+ Hits",
  "SH.mob.detection.pattern.dungeon.woke.golem": "(?:§c§lWoke|§5§lSleeping) Golem§r",
