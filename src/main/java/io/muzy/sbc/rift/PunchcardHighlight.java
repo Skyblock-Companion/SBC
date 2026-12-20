@@ -13,9 +13,10 @@ import java.util.regex.Matcher;
 // port of skyhanni rift/everywhere/PunchcardHighlight.kt: players punched this rift visit (max 20) from the
 // PUNCHCARD!/AWKWARD!/UH OH! lines after clicking a player
 public final class PunchcardHighlight {
-    static final Patterns.P PUNCHED = Patterns.p("SH.rift.punchcard.new");
-    static final Patterns.P REPEAT = Patterns.p("SH.rift.punchcard.repeat");
-    static final Patterns.P LIMIT = Patterns.p("SH.rift.punchcard.limit");
+    // skyhanni went to the plain text lines in 12.2026, so the colours dont have to stay the same
+    static final Patterns.P PUNCHED = Patterns.p("SH.rift.punchcard.new.colorless");
+    static final Patterns.P REPEAT = Patterns.p("SH.rift.punchcard.repeat.colorless");
+    static final Patterns.P LIMIT = Patterns.p("SH.rift.punchcard.limit.colorless");
     public static final String PUNCHCARD_ARTIFACT = "PUNCHCARD_ARTIFACT";
 
     static final Set<String> playerList = new LinkedHashSet<>();
@@ -40,18 +41,19 @@ public final class PunchcardHighlight {
         if (!playerQueue.isEmpty() && RiftEnv.now() - queuedAt > 1000) playerQueue.clear();
     }
 
-    // from skyhanni onChat with the formatted line. true = punchcard line
+    // from skyhanni onChat. true = punchcard line
     public static boolean onChat(String formatted) {
         if (!RiftApi.inRift()) return false;
         if (playerQueue.isEmpty() || RiftEnv.now() - queuedAt > 1000) return false;
         String queuedName = playerQueue.get(0);
-        Matcher m = PUNCHED.matcher(formatted);
+        String clean = io.muzy.sbc.core.GameState.strip(formatted);
+        Matcher m = PUNCHED.matcher(clean);
         if (m.matches()) {
             String name = m.group("name");
             if (queuedName.equals(name)) addPunch(name);
             return true;
         }
-        if (LIMIT.matcher(formatted).matches() || REPEAT.matcher(formatted).matches()) {
+        if (LIMIT.matcher(clean).matches() || REPEAT.matcher(clean).matches()) {
             addPunch(queuedName);
             return true;
         }
