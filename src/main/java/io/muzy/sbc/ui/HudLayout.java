@@ -154,24 +154,72 @@ public final class HudLayout {
         return Math.round(gui * 0.9f * 2) / 2f / gui;
     }
 
+    // p[0]: 0 = arranges itself, 1 = at p[1], p[2] from the top left (how older versions saved it), 2 = held to the
+    // edges it is nearest to, so it stays there on any window size or gui scale: p[4] and p[5] say which (0 left or
+    // top, 1 middle, 2 right or bottom), p[1] and p[2] are the gap to them
     public static boolean pinned(String id) {
         float[] p = pref(id, false);
         return p != null && p.length >= 3 && p[0] > 0;
     }
 
-    public static float pinX(String id) {
-        return pref(id, true)[1];
+    // where a moved card of this size goes on a screen this big
+    public static int pinX(String id, int sw, int w) {
+        float[] p = pref(id, true);
+        return p[0] == 2 && p.length >= 6 ? fromEdge(p[1], (int) p[4], w, sw) : Math.round(p[1]);
     }
 
-    public static float pinY(String id) {
-        return pref(id, true)[2];
+    public static int pinY(String id, int sh, int h) {
+        float[] p = pref(id, true);
+        return p[0] == 2 && p.length >= 6 ? fromEdge(p[2], (int) p[5], h, sh) : Math.round(p[2]);
     }
 
+    // at x, y from the top left whatever the screen, like older versions saved it
     public static void pin(String id, int x, int y) {
         float[] p = pref(id, true);
         p[0] = 1;
         p[1] = x;
         p[2] = y;
+    }
+
+    public static void pin(String id, int x, int y, int w, int h, int sw, int sh) {
+        float[] p = pref(id, true);
+        if (p.length < 6) {
+            float[] more = java.util.Arrays.copyOf(p, 6);
+            if (p.length < 4) more[3] = defaultScale(id);
+            p = more;
+            prefs().put(id, p);
+        }
+        int ex = nearestEdge(x, w, sw), ey = nearestEdge(y, h, sh);
+        p[0] = 2;
+        p[1] = gapTo(ex, x, w, sw);
+        p[2] = gapTo(ey, y, h, sh);
+        p[4] = ex;
+        p[5] = ey;
+    }
+
+    // thirds of the screen: a card in the left third keeps its gap to the left, in the right third to the right,
+    // in between its middle stays the same distance from the middle
+    static int nearestEdge(int at, int size, int screen) {
+        float mid = at + size / 2f;
+        if (mid < screen / 3f) return 0;
+        if (mid > screen * 2 / 3f) return 2;
+        return 1;
+    }
+
+    static float gapTo(int edge, int at, int size, int screen) {
+        return switch (edge) {
+            case 0 -> at;
+            case 2 -> screen - at - size;
+            default -> at + size / 2f - screen / 2f;
+        };
+    }
+
+    static int fromEdge(float gap, int edge, int size, int screen) {
+        return Math.round(switch (edge) {
+            case 0 -> gap;
+            case 2 -> screen - gap - size;
+            default -> screen / 2f + gap - size / 2f;
+        });
     }
 
     // back to automatic: it arranges itself again, its size stays
@@ -364,8 +412,8 @@ public final class HudLayout {
             p.h = Math.max(8, Math.round(ht * sc));
             if (pinned(e.id)) {
                 p.pinned = true;
-                p.x = Math.max(-p.w + 24, Math.min(sw - 24, Math.round(pinX(e.id))));
-                p.y = Math.max(-p.h + 12, Math.min(sh - 12, Math.round(pinY(e.id))));
+                p.x = Math.max(-p.w + 24, Math.min(sw - 24, pinX(e.id, sw, p.w)));
+                p.y = Math.max(-p.h + 12, Math.min(sh - 12, pinY(e.id, sh, p.h)));
                 taken.add(new HudPacker.Rect(p.x, p.y, p.w, p.h));
             } else if (e.homeAt(sw, sh) != null) {
                 if (!editing) continue;

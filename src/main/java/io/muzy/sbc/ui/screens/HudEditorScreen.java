@@ -217,7 +217,7 @@ public final class HudEditorScreen extends SbcScreen {
                     guideY = o.y;
                 }
             }
-            HudLayout.pin(p.id, nx, ny);
+            pinAt(p, nx, ny);
             return true;
         }
 
@@ -312,6 +312,11 @@ public final class HudEditorScreen extends SbcScreen {
 
     private List<HudLayout.Placed> placed() {
         return HudLayout.layout(width, height, true);
+    }
+
+    // a moved card keeps its gap to the screen edges it is nearest to
+    private void pinAt(HudLayout.Placed p, int x, int y) {
+        HudLayout.pin(p.id, x, y, p.w, p.h, width, height);
     }
 
     private HudLayout.Placed find(String id) {
@@ -860,12 +865,12 @@ public final class HudEditorScreen extends SbcScreen {
             side.child(label(String.format(Locale.ROOT, "x %d  y %d  %dx%d", p.x, p.y, p.w, p.h), dim()));
             side.child(twoButtons("Center X", b -> {
                 HudPresets.mark();
-                HudLayout.pin(p.id, (width - PANEL_W - 8 - p.w) / 2, p.y);
+                pinAt(p, (width - PANEL_W - 8 - p.w) / 2, p.y);
                 Config.save();
                 rebuildSide();
             }, "Center Y", b -> {
                 HudPresets.mark();
-                HudLayout.pin(p.id, p.x, (height - p.h) / 2);
+                pinAt(p, p.x, (height - p.h) / 2);
                 Config.save();
                 rebuildSide();
             }));
@@ -1035,16 +1040,16 @@ public final class HudEditorScreen extends SbcScreen {
             boolean handled = true;
             switch (k) {
                 //? if >=26.3 {
-                case InputConstants.KEY_LEFT -> HudLayout.pin(p.id, p.x - step, p.y);
-                case InputConstants.KEY_RIGHT -> HudLayout.pin(p.id, p.x + step, p.y);
-                case InputConstants.KEY_UP -> HudLayout.pin(p.id, p.x, p.y - step);
-                case InputConstants.KEY_DOWN -> HudLayout.pin(p.id, p.x, p.y + step);
+                case InputConstants.KEY_LEFT -> pinAt(p, p.x - step, p.y);
+                case InputConstants.KEY_RIGHT -> pinAt(p, p.x + step, p.y);
+                case InputConstants.KEY_UP -> pinAt(p, p.x, p.y - step);
+                case InputConstants.KEY_DOWN -> pinAt(p, p.x, p.y + step);
                 case InputConstants.KEY_DELETE, InputConstants.KEY_R -> {
                 //?} else {
-                /*case GLFW.GLFW_KEY_LEFT -> HudLayout.pin(p.id, p.x - step, p.y);
-                case GLFW.GLFW_KEY_RIGHT -> HudLayout.pin(p.id, p.x + step, p.y);
-                case GLFW.GLFW_KEY_UP -> HudLayout.pin(p.id, p.x, p.y - step);
-                case GLFW.GLFW_KEY_DOWN -> HudLayout.pin(p.id, p.x, p.y + step);
+                /*case GLFW.GLFW_KEY_LEFT -> pinAt(p, p.x - step, p.y);
+                case GLFW.GLFW_KEY_RIGHT -> pinAt(p, p.x + step, p.y);
+                case GLFW.GLFW_KEY_UP -> pinAt(p, p.x, p.y - step);
+                case GLFW.GLFW_KEY_DOWN -> pinAt(p, p.x, p.y + step);
                 case GLFW.GLFW_KEY_DELETE, GLFW.GLFW_KEY_R -> {
                 *///?}
                     HudLayout.reset(p.id);

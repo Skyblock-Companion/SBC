@@ -53,7 +53,7 @@ public final class MoveableVanilla extends HudElement {
         int homeX = g.guiWidth() / 2 - offsetX, homeY = g.guiHeight() - offsetY;
         float scale = Config.I.hudAll * HudLayout.scaleOf(id);
         var pose = g.pose();
-        pose.translate(HudLayout.pinX(id), HudLayout.pinY(id));
+        pose.translate(HudLayout.pinX(id, g.guiWidth(), Math.max(8, Math.round(w * scale))), HudLayout.pinY(id, g.guiHeight(), Math.max(8, Math.round(h * scale))));
         pose.scale(scale, scale);
         pose.translate(-homeX, -homeY);
     }
