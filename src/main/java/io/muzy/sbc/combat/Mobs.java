@@ -94,13 +94,34 @@ public final class Mobs {
         return BY_ID.values();
     }
 
+    // the owner line used to sit 2 ids on as "Spawned by: name". since 0.28 its "name's SLAYER BOSS" and not always
+    // at that id, so like skyhanni also look at the stands right around the name tag, closest first
+    private static final java.util.regex.Pattern OLD_OWNER = java.util.regex.Pattern.compile(".*Spawned by: (?<name>\\w+).*");
+
     private static String ownerOf(ArmorStand stand) {
         var level = stand.level();
         if (level.getEntity(stand.getId() + 2) instanceof ArmorStand tag) {
-            Matcher m = OWNER.matcher(GameState.strip(tag.getName().getString()));
-            if (m.matches()) return m.group("name").trim();
+            String n = ownerIn(tag);
+            if (n != null) return n;
+        }
+        var near = level.getEntitiesOfClass(ArmorStand.class, stand.getBoundingBox().inflate(1.0), s -> s != stand);
+        near.sort(java.util.Comparator.comparingDouble(s -> s.distanceToSqr(stand)));
+        for (ArmorStand s : near) {
+            String n = ownerIn(s);
+            if (n != null) return n;
         }
         return null;
+    }
+
+    public static String ownerName(String clean) {
+        Matcher m = OWNER.matcher(clean);
+        if (m.matches()) return m.group("name").trim();
+        m = OLD_OWNER.matcher(clean);
+        return m.matches() ? m.group("name").trim() : null;
+    }
+
+    private static String ownerIn(ArmorStand tag) {
+        return ownerName(GameState.strip(tag.getName().getString()));
     }
 
     // skyhanni MobFactories in the order createSkyblockMob asks them. package private + no game, for tests

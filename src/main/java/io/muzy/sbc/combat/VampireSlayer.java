@@ -33,10 +33,9 @@ import java.util.regex.Pattern;
 // ManiaIndicator, StakeIndicator, TwinClawsIndicator, HealingMelonIndicator
 // your boss, a coop members and one you hit share one highlight color here
 // the titles live here (not in nav/Slayers) bc this has its own switch
-// skyhannis "Spawned by" regexes live in its code
+// the owner tag is read by Mobs.ownerName, both the old "Spawned by" and the new "SLAYER BOSS" kind
 public final class VampireSlayer {
     public static final String ID = "vampire_slayer", ICHOR = "vampire_ichor";
-    private static final Pattern SPAWNED_BY = Pattern.compile(".*§(?:\\d|\\w)+Spawned by: §(?:\\d|\\w)(\\w*).*");
     private static final Pattern TWINCLAWS = Pattern.compile(".*(?:§(?:\\d|\\w))+TWINCLAWS (?:§(?:\\w|\\d))+[0-9.,]+s.*");
 
     private static final Map<Integer, Integer> marked = new HashMap<>();
@@ -60,8 +59,8 @@ public final class VampireSlayer {
     }
 
     private static boolean spawnedByCoop(List<String> coop, String formatted) {
-        Matcher m = SPAWNED_BY.matcher(formatted);
-        return m.matches() && coop.contains(m.group(1));
+        String owner = Mobs.ownerName(io.muzy.sbc.core.GameState.strip(formatted));
+        return owner != null && coop.contains(owner);
     }
 
     private static void tick(Minecraft mc) {
@@ -104,7 +103,7 @@ public final class VampireSlayer {
         for (Player p : mc.level.players()) {
             if (p == mc.player || !p.getName().getString().equals("Bloodfiend ")) continue;
             boolean mine = false;
-            for (ArmorStand tag : Combat.tagsInRadius(p, "Spawned by")) if (LegacyText.of(tag.getName(), true, false).contains(mc.getUser().getName())) mine = true;
+            for (ArmorStand tag : Combat.ownerTags(p)) if (LegacyText.of(tag.getName(), true, false).contains(mc.getUser().getName())) mine = true;
             if (!mine) continue;
             for (ArmorStand a : mc.level.getEntitiesOfClass(ArmorStand.class, p.getBoundingBox().inflate(0.1, 2.5, 0.1), ArmorStand::hasCustomName)) {
                 String n = a.getName().getString();
@@ -123,7 +122,7 @@ public final class VampireSlayer {
         String me = mc.getUser().getName();
         List<String> coop = coop();
         boolean isTagged = tagged.contains(p.getId());
-        for (ArmorStand tag : Combat.tagsInRadius(p, "Spawned by")) {
+        for (ArmorStand tag : Combat.ownerTags(p)) {
             String name = LegacyText.of(tag.getName(), true, false);
             boolean mine = name.contains(me), ofCoop = spawnedByCoop(coop, name);
             if (mine) {
@@ -142,7 +141,7 @@ public final class VampireSlayer {
         for (ArmorStand tag : Combat.tagsInRadius(p, "TWINCLAWS")) {
             if (!TWINCLAWS.matcher(LegacyText.of(tag.getName(), true, false)).matches()) continue;
             boolean mine = false, ofCoop = false;
-            for (ArmorStand by : Combat.tagsInRadius(p, "Spawned by")) {
+            for (ArmorStand by : Combat.ownerTags(p)) {
                 String n = LegacyText.of(by.getName(), true, false);
                 mine |= n.contains(me);
                 ofCoop |= spawnedByCoop(coop, n);
@@ -157,7 +156,7 @@ public final class VampireSlayer {
         if (!Features.on(ID) || !(e instanceof Player p) || p.getUUID().version() == 4) return;
         var mc = Minecraft.getInstance();
         List<String> coop = coop();
-        for (ArmorStand a : Combat.tagsInRadius(p, "Spawned by")) {
+        for (ArmorStand a : Combat.ownerTags(p)) {
             String n = LegacyText.of(a.getName(), true, false);
             if (n.contains(mc.getUser().getName()) || spawnedByCoop(coop, n)) return;
             tagged.add(p.getId());

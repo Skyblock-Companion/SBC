@@ -1701,7 +1701,7 @@
  "SH.mob.detection.pattern.pet.entities": "^§8\\[§7Lv\\d+§8] §.(?<name>Horse|Armadillo|Skeleton Horse|Pig|Rat)$",
  "SH.mob.detection.pattern.petcare": "^\\[\\w+ (?<level>\\d+)\\] (?<name>.*)",
  "SH.mob.detection.pattern.shiny": "SHINY PIG",
- "SH.mob.detection.pattern.summon.owner": ".*Spawned by: (?<name>.*).*",
+ "SH.mob.detection.pattern.summon.owner": "(?<name>\\w+)'s? SLAYER BOSS",
  "SH.museum.all-items-donated": "Items Donated: 100%",
  "SH.party.invite.expired": "§eThe party invite from §r§.(?:\\[.*].)?(?<player>\\S+) §r§ehas expired\\.",
  "SH.party.invite.received": "§r§.(?:\\[.*].)?(?<player>\\S+) §r§ehas invited you to join their party!",

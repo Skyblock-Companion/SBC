@@ -45,8 +45,6 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 public final class CarryTracker {
     public static final String ID = "carry_tracker";
     private static final Patterns.P TRADE = Patterns.p("SH.carry.trade.completed"), COINS = Patterns.p("SH.carry.trade.coins.gained"), SLAYER = Patterns.p("SH.mob.detection.filter.slayer");
-    // from skyhanni MobFilter pattern.summon.owner
-    private static final Pattern SPAWNED_BY = Pattern.compile(".*Spawned by: (?<name>\\w+).*");
 
     static final class Carry {
         final String type;
@@ -184,8 +182,8 @@ public final class CarryTracker {
         if (CUSTOMERS.isEmpty() || mc.player == null || mc.level == null) return;
         for (ArmorStand by : mc.level.getEntitiesOfClass(ArmorStand.class, mc.player.getBoundingBox().inflate(40), ArmorStand::hasCustomName)) {
             if (BOSSES.containsKey(by.getId())) continue;
-            Matcher owner = SPAWNED_BY.matcher(GameState.strip(by.getCustomName().getString()));
-            if (!owner.matches() || customer(owner.group("name")) == null) continue;
+            String owner = io.muzy.sbc.combat.Mobs.ownerName(GameState.strip(by.getCustomName().getString()));
+            if (owner == null || customer(owner) == null) continue;
             AABB near = by.getBoundingBox().inflate(1, 3, 1);
             for (ArmorStand tag : mc.level.getEntitiesOfClass(ArmorStand.class, near, ArmorStand::hasCustomName)) {
                 Matcher m = SLAYER.matcher(GameState.strip(tag.getCustomName().getString()));
@@ -199,7 +197,7 @@ public final class CarryTracker {
                         break;
                     }
                 }
-                BOSSES.put(by.getId(), new Boss(by, body, type.name().charAt(0) + type.name().substring(1).toLowerCase(Locale.ROOT), roman(m.group("tier")), owner.group("name")));
+                BOSSES.put(by.getId(), new Boss(by, body, type.name().charAt(0) + type.name().substring(1).toLowerCase(Locale.ROOT), roman(m.group("tier")), owner));
                 break;
             }
         }

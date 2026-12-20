@@ -130,6 +130,13 @@ public final class Combat {
     }
 
     // skyhanni getAllNameTagsInRadiusWith: radius 3 around a point 3 above the entity, plain name
+    // the tag saying whose slayer boss this is: "Spawned by: name" before 0.28, "name's SLAYER BOSS" now
+    public static List<ArmorStand> ownerTags(LivingEntity e) {
+        List<ArmorStand> out = tagsInRadius(e, "Spawned by");
+        out.addAll(tagsInRadius(e, "SLAYER BOSS"));
+        return out;
+    }
+
     public static List<ArmorStand> tagsInRadius(LivingEntity e, String contains) {
         Minecraft mc = Minecraft.getInstance();
         List<ArmorStand> out = new ArrayList<>();
