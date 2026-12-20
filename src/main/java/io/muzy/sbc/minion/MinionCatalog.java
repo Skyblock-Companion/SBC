@@ -43,8 +43,9 @@ public final class MinionCatalog {
     // "Tungsten Minion XI" or "Tungsten Minion 11", on a name stand, a menu title or a remembered spot
     private static final io.muzy.sbc.core.Patterns.P NAME = io.muzy.sbc.core.Patterns.p("MinionCatalog.NAME");
     // where the games minion name and its repo id differ
+    // the 0.28 fishing minions are "Raw Cod/Salmon Minion" in game and COD/SALMON in the repo
     private static final Map<String, String> ID_OF_NAME = Map.of("NETHER_WART", "NETHER_WARTS", "END_STONE", "ENDER_STONE",
-            "CAVE_SPIDER", "CAVESPIDER");
+            "CAVE_SPIDER", "CAVESPIDER", "RAW_COD", "COD", "RAW_SALMON", "SALMON");
     private static final Map<String, String> NAME_OF_ID = Map.of("NETHER_WARTS", "Nether Wart", "ENDER_STONE", "End Stone",
             "CAVESPIDER", "Cave Spider");
     private static final Map<String, Spec> byTexture = new HashMap<>();
@@ -81,6 +82,9 @@ public final class MinionCatalog {
         drops("DARK_OAK", "LOG_2:1", 1); drops("FLOWER", "YELLOW_FLOWER", 0.5, "RED_ROSE", 0.5); drops("VOIDLING", "QUARTZ", 1);
         drops("LILY_PAD", "WATER_LILY", 1); drops("SUNFLOWER", "DOUBLE_PLANT", 1); drops("INFERNO", "CRUDE_GABAGOOL", 1);
         drops("VAMPIRE", "HEMOVIBE", 1);
+        // added in 0.28, one of the main item per harvest until the wiki has their pages
+        drops("COPPER", "COPPER_INGOT", 1); drops("COD", "RAW_FISH", 1); drops("SALMON", "RAW_FISH:1", 1); drops("PUFFERFISH", "RAW_FISH:3", 1);
+        drops("TROPICAL_FISH", "RAW_FISH:2", 1); drops("SQUID", "INK_SACK", 1); drops("SPONGE", "SPONGE", 1);
     }
 
     public record Named(String type, int tier) {}

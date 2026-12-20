@@ -26,23 +26,21 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 // from skyblocker BitsHelper: in the community shop, coins per bit on each tooltip
-// best of what sells well in green, best overall in yellow. lists are skyblockers, dated 14.08.2024
+// best of what sells well in green, best overall in yellow. lists are skyblockers, dated 14.08.2024, prices fixed with theirs in 12.2026
 public final class BitsHelper {
     public static final String ID = "bits_helper";
     private static final Pattern BITS_PATTERN = Pattern.compile("Cost (?<amount>[\\d,]+) Bits");
     private static final Pattern CATEGORY_PATTERN = Pattern.compile("Click to browse!");
     private static final Pattern TITLE_PATTERN = Pattern.compile(".*(?:Community Shop|Bits Shop).*");
-    private static final Set<String> GOOD_SELLING_ITEMS = Set.of("KAT_FLOWER", "KAT_BOUQUET", "HEAT_CORE", "ULTIMATE_CARROT_CANDY_UPGRADE", "TALISMAN_ENRICHMENT_SWAPPER", "GOD_POTION_2", "KISMET_FEATHER", "MATRIARCH_PARFUM", "AUTOPET_RULES_2");
+    private static final Set<String> GOOD_SELLING_ITEMS = Set.of("KAT_FLOWER", "KAT_BOUQUET", "HEAT_CORE", "ULTIMATE_CARROT_CANDY_UPGRADE", "GOD_POTION_2", "KISMET_FEATHER", "MATRIARCH_PARFUM", "AUTOPET_RULES_2");
     private static final Map<String, Map<String, Integer>> CATEGORIES = Map.of(
             "Kat Items", Map.of("KAT_FLOWER", 500, "KAT_BOUQUET", 2500),
             "Upgrade Components", Map.of("HEAT_CORE", 3000, "HYPER_CATALYST_UPGRADE", 300, "ULTIMATE_CARROT_CANDY_UPGRADE", 8000, "COLOSSAL_EXP_BOTTLE_UPGRADE", 1200, "JUMBO_BACKPACK_UPGRADE", 4000, "MINION_STORAGE_EXPANDER", 1500),
             "Sacks", Map.of("POCKET_SACK_IN_A_SACK", 8000, "LARGE_DUNGEON_SACK", 14000, "RUNE_SACK", 14000, "FLOWER_SACK", 14000, "DWARVEN_MINES_SACK", 14000, "CRYSTAL_HOLLOWS_SACK", 14000),
-            "Abiphone Supershop", Map.of("TRIO_CONTACTS_ADDON", 6450, "ABICASE_SUMSUNG_1", 15000, "ABICASE_SUMSUNG_2", 25000, "ABICASE_REZAR", 26000, "ABICASE_BLUE_AQUA", 17000, "ABICASE_BLUE_BLUE", 17000, "ABICASE_BLUE_GREEN", 17000, "ABICASE_BLUE_RED", 17000, "ABICASE_BLUE_YELLOW", 17000),
+            "Abiphone Supershop", Map.of("TRIO_CONTACTS_ADDON", 6450, "ABICASE_SUMSUNG_1", 5000, "ABICASE_SUMSUNG_2", 25000, "ABICASE_REZAR", 26000, "ABICASE_BLUE_AQUA", 17000, "ABICASE_BLUE_BLUE", 17000, "ABICASE_BLUE_GREEN", 17000, "ABICASE_BLUE_RED", 17000, "ABICASE_BLUE_YELLOW", 17000),
             "Dyes", Map.of("DYE_PURE_WHITE", 250000, "DYE_PURE_BLACK", 250000),
-            "Stacking Enchants", Map.of("ENCHANTMENT_HECATOMB_1", 6000, "ENCHANTMENT_EXPERTISE_1", 4000, "ENCHANTMENT_COMPACT_1", 4000, "ENCHANTMENT_CULTIVATING_1", 4000, "ENCHANTMENT_CHAMPION_1", 4000, "ENCHANTMENT_TOXOPHILITE_1", 4000),
-            "Enrichments", Map.ofEntries(Map.entry("TALISMAN_ENRICHMENT_SWAPPER", 200), Map.entry("TALISMAN_ENRICHMENT_WALK_SPEED", 5000), Map.entry("TALISMAN_ENRICHMENT_INTELLIGENCE", 5000), Map.entry("TALISMAN_ENRICHMENT_CRITICAL_DAMAGE", 5000),
-                    Map.entry("TALISMAN_ENRICHMENT_CRITICAL_CHANCE", 5000), Map.entry("TALISMAN_ENRICHMENT_STRENGTH", 5000), Map.entry("TALISMAN_ENRICHMENT_DEFENSE", 5000), Map.entry("TALISMAN_ENRICHMENT_HEALTH", 5000),
-                    Map.entry("TALISMAN_ENRICHMENT_MAGIC_FIND", 5000), Map.entry("TALISMAN_ENRICHMENT_FEROCITY", 5000), Map.entry("TALISMAN_ENRICHMENT_SEA_CREATURE_CHANCE", 5000), Map.entry("TALISMAN_ENRICHMENT_ATTACK_SPEED", 5000)));
+            "Stacking Enchants", Map.of("ENCHANTMENT_HECATOMB_1", 6000, "ENCHANTMENT_EXPERTISE_1", 4000, "ENCHANTMENT_COMPACT_1", 4000, "ENCHANTMENT_ABSORB_1", 4000, "ENCHANTMENT_CULTIVATING_1", 4000, "ENCHANTMENT_CHAMPION_1", 4000, "ENCHANTMENT_TOXOPHILITE_1", 4000),
+            "Enrichments", Map.of("ACCESSORY_ENRICHMENT", 5000));
     private static final int GREEN = 0x8055FF55, YELLOW = 0x80FFFF55;
 
     // skyblocker ItemUtils.getItemPrice: bz sell price, else lowest bin. swappable in tests
