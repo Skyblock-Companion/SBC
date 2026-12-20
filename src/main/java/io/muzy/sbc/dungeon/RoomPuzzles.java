@@ -139,6 +139,7 @@ public final class RoomPuzzles {
             {"How many Fairy Souls are there in The Hub?", "HUB"},
             {"How many Fairy Souls are there in Deep Caverns?", "DEEP_CAVERNS"},
             {"How many Fairy Souls are there in Gold Mine?", "GOLD_MINES"},
+            {"How many Fairy Souls are there in Golemforge?", "GOLD_MINES"},
             {"How many Fairy Souls are there in Dungeon Hub?", "DUNGEON_HUB"}};
     private static final String[] ALL_ISLANDS = {"HUB", "SPIDER_DEN", "THE_END", "THE_FARMING_ISLANDS", "CRIMSON_ISLE", "THE_PARK", "WINTER", "DEEP_CAVERNS", "GOLD_MINES",
             "DUNGEON_HUB", "DWARVEN_MINES", "CRYSTAL_HOLLOWS", "GLACITE_TUNNELS", "THE_RIFT", "BACKWATER_BAYOU", "GALATEA", "LOTUS_ATOLL", "SAFARI", "TORRHUS_CANYON", "MAIN_LOBBY"};

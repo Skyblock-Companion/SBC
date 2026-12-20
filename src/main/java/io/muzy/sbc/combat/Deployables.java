@@ -34,7 +34,7 @@ public final class Deployables {
     // from skyhanni Deployable
     enum Item {
         RADIANT("radiant", "§aRadiant", 18, Type.FLUX, 1, false), MANA_FLUX("mana-flux", "§9Mana Flux", 18, Type.FLUX, 2, false), OVERFLUX("overflux", "§5Overflux", 18, Type.FLUX, 3, false), PLASMAFLUX("plasmaflux", "§d§lPlasmaflux", 20, Type.FLUX, 4, false),
-        DWARVEN_LANTERN("dwarven-lantern", "§fDwarven Lantern", 30, Type.LANTERN, 1, false), MITHRIL_LANTERN("mithril-lantern", "§aMithril Lantern", 30, Type.LANTERN, 2, false), TITANIUM_LANTERN("titanium-lantern", "§9Titanium Lantern", 30, Type.LANTERN, 3, false),
+        DWARVEN_LANTERN("dwarven-lantern", "§fDwarven Lantern", 30, Type.LANTERN, 1, false), GOLEMHEART_LANTERN("golemheart-lantern", "§fGolemheart Lantern", 30, Type.LANTERN, 1, false), MITHRIL_LANTERN("mithril-lantern", "§aMithril Lantern", 30, Type.LANTERN, 2, false), TITANIUM_LANTERN("titanium-lantern", "§9Titanium Lantern", 30, Type.LANTERN, 3, false),
         GLACITE_LANTERN("glacite-lantern", "§5Glacite Lantern", 30, Type.LANTERN, 4, true), WILL_O_WISP("will-o-wisp", "§6§lWill-o'-wisp", 30, Type.LANTERN, 5, true),
         BLACK_HOLE("black-hole", "§5Black Hole", 20, Type.BLACK_HOLE, 0, false), UMBERELLA("umberella", "§9Umberella", 30, Type.UMBERELLA, 0, false);
 

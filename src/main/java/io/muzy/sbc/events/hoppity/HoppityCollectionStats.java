@@ -176,7 +176,7 @@ public final class HoppityCollectionStats {
         return switch (displayName) {
             case "Hub" -> "HUB";
             case "The Park" -> "THE_PARK";
-            case "Gold Mine" -> "GOLD_MINES";
+            case "Gold Mine", "Golemforge" -> "GOLD_MINES";
             case "Deep Caverns" -> "DEEP_CAVERNS";
             case "Dwarven Mines" -> "DWARVEN_MINES";
             case "Crystal Hollows" -> "CRYSTAL_HOLLOWS";

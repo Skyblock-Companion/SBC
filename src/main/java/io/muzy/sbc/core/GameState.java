@@ -131,7 +131,7 @@ public final class GameState {
     }
 
     private static final Map<String, String> NAME_ALIASES = Map.ofEntries(
-            Map.entry("PRIVATE_ISLAND", "PRIVATE_ISLAND"), Map.entry("GOLD_MINE", "GOLD_MINES"), Map.entry("SPIDERS_DEN", "SPIDER_DEN"),
+            Map.entry("PRIVATE_ISLAND", "PRIVATE_ISLAND"), Map.entry("GOLD_MINE", "GOLD_MINES"), Map.entry("GOLEMFORGE", "GOLD_MINES"), Map.entry("SPIDERS_DEN", "SPIDER_DEN"),
             Map.entry("JERRYS_WORKSHOP", "WINTER"), Map.entry("THE_GARDEN", "GARDEN"), Map.entry("GARDEN", "GARDEN"),
             Map.entry("THE_CATACOMBS", "CATACOMBS"), Map.entry("KUUDRA", "KUUDRA"), Map.entry("RIFT", "THE_RIFT"),
             // names from skyhanni IslandType + skyblocker Location, for when we only have the name
