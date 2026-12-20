@@ -274,7 +274,7 @@ public final class DungeonObjects {
         }
     }
 
-    private static void reset() {
+    static void reset() {
         STAND_AT.clear();
         STAND_MOVED.clear();
         starred.clear();

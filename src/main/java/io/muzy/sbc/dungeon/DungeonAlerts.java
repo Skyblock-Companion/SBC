@@ -246,12 +246,16 @@ public final class DungeonAlerts {
         play(DungeonMarks.text("dungeon_team_lowhp", "sound", "block.anvil.land"), (float) DungeonMarks.number("dungeon_team_lowhp", "pitch", 1));
     }
 
+    static void reset() {
+        trinityDone = false;
+        roomsTold.clear();
+        lastBoard = List.of();
+        soundStreak = 0;
+    }
+
     private static void tick(Minecraft mc) {
         if (!DungeonRun.inDungeon()) {
-            trinityDone = false;
-            roomsTold.clear();
-            lastBoard = List.of();
-            soundStreak = 0;
+            reset();
             return;
         }
         if (mc.player == null) return;

@@ -36,6 +36,7 @@ public final class DungeonPack {
     private static long nextSend;
     private static String warning;
     private static boolean wasIn;
+    private static Object lastLevel;
     private DungeonPack() {}
 
     // --- secrets per player ---
@@ -100,19 +101,28 @@ public final class DungeonPack {
     }
 
     // per run stuff has to go when the run ends. the features that clear it in their own tick switch off outside
-    // dungeons so that tick never comes, a 2nd run would start with the old rooms otherwise
-    private static void leftDungeon() {
+    // dungeons so that tick never comes, a 2nd run would start with the old rooms otherwise. going from one run
+    // straight into the next keeps the island on CATACOMBS, so a new world while in a dungeon ends the run too
+    static void leftDungeon(Object level) {
         boolean in = DungeonRun.inDungeon();
-        if (wasIn && !in) {
-            DungeonExtras.reset();
-            Score.leave();
-            Dungeon.leave();
-        }
+        boolean newWorld = level != lastLevel;
+        lastLevel = level;
+        if (wasIn && (!in || newWorld)) endRun();
         wasIn = in;
     }
 
+    static void endRun() {
+        DungeonRun.reset();
+        MapRooms.reset();
+        DungeonExtras.reset();
+        DungeonAlerts.reset();
+        DungeonObjects.reset();
+        Score.leave();
+        Dungeon.leave();
+    }
+
     private static void tick(Minecraft mc) {
-        leftDungeon();
+        leftDungeon(mc.level);
         sendQueue(mc);
         // from skyblocker QuiverWarning.update: what you heard in the run, once more when its over
         if (warning != null && !DungeonRun.inDungeon() && GameState.inSkyBlock) {

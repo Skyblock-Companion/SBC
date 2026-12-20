@@ -27,6 +27,14 @@ public final class MapRooms {
 
     private MapRooms() {}
 
+    // the next run has its own entrance and map
+    static void reset() {
+        physicalEntrance = mapEntrance = null;
+        mapRoomSize = 0;
+        rooms = List.of();
+        lastTick = -1;
+    }
+
     // skyblocker Room.Type colours
     static String kindOf(byte color) {
         return switch (color) {
@@ -111,9 +119,8 @@ public final class MapRooms {
     public static List<Room> rooms() {
         Minecraft mc = Minecraft.getInstance();
         if (!DungeonRun.inDungeon() || DungeonRun.inBoss() || mc.player == null || mc.level == null) {
-            physicalEntrance = mapEntrance = null;
-            mapRoomSize = 0;
-            return rooms = List.of();
+            reset();
+            return rooms;
         }
         if (mc.player.tickCount == lastTick || Math.abs(mc.player.tickCount - lastTick) < 10) return rooms;
         lastTick = mc.player.tickCount;
