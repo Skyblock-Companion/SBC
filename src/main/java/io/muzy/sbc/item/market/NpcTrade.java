@@ -50,7 +50,7 @@ public final class NpcTrade {
         BITS("BITS", "§b", "Bit", "Bits", null, () -> GameState.bits, "bit", "bits"),
         PESTS("PESTS", "§2", "Pest", "Pests", null, null, "pest", "pests"),
         CHOCOLATE("CHOCOLATE", "§6", "Chocolate", "Chocolate", null, null, "chocolate"),
-        COPPER("SKYBLOCK_COPPER", "§c", "Copper", "Copper", null, () -> GameState.copper, "copper"),
+        COPPER("SKYBLOCK_COPPER", "§c", "Brass", "Brass", null, () -> GameState.copper, "copper", "brass"),
         GOLD_MEDAL("SKYBLOCK_GOLD_MEDAL", "§6", "Gold medal", "Gold medals", null, null, "gold medal", "gold medals"),
         SILVER_MEDAL("SKYBLOCK_SILVER_MEDAL", "§f", "Silver medal", "Silver medals", null, null, "silver medal", "silver medals"),
         BRONZE_MEDAL("SKYBLOCK_BRONZE_MEDAL", "§c", "Bronze medal", "Bronze medals", null, null, "bronze medal", "bronze medals"),

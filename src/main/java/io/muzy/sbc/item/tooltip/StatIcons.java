@@ -58,7 +58,7 @@ public final class StatIcons {
         put("❦", LIGHT_PURPLE, "Hunting Fortune");
         put("✦", WHITE, "Speed");
         put("✯", AQUA, "Magic Find");
-        put("♣", LIGHT_PURPLE, "Pet Luck");
+        put("♣", LIGHT_PURPLE, "Pet Growth");
         put("♨", RED, "Heat Resistance");
         put("❄", AQUA, "Cold Resistance");
         put("☉", DARK_AQUA, "Respiration");

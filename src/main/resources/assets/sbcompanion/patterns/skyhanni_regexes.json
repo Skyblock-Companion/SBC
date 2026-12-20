@@ -714,7 +714,7 @@
  "SH.features.gui.customscoreboard.scoreboard.kuudra.submerges": "(?:§.)*Submerges In: (?:§.)*[\\w\\s?]+",
  "SH.features.gui.customscoreboard.scoreboard.kuudra.tokens": "(?:§.)*Tokens: §.(?<tokens>[\\w,]+)",
  "SH.features.gui.customscoreboard.scoreboard.kuudra.wave": "(?:§.)*Wave: (?:§.)*\\d+(?:§.)*(?: §.- §.\\d+:\\d+)?",
- "SH.features.gui.customscoreboard.scoreboard.main.copper": "(?:§.)*Copper: (?:§.)*(?<copper>[\\d,]+).*",
+ "SH.features.gui.customscoreboard.scoreboard.main.copper": "(?:§.)*(?:Copper|Brass): (?:§.)*(?<copper>[\\d,]+).*",
  "SH.features.gui.customscoreboard.scoreboard.main.date": "\\s*(?:(?:Late|Early) )?(?:Spring|Summer|Autumn|Winter) \\d+(?:st|nd|rd|th)?.*",
  "SH.features.gui.customscoreboard.scoreboard.main.footer": "§e(?:www|alpha)\\.hypixel\\.net",
  "SH.features.gui.customscoreboard.scoreboard.main.gems": "(?:§.)*Gems: (?:§.)*(?<gems>[\\d,]+).*",

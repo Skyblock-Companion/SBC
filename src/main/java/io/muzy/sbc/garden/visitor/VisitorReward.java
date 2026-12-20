@@ -21,7 +21,8 @@ public enum VisitorReward {
     HARVEST_HARBINGER("POTION_HARVEST_HARBINGER;5", "§9Harvest Harbinger V", false),
     HYPERCHARGE_CHIP("HYPERCHARGE_GARDEN_CHIP", "§9Hypercharge Chip", false),
     QUICKDRAW_CHIP("QUICKDRAW_GARDEN_CHIP", "§9Quickdraw Chip", false),
-    FARMING_EXP_BOOST_EPIC("PET_ITEM_FARMING_SKILL_BOOST_EPIC", "§5Farming Exp Boost", true),
+    // renamed from "Farming Exp Boost" in 0.28, the enum name stays so the saved option keeps working
+    FARMING_EXP_BOOST_EPIC("PET_ITEM_FARMING_SKILL_BOOST_EPIC", "§5Epic Farming Growth Boost", true),
     UNFULFILLED_JERRYSEED("UNFULFILLED_JERRYSEED", "§aUnfulfilled Jerryseed", false),
     VOTER_BADGE("VOTER_BADGE", "§fVoter's Badge", false),
     VOTER_BADGE_VIP("VOTER_BADGE_VIP", "§aVIP Voter's Badge", false),
