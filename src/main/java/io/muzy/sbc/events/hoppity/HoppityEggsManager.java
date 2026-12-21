@@ -109,7 +109,7 @@ public final class HoppityEggsManager {
 
     // HoppityEggsManager.onChat (skyblock), formatted line. true = hide it (ours replaces it)
     public static boolean onChat(String message) {
-        boolean timeInChat = Hoppity.b(Hoppity.PANEL, "eggLocatorTimeInChat", true);
+        boolean timeInChat = Hoppity.panelEnabled() && Hoppity.b(Hoppity.PANEL, "eggLocatorTimeInChat", true);
         if (EVENT_NOT_ON.matcher(message).matches()) {
             if (!timeInChat) return false;
             sendNextHuntIn("Hoppity's Hunt is not active");
@@ -173,7 +173,7 @@ public final class HoppityEggsManager {
     }
 
     private static void warn() {
-        if (!Hoppity.b(Hoppity.PANEL, "warningsEnabled", true)) return;
+        if (!Hoppity.panelEnabled() || !Hoppity.b(Hoppity.PANEL, "warningsEnabled", true)) return;
         if (HoppityEnv.world.isStrandedProfile()) return;
         if (HoppityEnv.world.isBusy() && !Hoppity.b(Hoppity.PANEL, "warnWhileBusy", false)) return;
         if (HoppityEnv.passedSince(lastWarnTime) < 60_000) return;
