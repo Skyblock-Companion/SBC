@@ -42,6 +42,12 @@
       "goodLevel": 0,
       "maxLevel": 5
     },
+    "butcher": {
+      "loreName": "Butcher",
+      "nbtName": "butcher",
+      "goodLevel": 5,
+      "maxLevel": 7
+    },
     "caster": {
       "loreName": "Caster",
       "nbtName": "caster",
@@ -314,13 +320,7 @@
     },
     "looting": {
       "loreName": "Looting",
-      "nbtName": "looting",
-      "goodLevel": 3,
-      "maxLevel": 5
-    },
-    "luck": {
-      "loreName": "Luck",
-      "nbtName": "luck",
+      "nbtName": "looting_new",
       "goodLevel": 5,
       "maxLevel": 7
     },
