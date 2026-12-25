@@ -265,6 +265,31 @@ public final class HudLayout {
         }
     }
 
+    // cards that had something to say since the editor opened. they stay then, so none goes away while you drag it
+    private static final java.util.Set<String> UP = new java.util.HashSet<>();
+    private static final Map<String, Long> UP_ASKED = new HashMap<>();
+
+    public static void editorOpened() {
+        UP.clear();
+        UP_ASKED.clear();
+    }
+
+    // does it show in the game right now, asked with its real content and not the editors examples
+    private static boolean upNow(HudElement e) {
+        if (UP.contains(e.id)) return true;
+        long now = System.currentTimeMillis();
+        Long asked = UP_ASKED.get(e.id);
+        if (asked != null && now - asked < 500) return false;
+        UP_ASKED.put(e.id, now);
+        e.demo = false;
+        try {
+            if (shows(e)) UP.add(e.id);
+        } finally {
+            e.demo = true;
+        }
+        return UP.contains(e.id);
+    }
+
     // visible / w / h re-read ~10x a sec, not every frame
     private static long[] measure(HudElement e, boolean fresh) {
         long[] m = MEAS.computeIfAbsent(e.id, k -> new long[4]);
@@ -394,7 +419,7 @@ public final class HudLayout {
                 if (editing && e.feature() != null && !e.feature().enabled()) continue;
                 if (editing && editorGroup != null) {
                     if (!HudGroups.shows(editorGroup, e, vis || e.active())) continue;
-                } else if (editing && !editorAllIslands && !vis && !e.active()) continue;
+                } else if (editing && !editorAllIslands && !(e.active() && (HudGroups.belongsHere(e) || upNow(e)))) continue;
             }
             int wd = (int) m[2], ht = (int) m[3];
             if (wd <= 0) wd = 120;

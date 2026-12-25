@@ -1097,6 +1097,7 @@ public final class HudEditorScreen extends SbcScreen {
         // opens on the category of your island so the cards you wanna move are right there
         HudLayout.editorGroup = HudGroups.here();
         HudLayout.editorAllIslands = false;
+        HudLayout.editorOpened();
         mc.gui.setScreen(new HudEditorScreen(mc.gui.screen()));
     }
 }
