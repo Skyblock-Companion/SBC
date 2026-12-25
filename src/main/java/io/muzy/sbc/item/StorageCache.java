@@ -104,7 +104,7 @@ public final class StorageCache {
         RegistryOps<Tag> ops = ops(mc);
         Path dir = saveDir;
         for (int index = 0; index < STORAGE_SIZE; ++index) {
-            storages[index] = null;
+            if (!unsaved(storages[index])) storages[index] = null;
             int i = index;
             CompletableFuture.supplyAsync(() -> {
                 Path file = dir.resolve(i + ".nbt");
@@ -123,7 +123,14 @@ public final class StorageCache {
         }
     }
 
+    // a page you opened before the "Profile ID:" line came: it had no folder yet, so it stays and gets saved now
+    // blank pages from the storage menu dont count, they would replace what was remembered
+    static boolean unsaved(Storage s) {
+        return s != null && s.dirty && !s.name.isEmpty();
+    }
+
     private static void saveStorages(Minecraft mc) {
+        if (saveDir == null) return;
         for (int index = 0; index < STORAGE_SIZE; ++index)
             if (storages[index] != null && storages[index].dirty) saveStorage(mc, index);
     }
@@ -135,6 +142,7 @@ public final class StorageCache {
         Path file = saveDir.resolve(index + ".nbt");
         CompletableFuture.runAsync(() -> {
             try {
+                Files.createDirectories(file.getParent());
                 NbtIo.write((CompoundTag) Storage.CODEC.encodeStart(ops, storage).getOrThrow(), file);
             } catch (Exception e) {
                 SbcMod.LOG.error("Could not write {}", file.getFileName(), e);
