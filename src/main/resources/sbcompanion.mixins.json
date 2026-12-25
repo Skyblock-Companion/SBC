@@ -94,6 +94,7 @@
     "SmoothTeleportModelMixin",
     "WorldNameTagMixin",
     "CommandHooksMixin",
+    "PassedOnCommandMixin",
     "ServerTickMixin",
     "ChatComponentAccessor",
     "CustomLooksComponentMixin",
