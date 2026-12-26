@@ -14,6 +14,10 @@
 
 + Added the Tier 5 Wolf Slayer boss, the Packmaster Soul: the boss bar, the Damage Indicator, the slayer card, its minibosses, and the new Restless Cave in the Moonglade Marsh. - [2df6b31](https://github.com/Skyblock-Companion/SBC/commit/2df6b31)
 
+#### General
+
++ Added support for Minecraft 26.4.1. The file for 26.4 runs on both.
+
 ### Improvements
 
 #### Items
