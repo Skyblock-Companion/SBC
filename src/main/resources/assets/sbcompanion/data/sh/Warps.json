@@ -26,6 +26,7 @@
     "dhub",
     "dmines",
     "drag",
+    "dragon",
     "dragons",
     "dungeon_hub",
     "dungeons",
@@ -40,6 +41,8 @@
     "glacite",
     "glowing",
     "gold",
+    "golem",
+    "golemforge",
     "gt",
     "hollows",
     "home",
@@ -316,6 +319,7 @@
       "z": -275.5,
       "commands": [
         "drag",
+        "dragon",
         "dragons"
       ]
     },
@@ -377,13 +381,15 @@
       ]
     },
     "GOLD": {
-      "display_name": "Gold Mine",
+      "display_name": "Golemforge",
       "island": "GOLD_MINES",
       "x": -3.5,
       "y": 74,
       "z": -277.5,
       "commands": [
-        "gold"
+        "gold",
+        "golem",
+        "golemforge"
       ]
     },
     "JUNGLE": {

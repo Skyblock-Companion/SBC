@@ -99,7 +99,8 @@ public final class MiningPack {
         CommissionMarks.register();
         MineshaftPity.register();
         GoblinMarks.register();
-        DeepCaverns.register();
+        // off since 0.28: hypixel rebuilt the deep caverns and rhys has no quest, so the old parkour route leads nowhere
+        // DeepCaverns.register();
         TunnelMaps.register();
         MiningChat.register();
         MiningExtrasOff.register();

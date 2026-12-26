@@ -25,7 +25,6 @@ import java.util.regex.Matcher;
 // squashed into one class
 // every goal it can read becomes a step with requirements, steps with nothing left before them get shown
 public final class BingoSteps {
-    private static final String RHYS_TASK_NAME = "30x Enchanted Minerals (Redstone, Lapis Lazuli, Coal) (for Rhys)";
 
     // what the steps read from the game, tests give their own
     interface World {
@@ -96,10 +95,10 @@ public final class BingoSteps {
             itemPreconditions.clear();
             itemIslandRequired.put("Acacia Wood", island("THE_PARK"));
             for (String item : List.of("Redstone", "Lapis Lazuli", "Coal", "Slimeball", "Emerald", "Mithril")) itemIslandRequired.put(item, island("DEEP_CAVERNS"));
-            island("GOLD_MINES").requires(island("HUB")).requires(skill("Mining", 1));
-            island("DEEP_CAVERNS").requires(island("GOLD_MINES")).requires(skill("Mining", 5));
-            rhys();
-            island("DWARVEN_MINES").requires(skill("Mining", 12).requires(island("THE_FARMING_ISLANDS")));
+            // since 0.28 the mines open through chapters, not mining levels or rhys
+            island("GOLD_MINES").requires(island("HUB"));
+            island("DEEP_CAVERNS").requires(island("GOLD_MINES")).requires(new Step(Kind.PLAIN, "Golemforge Chapter III"));
+            island("DWARVEN_MINES").requires(island("DEEP_CAVERNS")).requires(new Step(Kind.PLAIN, "Deep Caverns Chapter IV"));
             island("CRYSTAL_HOLLOWS").requires(island("DWARVEN_MINES"));
             island("GARDEN").requires(island("HUB"));
             Step farmingContest = new Step(Kind.PLAIN, "Farming Contest").requires(skill("Farming", 10));
@@ -108,18 +107,6 @@ public final class BingoSteps {
             Step ender = new Step(Kind.PLAIN, "Get Ender Armor").requires(island("THE_END"));
             finalSteps.add(ender);
             island("THE_END").requires(skill("Combat", 12).requires(island("DEEP_CAVERNS")));
-        }
-
-        private void rhys() {
-            Step mines = island("DWARVEN_MINES");
-            mines.requires(partial("Redstone", "Enchanted Redstone"));
-            mines.requires(partial("Lapis Lazuli", "Enchanted Lapis Lazuli"));
-            mines.requires(partial("Coal", "Enchanted Coal"));
-        }
-
-        private Step partial(String item, String enchanted) {
-            Step s = items(Kind.RHYS, RHYS_TASK_NAME, item, 160 * 10, Map.of(item, 1, enchanted, 160));
-            return s.requires(island("DEEP_CAVERNS"));
         }
 
         private static Step items(Kind kind, String display, String item, long needed, Map<String, Integer> variants) {

@@ -56,7 +56,7 @@
     {"id": "RIFT_BARRY", "name": "Advertisement (Barry)", "pattern": "Advertisement:"},
     {"id": "COMPOSTER", "name": "Composter", "pattern": "Composter:"},
     {"id": "GARDEN_LEVEL", "name": "Garden Level", "pattern": "Garden Level: (?<level>.*)"},
-    {"id": "COPPER", "name": "Copper", "pattern": "Copper: (?<copper>.+)"},
+    {"id": "COPPER", "name": "Copper", "pattern": "(?:Copper|Brass): (?<copper>.+)"},
     {"id": "SOWDUST", "name": "Sowdust", "pattern": "Sowdust: (?<sowdust>.+)"},
     {"id": "PESTS", "name": "Pests", "pattern": "Pests:"},
     {"id": "PEST_TRAPS", "name": "Pest Traps", "pattern": "Pest Traps: (?<count>\\d+)\\/(?<max>\\d+)"},

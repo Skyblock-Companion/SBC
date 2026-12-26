@@ -120,7 +120,7 @@ public final class RoomPuzzles {
         QUIZ.put("What is the name of the person that upgrades pets?", List.of("Kat"));
         QUIZ.put("What is the name of the lady of the Nether?", List.of("Elle"));
         QUIZ.put("Which villager in the Village gives you a Rogue Sword?", List.of("Jamie"));
-        QUIZ.put("How many unique minions are there?", List.of("61 Minions"));
+        QUIZ.put("How many unique minions are there?", List.of("69 Minions"));
         QUIZ.put("Which of these enemies does not spawn in the Spider's Den?", List.of("Zombie Spider", "Cave Spider", "Wither Skeleton", "Dashing Spooder", "Broodfather", "Night Spider"));
         QUIZ.put("Which of these monsters only spawns at night?", List.of("Zombie Villager", "Ghast"));
         QUIZ.put("Which of these is not a dragon in The End?", List.of("Zoomer Dragon", "Weak Dragon", "Stonk Dragon", "Holy Dragon", "Boomer Dragon", "Booger Dragon", "Older Dragon", "Elder Dragon", "Stable Dragon", "Professor Dragon"));
@@ -139,6 +139,7 @@ public final class RoomPuzzles {
             {"How many Fairy Souls are there in The Hub?", "HUB"},
             {"How many Fairy Souls are there in Deep Caverns?", "DEEP_CAVERNS"},
             {"How many Fairy Souls are there in Gold Mine?", "GOLD_MINES"},
+            {"How many Fairy Souls are there in Golemforge?", "GOLD_MINES"},
             {"How many Fairy Souls are there in Dungeon Hub?", "DUNGEON_HUB"}};
     private static final String[] ALL_ISLANDS = {"HUB", "SPIDER_DEN", "THE_END", "THE_FARMING_ISLANDS", "CRIMSON_ISLE", "THE_PARK", "WINTER", "DEEP_CAVERNS", "GOLD_MINES",
             "DUNGEON_HUB", "DWARVEN_MINES", "CRYSTAL_HOLLOWS", "GLACITE_TUNNELS", "THE_RIFT", "BACKWATER_BAYOU", "GALATEA", "LOTUS_ATOLL", "SAFARI", "TORRHUS_CANYON", "MAIN_LOBBY"};
@@ -299,7 +300,7 @@ public final class RoomPuzzles {
             }
             if (creeperBase == null) return;
             List<BlockPos> targets = new ArrayList<>();
-            for (BlockPos p : BlockPos.betweenClosed(creeperBase.getX() - 15, 86, creeperBase.getZ() - 15, creeperBase.getX() + 16, 68, creeperBase.getZ() + 16))
+            for (BlockPos p : BlockPos.betweenClosed(new BlockPos(creeperBase.getX() - 15, 68, creeperBase.getZ() - 15), new BlockPos(creeperBase.getX() + 16, 86, creeperBase.getZ() + 16)))
                 if (isTarget(mc, p)) targets.add(p.immutable());
             Vec3 creeper = new Vec3(creeperBase.getX() + 0.5, 75.75, creeperBase.getZ() + 0.5);
             record Scored(Beam beam, double dist) {}

@@ -31,6 +31,7 @@ public enum BossType {
     SLAYER_WOLF_2("§eSven Packmaster 2", "§eSven 2", true),
     SLAYER_WOLF_3("§cSven Packmaster 3", "§cSven 3", true),
     SLAYER_WOLF_4("§4Sven Packmaster 4", "§4Sven 4", true),
+    SLAYER_WOLF_5("§5Sven Packmaster 5", "§5Sven 5", true),
 
     SLAYER_ENDERMAN_1("§aVoidgloom Seraph 1", "§aVoid 1", true),
     SLAYER_ENDERMAN_2("§eVoidgloom Seraph 2", "§eVoid 2", true),

@@ -60,7 +60,7 @@ public final class HotbarElements {
             new Stat("Mending", '\uE014', "☄", 0xFF55FF55, false, "100"),
             new Stat("Speed", '\uE022', "✦", 0xFFE8F0F8, false, "400"),
             new Stat("Magic Find", '\uE01A', "✯", 0xFF55FFFF, false, "118"),
-            new Stat("Pet Luck", '\uE013', "♣", 0xFFFF55FF, false, "42"),
+            new Stat("Pet Growth", '\uE013', "♣", 0xFFFF55FF, false, "42"),
             new Stat("Breaking Power", '\uE005', "Ⓟ", 0xFF22C55E, false, "9"),
             new Stat("Mining Speed", '\uE015', "⸕", 0xFFFFAA00, false, "3,204"),
             new Stat("Mining Spread", '\uE016', "▚", 0xFFFFFF55, false, "40"),

@@ -381,6 +381,8 @@ public final class DamageIndicator {
         LivingEntity e = mob.base;
         String n = mob.name;
         int tier = mob.levelOrTier;
+        // t5 wolf (0.28) has its own name and no tier, and can sit in a possessed wolf so dont ask what entity it is
+        if (n.equals("Packmaster Soul")) return new Found(BossType.SLAYER_WOLF_5);
         if (e instanceof Player) {
             return switch (n) {
                 case "Mage Outlaw" -> new Found(BossType.NETHER_MAGE_OUTLAW);

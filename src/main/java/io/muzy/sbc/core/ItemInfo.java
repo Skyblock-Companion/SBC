@@ -53,7 +53,7 @@ public final class ItemInfo {
             for (JsonElement e : JsonParser.parseString(recipesJson).getAsJsonArray()) {
                 JsonObject r = e.getAsJsonObject();
                 String type = r.has("type") ? r.get("type").getAsString() : "";
-                if (type.equals("shop") && r.has("result") && r.getAsJsonObject("result").has("id") && r.has("npc")) {
+                if (type.equals("shop") && r.has("result") && idOf(r.getAsJsonObject("result")) != null && r.has("npc")) {
                     List<Cost> costs = new ArrayList<>();
                     for (JsonElement ie : r.getAsJsonArray("inputs")) {
                         JsonObject in = ie.getAsJsonObject();
@@ -62,7 +62,7 @@ public final class ItemInfo {
                         else if (in.has("id")) costs.add(new Cost(null, in.get("id").getAsString(), n));
                     }
                     JsonObject rs = r.getAsJsonObject("result");
-                    shops.computeIfAbsent(rs.get("id").getAsString(), k -> new ArrayList<>())
+                    shops.computeIfAbsent(idOf(rs), k -> new ArrayList<>())
                             .add(new Shop(r.get("npc").getAsString(), rs.has("count") ? rs.get("count").getAsInt() : 1, costs));
                     continue;
                 }
@@ -81,7 +81,7 @@ public final class ItemInfo {
                     continue;
                 }
                 JsonObject res = r.has("result") ? r.getAsJsonObject("result") : null;
-                if (res == null || !res.has("id")) continue;
+                if (res == null || idOf(res) == null) continue;
                 List<Part> parts = new ArrayList<>();
                 if (type.equals("crafting") && r.has("keys") && r.has("pattern")) {
                     var keys = r.getAsJsonArray("keys");
@@ -98,13 +98,28 @@ public final class ItemInfo {
                         if (in.has("id")) parts.add(new Part(in.get("id").getAsString(), in.has("count") ? in.get("count").getAsInt() : 1, -1));
                     }
                 } else continue;
-                recipes.computeIfAbsent(res.get("id").getAsString(), k -> new ArrayList<>())
+                recipes.computeIfAbsent(idOf(res), k -> new ArrayList<>())
                         .add(new Recipe(type, parts, res.has("count") ? res.get("count").getAsInt() : 1,
                                 r.has("time") ? r.get("time").getAsLong() : 0, r.has("coins") ? r.get("coins").getAsDouble() : 0));
             }
         } catch (Exception ex) {
             SbcMod.LOG.warn("Could not read recipes", ex);
         }
+    }
+
+    // the id of what a recipe makes or a mob drops. the repo writes pets, books, runes and potions as a kind, a name
+    // and a level, here they get the id Catalog has them under
+    static String idOf(JsonObject o) {
+        String type = o.has("type") ? o.get("type").getAsString() : "";
+        if (type.equals("pet")) return o.has("pet") && o.has("tier") ? PetCard.id(o.get("pet").getAsString(), o.get("tier").getAsString()) : null;
+        if (!o.has("id")) return null;
+        String id = o.get("id").getAsString();
+        return switch (type) {
+            case "enchantment" -> "ENCHANTMENT_" + id + "_" + o.get("level").getAsInt();
+            case "rune" -> id + "_RUNE;" + o.get("tier").getAsInt();
+            case "potion" -> id + ";" + o.get("level").getAsInt();
+            default -> id;
+        };
     }
 
     // mob drop tables, read on first use
@@ -122,8 +137,8 @@ public final class ItemInfo {
                     if (!t.has("drops")) continue;
                     for (JsonElement de : t.getAsJsonArray("drops")) {
                         JsonObject d = de.getAsJsonObject();
-                        if (!d.has("id") || d.has("currency")) continue;
-                        drops.computeIfAbsent(d.get("id").getAsString(), k -> new ArrayList<>()).add(new Drop(name.replaceAll("\u00a7.", ""),
+                        if (idOf(d) == null || d.has("currency")) continue;
+                        drops.computeIfAbsent(idOf(d), k -> new ArrayList<>()).add(new Drop(name.replaceAll("\u00a7.", ""),
                                 d.has("chance") ? d.get("chance").getAsDouble() : 1, d.has("minAmount") ? d.get("minAmount").getAsInt() : 1,
                                 d.has("maxAmount") ? d.get("maxAmount").getAsInt() : 1));
                     }
@@ -213,12 +228,16 @@ public final class ItemInfo {
             out.add("§7Bazaar buy: §6" + Prices.coins(p.buy()) + "  §7sell: §6" + Prices.coins(p.sell()));
             out.add("§7Sold per week: §f" + Prices.coins(p.sellWeek()));
         }
+        double npc = ItemRepo.npcPrice(id);
+        String[] pet = PetCard.parse(id);
+        if (pet != null) {
+            out.addAll(PetCard.prices(pet));
+            if (npc > 0) out.add("§7George pays: §6" + Prices.coins(npc));
+            return out;
+        }
         double value = AuctionPrices.value(id);
         if (p == null && value > 0) out.add("§7Value (lowest BIN): §6" + Prices.coins(value));
-        double npc = ItemRepo.npcPrice(id);
         if (npc > 0) out.add("§7NPC sell: §6" + Prices.coins(npc));
-        String[] pet = PetCard.parse(id);
-        if (pet != null) out.addAll(PetCard.prices(pet));
         return out;
     }
 

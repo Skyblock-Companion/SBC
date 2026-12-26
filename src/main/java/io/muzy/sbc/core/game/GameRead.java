@@ -368,7 +368,8 @@ public final class GameRead {
                     }
                 }
                 case "COPPER" -> {
-                    m = COPPER_TAB.matcher(head);
+                    // the garden currency is called Brass since 0.28, skyhannis tab regex still says Copper
+                    m = COPPER_TAB.matcher(head.replace("Brass:", "Copper:"));
                     // from skyhanni CurrencyApi.exactAmountOrNull: a rounded amount is worse than nothing
                     if (m.matches() && m.group("copper").trim().chars().allMatch(c -> Character.isDigit(c) || c == ',')) {
                         long v = number(m.group("copper"));

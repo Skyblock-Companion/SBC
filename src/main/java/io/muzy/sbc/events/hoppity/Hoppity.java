@@ -95,6 +95,11 @@ public final class Hoppity {
         return on(EGGS);
     }
 
+    // the card's own switch: its warning and chat lines go with it
+    static boolean panelEnabled() {
+        return on(PANEL);
+    }
+
     static boolean callEnabled() {
         return on(CALL);
     }

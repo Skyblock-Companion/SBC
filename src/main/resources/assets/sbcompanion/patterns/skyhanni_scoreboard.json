@@ -1,7 +1,7 @@
 {
   "_comment": "sidebar line patterns ported from skyhannis ScoreboardPattern.kt (LGPL-2.1), keys SH.sb.<group>.<name>. matched on formatted lines (color codes kept, hypixels split codes removed)",
   "SH.sb.main.motes": "(?:§.)*Motes: (?:§.)*(?<motes>[\\d,]+).*",
-  "SH.sb.main.copper": "(?:§.)*Copper: (?:§.)*(?<copper>[\\d,]+).*",
+  "SH.sb.main.copper": "(?:§.)*(?:Copper|Brass): (?:§.)*(?<copper>[\\d,]+).*",
   "SH.sb.main.sowdust": "\\s?(?:§.)*Sowdust: (?:§.)*(?<sowdust>[\\d,]+)",
   "SH.sb.main.sowdustGained": "^(?:§.)*Sowdust: (?:§.)*[\\d,.kKmMbB]+ §7\\(\\+[\\d.kKmMbB]+\\)",
   "SH.sb.main.gems": "(?:§.)*Gems: (?:§.)*(?<gems>[\\d,]+).*",

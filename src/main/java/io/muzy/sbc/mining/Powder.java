@@ -59,6 +59,8 @@ public final class Powder {
 
     static final Patterns.P WIDGET_POWDER = Patterns.p("SH.mining.hotm.widget.powder-nocolor");
     static final Patterns.P SCOREBOARD_POWDER = Patterns.p("SH.features.gui.customscoreboard.scoreboard.mining.powder");
+    // skyhannis newer plain text one (their custom scoreboard key is gone upstream, so it gets no more fixes)
+    static final Patterns.P SCOREBOARD_POWDER_PLAIN = Patterns.p("SH.mining.hotm.scoreboard.powder");
     static final Patterns.P PICKED = Patterns.p("SH.mining.powder.tracker.picked.colorless");
     static final Patterns.P COMPACTED = Patterns.p("SH.mining.powder.tracker.compacted.colorless");
 
@@ -126,7 +128,10 @@ public final class Powder {
     public static void onScoreboard(List<String> formatted) {
         for (String l : formatted) {
             Matcher m = SCOREBOARD_POWDER.matcher(l);
-            if (!m.matches()) continue;
+            if (!m.matches()) {
+                m = SCOREBOARD_POWDER_PLAIN.matcher(io.muzy.sbc.core.GameState.strip(l).trim());
+                if (!m.matches()) continue;
+            }
             Type t = Type.byName(m.group("type"));
             if (t == null || m.group("amount").isEmpty()) continue;
             t.setAmount(MiningEnv.parseLong(m.group("amount")));

@@ -8,7 +8,7 @@
   "GameState.STRIP": "§.",
   "GameState.PURSE": "(?:Purse|Piggy): ([\\d,]+)",
   "GameState.BITS": "Bits: ([\\d,]+)",
-  "GameState.COPPER": "Copper: ([\\d,]+)",
+  "GameState.COPPER": "(?:Copper|Brass): ([\\d,]+)",
   "GameState.MOTES": "Motes: ([\\d,]+)",
   "GameState.AREA_TAB": "^\\s*(?:Area|Dungeon): (.+)$",
   "GameState.PROFILE_TAB": "^\\s*Profile: (\\S+)\\s*(.*)$",

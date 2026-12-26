@@ -94,7 +94,7 @@ public final class Builtin {
                 .option(Option.integer("containervalue.width", "Card width", "Narrower gives item names less room.", 208, 132, 280))
                 .option(Option.color("containervalue.color", "Total colour", "", 0xFFFFD166))
                 .option(Option.color("containervalue.incompleteColor", "Total colour when something has no price", "", 0xFF5CD8FF)));
-        Features.add(new Feature("itemlist", "Items", "Item list and recipes", "Panel beside every inventory with all SkyBlock items: search, filters, stars, recipe and used-in cards (R / U over an item).", "SkyBlock Item List")
+        Features.add(new Feature("itemlist", "Items", "Item list and recipes", "Panel beside every inventory with every SkyBlock item, enchanted book, pet, rune and potion: search, filters, stars, recipe and used-in cards (R / U over an item).", "SkyBlock Item List")
                 .when(SKYBLOCK));
         Features.add(new Feature("pickups", "Items", "Item pickup log", "What you gained and lost in the last seconds with the coin value, in the bottom right corner: inventory changes, sack changes and coins.", "")
                 .when(SKYBLOCK)

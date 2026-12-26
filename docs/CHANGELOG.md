@@ -1,8 +1,107 @@
 # SkyBlock Companion - changelog
 
-## [Beta 0.3.1](https://github.com/Skyblock-Companion/SBC/releases/tag/beta-0.3.1)
+## [Beta 0.4](https://github.com/Skyblock-Companion/SBC/releases/tag/beta-0.4)
 
-The last version for Minecraft 26.2. The next ones are for 26.3 and 26.4.
+### New Features
+
+#### Items
+
++ Added every enchanted book, pet, rune and potion to the Item List, each level and rarity on its own. - [62e05d5](https://github.com/Skyblock-Companion/SBC/commit/62e05d5)
+    + Each has its icon, tooltip, price and own page. Search finds them by name or by kind, like "legendary pet" or "sharpness v", and F stars them.
+    + R and U over a book, pet, rune or potion in an inventory open its own page.
+
+#### Slayer
+
++ Added the Tier 5 Wolf Slayer boss, the Packmaster Soul: the boss bar, the Damage Indicator, the slayer card, its minibosses, and the new Restless Cave in the Moonglade Marsh. - [2df6b31](https://github.com/Skyblock-Companion/SBC/commit/2df6b31)
+
+#### General
+
++ Added support for Minecraft 26.4.1. The file for 26.4 runs on both.
+
+### Improvements
+
+#### Items
+
++ The number on the Item List counts everything in it: items, books, pets, runes, potions, and the NPCs, mobs and places of the World tab. All shows those too, after the items. - [62e05d5](https://github.com/Skyblock-Companion/SBC/commit/62e05d5)
++ Recipes, shops and mob drops of pets, books, runes and potions are on their pages, and the Craft filter has the pets you can craft. - [62e05d5](https://github.com/Skyblock-Companion/SBC/commit/62e05d5)
++ Trackers and cards write books, runes and potions by their real name, like "Ice Rune I". - [62e05d5](https://github.com/Skyblock-Companion/SBC/commit/62e05d5)
++ A pet's page says what George pays on a line of its own. - [48dde3e](https://github.com/Skyblock-Companion/SBC/commit/48dde3e)
++ Updated the Bits Helper prices, and added the Butcher enchant short name. - [7a5a4b2](https://github.com/Skyblock-Companion/SBC/commit/7a5a4b2)
+
+#### HUD
+
++ A card you move stays where you put it when you change the window size or GUI scale. A card near the right edge stays on the right, one at the bottom stays at the bottom, one in the middle stays in the middle. - [d38d2bb](https://github.com/Skyblock-Companion/SBC/commit/d38d2bb)
+
+#### Mining
+
++ Added the Golemheart Lantern to Deployables. - [a606e9d](https://github.com/Skyblock-Companion/SBC/commit/a606e9d)
+
+#### Minions
+
++ Added profit for the new Copper, Cod, Salmon, Pufferfish, Tropical Fish, Squid and Sponge minions. - [7a5a4b2](https://github.com/Skyblock-Companion/SBC/commit/7a5a4b2)
+
+#### General
+
++ The game data inside the mod is from after the SkyBlock 0.28 update, so the Golemforge and the new Deep Caverns have their fairy souls, eggs and collections even offline or on the first start. - [ad92865](https://github.com/Skyblock-Companion/SBC/commit/ad92865)
+
+### Fixes
+
+#### Slayer
+
++ Fixed the mod no longer finding your own slayer boss after SkyBlock 0.28 changed its name tag. The boss bar, the kill timer, the line to your boss, Vampire Slayer and the Carry Tracker work again. - [4de5856](https://github.com/Skyblock-Companion/SBC/commit/4de5856)
+
+#### Mining
+
++ The Golemforge is known by its new name: fairy souls, Hoppity's rabbits, the warp menu and the dungeon quiz question. - [a606e9d](https://github.com/Skyblock-Companion/SBC/commit/a606e9d)
++ The Fossil Solver no longer counts the Claw and Helix fossils, which left the game. - [a606e9d](https://github.com/Skyblock-Companion/SBC/commit/a606e9d)
++ Pickobulus counts the new Golemforge ores. - [a606e9d](https://github.com/Skyblock-Companion/SBC/commit/a606e9d)
+
+#### Garden
+
++ Brass, the new name of Copper, is read again on the scoreboard, in the tab list and in SkyMart prices. - [c17cb3c](https://github.com/Skyblock-Companion/SBC/commit/c17cb3c)
++ The visitor warning knows the Farming Exp Boost by its new name, Epic Farming Growth Boost. - [c17cb3c](https://github.com/Skyblock-Companion/SBC/commit/c17cb3c)
+
+#### Events
+
++ Bingo steps follow the new way into the mines: Golemforge Chapter III, then Deep Caverns Chapter IV. - [a606e9d](https://github.com/Skyblock-Companion/SBC/commit/a606e9d)
++ Fixed Shiny Pig orbs that give more than one reward staying on screen. - [84aa3da](https://github.com/Skyblock-Companion/SBC/commit/84aa3da)
++ Fixed the "6 Hoppity Eggs!" warning still showing after you turn off the Hoppity's Hunt card. (#11) - [8b52c91](https://github.com/Skyblock-Companion/SBC/commit/8b52c91)
+
+#### Rift
+
++ Fixed punches not counting on the Punchcard Artifact when the chat line changes colour. - [84aa3da](https://github.com/Skyblock-Companion/SBC/commit/84aa3da)
+
+#### Dungeons
+
++ Fixed the game freezing when entering the Creeper Beams room. (#9) - [9e072d7](https://github.com/Skyblock-Companion/SBC/commit/9e072d7)
++ Fixed the dungeon map showing the last run when you go from one dungeon straight into the next. (#10) - [4ee7b01](https://github.com/Skyblock-Companion/SBC/commit/4ee7b01)
++ Fixed the quiz answer for how many minions there are. - [7a5a4b2](https://github.com/Skyblock-Companion/SBC/commit/7a5a4b2)
+
+#### Items
+
++ Fixed books the Bazaar doesn't take, like Sharpness V, showing a Bazaar price of 0. They show their lowest BIN. - [88b54c0](https://github.com/Skyblock-Companion/SBC/commit/88b54c0)
++ Pet Luck is now Pet Growth in stats and on the hotbar. - [c17cb3c](https://github.com/Skyblock-Companion/SBC/commit/c17cb3c)
+
+#### Menus
+
++ Fixed searching a pet in the Auction House searching an item with a similar name, like Bee Hive for "bee". Pets are in the search with their price per rarity, and the Max pet button works on them. (#8) - [5337086](https://github.com/Skyblock-Companion/SBC/commit/5337086)
++ Fixed an Ender Chest page not being remembered when you open it right after joining. - [7b5c0ce](https://github.com/Skyblock-Companion/SBC/commit/7b5c0ce)
+
+#### HUD
+
++ Fixed "This island" in the HUD editor showing cards of other islands too. It shows the general cards, the ones of the area you are in, and what is on your screen now. - [824223a](https://github.com/Skyblock-Companion/SBC/commit/824223a)
+
+#### Commands
+
++ Fixed the game closing on Minecraft 26.4 when you use a command the mod suggests words for, like /warp, /gfs or /bz, and the server doesn't list it. - [b008f82](https://github.com/Skyblock-Companion/SBC/commit/b008f82)
+
+### Removed Features
+
+#### Mining
+
++ Removed the Deep Caverns guide: the island was rebuilt and its old route leads nowhere. - [a606e9d](https://github.com/Skyblock-Companion/SBC/commit/a606e9d)
+
+## [Beta 0.3.1](https://github.com/Skyblock-Companion/SBC/releases/tag/beta-0.3.1)
 
 ### Fixes
 

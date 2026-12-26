@@ -2,7 +2,7 @@
 
 Every feature, as the settings menu lists them. Press **K** in game and open Settings to switch any of them.
 
-[HUD](#hud) (23) · [Menus](#menus) (51) · [Items](#items) (55) · [Chat](#chat) (80) · [Navigation](#navigation) (9) · [World](#world) (9) · [Commands](#commands) (12) · [Garden](#garden) (78) · [Farming Islands](#farming-islands) (9) · [Mining](#mining) (52) · [Foraging](#foraging) (20) · [Fishing](#fishing) (34) · [Hunting](#hunting) (15) · [Combat](#combat) (34) · [Slayer](#slayer) (42) · [Dungeons](#dungeons) (64) · [Crimson Isle](#crimson-isle) (18) · [Rift](#rift) (32) · [Events](#events) (79) · [Pets](#pets) (8) · [Minions](#minions) (8) · [Skills](#skills) (9) · [Tracking](#tracking) (4) · [Bar parts](#bar-parts) (13) · [Misc](#misc) (26)
+[HUD](#hud) (23) · [Menus](#menus) (51) · [Items](#items) (55) · [Chat](#chat) (80) · [Navigation](#navigation) (9) · [World](#world) (9) · [Commands](#commands) (12) · [Garden](#garden) (78) · [Farming Islands](#farming-islands) (9) · [Mining](#mining) (51) · [Foraging](#foraging) (20) · [Fishing](#fishing) (34) · [Hunting](#hunting) (15) · [Combat](#combat) (34) · [Slayer](#slayer) (42) · [Dungeons](#dungeons) (64) · [Crimson Isle](#crimson-isle) (18) · [Rift](#rift) (32) · [Events](#events) (79) · [Pets](#pets) (8) · [Minions](#minions) (8) · [Skills](#skills) (9) · [Tracking](#tracking) (4) · [Bar parts](#bar-parts) (13) · [Misc](#misc) (26)
 
 
 ## HUD
@@ -106,9 +106,10 @@ Tooltips, prices and everything about the items you hold.
     + Gold behind a maxed collection in Hypixel's Collections menus. - Beta 0.3 ([4c9ae7b](https://github.com/Skyblock-Companion/SBC/commit/4c9ae7b))
 + **Slot locking and item protection**: L over a slot locks it, V protects the item in it: no dragging, shift-clicking, swapping or dropping by mistake.
 + **Chest value**: What the things in an open chest or container would sell for.
-+ **Item list and recipes**: Panel beside every inventory with all SkyBlock items: search, filters, stars, recipe and used-in cards (R / U over an item).
++ **Item list and recipes**: Panel beside every inventory with every SkyBlock item, enchanted book, pet, rune and potion: search, filters, stars, recipe and used-in cards (R / U over an item).
     + Finds NPCs, bosses, mobs, places and warps too, each with its own page: where it is, Navigate, its warp and the wiki. - Beta 0.2 ([473f158](https://github.com/Skyblock-Companion/SBC/commit/473f158))
     + Every Hunting shard, with prices and its own page. - Beta 0.2 ([473f158](https://github.com/Skyblock-Companion/SBC/commit/473f158))
+    + Every enchanted book, rune and potion at each level, and every pet in each rarity. - Beta 0.4 ([62e05d5](https://github.com/Skyblock-Companion/SBC/commit/62e05d5))
 + **Item pickup log**: What you gained and lost in the last seconds with the coin value, in the bottom right corner: inventory changes, sack changes and coins.
 + **Numbers on items**: A small number on an item's icon at the bottom right: pests in a vacuum, Kuudra Key and Crimson armor tiers, Dungeon Potion levels, skill and collection levels in their menus, and more. Each can be switched off.
 + **Armor dye**: Colours the armor you wear (only you see it). Set it with /sbc dye &lt;head|chest|legs|feet|all&gt; &lt;RRGGBB|off&gt;.
@@ -420,7 +421,6 @@ Shorter commands and your own. `/sbc` lists every command of the mod.
 + **Your Golden Goblin**: A box around the Golden or Diamond Goblin you just spawned, where you can see it.
 + **Superprotectron**: Colours the Superprotectron during a Goblin Raid, where you can see it.
 + **Quieter mines**: Takes away the panting at high Heat in the Crystal Hollows, and the Organ Donor's note once every corpse in a Mineshaft is found.
-+ **Deep Caverns guide**: The way to the bottom of the Deep Caverns and to Rhys, step by step, until you know your way: it starts by itself, or from a button beside the Lift.
 + **Tunnel Maps**: A path to any place in the Glacite Tunnels: choose it beside your inventory, or right click a collector commission. The nearest spot goes first; a key, or a left click with the Royal Pigeon, picks the next.
 + **Precision Mining spot**: A box on the particle that shows where Precision Mining wants you to look, green while you look at it.
 + **Fallen Star Cult**: When the next Cult Meeting is, or how long this one still runs. It shows where you tick; with nothing ticked, always.

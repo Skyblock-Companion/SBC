@@ -432,6 +432,7 @@ public final class SlayerCards {
     // skyhanni SlayerType.health + getHealth: what a boss of this tier starts at
     static int bossMax(SlayerApi.Type type, String name, int tier) {
         if (name.contains("Conjoined Brood")) return 20_000_000;
+        if (name.contains("Packmaster Soul")) return 60_000_000;
         int[] h = switch (type) {
             case REVENANT -> new int[]{500, 20_000, 400_000, 1_500_000, 10_000_000};
             case TARANTULA -> new int[]{750, 30_000, 900_000, 2_400_000, 10_000_000};

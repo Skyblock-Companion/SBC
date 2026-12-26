@@ -265,7 +265,7 @@ public final class FairySouls {
             case "Spider's Den" -> "SPIDER_DEN";
             case "The End" -> "THE_END";
             case "Crimson Isle" -> "CRIMSON_ISLE";
-            case "Gold Mine" -> "GOLD_MINES";
+            case "Gold Mine", "Golemforge" -> "GOLD_MINES";
             case "Deep Caverns" -> "DEEP_CAVERNS";
             case "Dwarven Mines" -> "DWARVEN_MINES";
             case "Crystal Hollows" -> "CRYSTAL_HOLLOWS";

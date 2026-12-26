@@ -28,6 +28,7 @@ public final class HudGroups {
             new Group("Fishing, Foraging & Hunting", Set.of("Fishing", "Foraging", "Hunting"),
                     Set.of("BACKWATER_BAYOU", "THE_PARK", "GALATEA", "TORRHUS_CANYON", "SAFARI", "LOTUS_ATOLL")),
             new Group("Events", Set.of("Events"), Set.of("WINTER")));
+
     private HudGroups() {}
 
     // its features section, or its own when it has no feature
@@ -58,6 +59,13 @@ public final class HudGroups {
     public static boolean shows(Group picked, HudElement e, boolean upNow) {
         Group g = of(e);
         return g == picked || (g == GENERAL && upNow);
+    }
+
+    // "this island": General and the category of where you are. the rest joins only while its really up, bc most
+    // cards of an area have no place in their feature, they just have nothing to say anywhere else
+    public static boolean belongsHere(HudElement e) {
+        Group g = of(e);
+        return g == GENERAL || g.islands().contains(GameState.island);
     }
 
     public static int count(Group g) {
